@@ -5,6 +5,7 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/layout/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   plugins: [],
   darkMode: "selector",
@@ -26,7 +27,7 @@ const config: Config = {
         "secondary-container": "#999999",
         "error-container": "#ffcad6",
         "success-container": "#d8ffca",
-        "surface-container": "#f2f5ff",
+        surface: "#f2f5ff",
         "surface-container-lowest": "#fff",
         "surface-container-low": "#f2f2f2",
         "surface-container-normal": "#e5e5e5",
@@ -43,6 +44,11 @@ const config: Config = {
 
         "outline-normal": "#666666",
         "outline-varient": "#cccccc",
+
+        "inverse-surface": "#0b1740",
+        "inverse-on-surface": "#f2f2f2",
+        "inverse-on-surface-varient": "#E5E5E5",
+        "inverse-primary": "#96aeff",
 
         dark: {},
       },

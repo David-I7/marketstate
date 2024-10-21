@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
+import Header from "@/layout/Header";
+import Footer from "@/layout/Footer";
 
 export const metadata: Metadata = {
   title: "MarketState",
@@ -28,8 +29,9 @@ export default function RootLayout({
         />
       </head>
       <body className="">
-        <Header />
+        {/* <Header /> */}
         {children}
+        {/* <Footer /> */}
       </body>
     </html>
   );

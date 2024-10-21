@@ -14,7 +14,7 @@ const IconTarget = ({
   return (
     <div
       onClick={handleClick}
-      className={`${width} ${height} ${round} ${hover} bg-surface-container-lowest grid place-content-center cursor-pointer`}
+      className={`${width} ${height} ${round} ${hover} bg-surface grid place-content-center cursor-pointer`}
     >
       {icon}
     </div>
