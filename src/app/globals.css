@@ -51,9 +51,7 @@ img {
 
   /* PARAGRAH SPACING */
   --fs-paragraph-spacing: 130%;
-}
 
-body.light {
   /* SHADOW */
   --_shadow-level-1-p1: 0 2px 6px 2px rgba(0, 0, 0, 0.15);
   --_shadow-level-1-p2: 0 1px 2px 0px rgba(0, 0, 0, 0.3);
@@ -69,8 +67,8 @@ body.light {
   --gradient: linear-gradient(
     to right,
     var(--color-blue),
-    var(--color-pink),
-    var(--color-purple)
+    var(--color-purple),
+    var(--color-pink)
   );
 
   /* TEXT | ICONS | BUTTONS */
@@ -123,8 +121,7 @@ body.light {
 h1,
 h2,
 h3,
-h4,
-h5 {
+h4 {
   font-family: var(--ff-headings);
   font-weight: var(--fw-semibold);
   color: var(--color-on-surface-heading);
@@ -143,13 +140,45 @@ h3 {
 h4 {
   font-size: var(--fs-h4);
 }
-h5 {
-  font-size: var(--fs-h5);
-}
 
 body {
   font-family: var(--ff-body);
   font-weight: var(--fw-regular);
   line-height: var(--fs-lineheight-body);
   color: var(--color-on-surface-body);
+}
+
+.font-body-xs {
+  font-size: var(--fs-labels);
+}
+.font-body-s {
+  font-size: var(--fs-small);
+}
+.font-body-m {
+  font-size: var(--fs-medium);
+}
+.font-body-l {
+  font-size: var(--fs-large);
+}
+.font-body-xs-responsive {
+  font-size: var(--fs-labels-responsive);
+}
+.font-body-s-responsive {
+  font-size: var(--fs-small-responsive);
+}
+.font-body-m-responsive {
+  font-size: var(--fs-medium-responsive);
+}
+.font-body-l-responsive {
+  font-size: var(--fs-large-responsive);
+}
+.primary-gradient {
+  background: var(--gradient);
+}
+.primary-gradient:hover {
+  background: linear-gradient(
+      var(--color-state-hover),
+      var(--color-state-hover)
+    ),
+    var(--gradient);
 }
