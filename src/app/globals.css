@@ -36,9 +36,9 @@ img {
   /* Responsive */
   /* Headings */
   --fs-h4: clamp(1.25rem, 3vw, 1.5rem);
-  --fs-h3: clamp(1.5rem, 3vw, 1.75rem);
-  --fs-h2: clamp(1.75rem, 3vw, 2rem);
-  --fs-h1: clamp(2rem, 3vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 3vw, 1.5rem);
+  --fs-h2: clamp(1.5rem, 3vw, 1.75rem);
+  --fs-h1: clamp(1.75rem, 3vw, 2rem);
   /* Body */
   --fs-labels-responsive: clamp(0.75rem, 2vw, 0.875rem);
   --fs-small-responsive: clamp(0.875rem, 2vw, 1rem);
@@ -146,6 +146,11 @@ body {
   font-weight: var(--fw-regular);
   line-height: var(--fs-lineheight-body);
   color: var(--color-on-surface-body);
+  min-height: 100vh;
+}
+
+ul {
+  list-style-type: none;
 }
 
 .font-body-xs {
