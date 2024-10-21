@@ -6,14 +6,47 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  plugins: [],
+  darkMode: "selector",
   theme: {
     extend: {
+      fontFamily: {
+        regular: ["Inter", "sans-serif"],
+        display: ["Poppins", "sans-serif"],
+      },
+      brightness: {
+        "85": "85%",
+      },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        primary: "#2d5dff",
+        secondary: "#333",
+        "price-increasing": "#328016",
+        "price-decreasing": "#bf2246",
+        "primary-container": "#96aeff",
+        "secondary-container": "#999999",
+        "error-container": "#ffcad6",
+        "success-container": "#d8ffca",
+        "surface-container": "#f2f5ff",
+        "surface-container-lowest": "#fff",
+        "surface-container-low": "#f2f2f2",
+        "surface-container-normal": "#e5e5e5",
+        "surface-container-high": "#cccccc",
+        "surface-container-highest": "#999999",
+
+        "on-primary": "white",
+        "on-secondary": "white",
+        "on-surface-body": "#333",
+        "on-surface-body-varient-low": "#666666",
+        "on-surface-body-varient-lowest": "#999999",
+        "on-surface-heading": "#0d0d0d",
+        "on-surface-heading-varient": "#262626",
+
+        "outline-normal": "#666666",
+        "outline-varient": "#cccccc",
+
+        dark: {},
       },
     },
   },
-  plugins: [],
 };
 export default config;
