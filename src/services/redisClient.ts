@@ -1,0 +1,14 @@
+import { createClient } from "redis";
+
+const options = {
+  url: "redis://localhost:6379",
+  isolationPoolOptions: {
+    max: 10,
+    idleTimeoutMillis: 10000,
+  },
+};
+
+const redisClient = createClient();
+await redisClient.connect();
+
+export default redisClient;
