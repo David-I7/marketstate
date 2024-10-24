@@ -1,10 +1,14 @@
-import fearAndGreedData from "@/lib/alternative_me";
+import { NetworkReqReturnType } from "@/interfaces/networkReq";
+import { FearAndGreedData } from "@/lib/alternative_me";
 
-const FearAndGreed = async () => {
-  const { data, error } = await fearAndGreedData;
-  console.log(data);
+type Props = { res: Promise<NetworkReqReturnType<FearAndGreedData>> };
 
-  return <div>FearAndGreed</div>;
+const FearAndGreed = async ({ res }: Props) => {
+  const awaitedRes = await res;
+  if (awaitedRes.error) throw awaitedRes.error;
+  const { data } = awaitedRes!;
+
+  return <div>FearAndGreed {JSON.stringify(data)}</div>;
 };
 
 export default FearAndGreed;

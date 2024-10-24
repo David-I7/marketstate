@@ -1,10 +1,9 @@
-import API_ENDPOINTS from "@/data/apiEndPoints";
-import getOrSetCache from "@/services/redisDataAccess";
+import API_ENDPOINTS from "@/data/api";
+import { DEFAULT_REVALIDATION } from "@/data/api";
 import type { NetworkReqReturnType } from "@/interfaces/networkReq";
+import errorBuilder from "@/utils/errorBuilder";
 
-const ALTERNATIVE_ME_CACHE_KEY = "ALTERNATIVE_ME";
-
-type FearAndGreedData = {
+export type FearAndGreedData = {
   value: number;
   value_classification: string;
   timestamp: number;
@@ -14,15 +13,15 @@ type FearAndGreedData = {
 const getFearAndGreed = async (): Promise<
   NetworkReqReturnType<FearAndGreedData>
 > => {
-  let data;
-  let error;
+  let data: FearAndGreedData | undefined;
+  let error: Error | undefined;
 
-  await fetch(API_ENDPOINTS.fearAndGreed)
+  await fetch(API_ENDPOINTS.fearAndGreed, {
+    next: { revalidate: DEFAULT_REVALIDATION },
+  })
     .then((res) => {
       if (res.status >= 400)
-        throw new Error(
-          `FetchError: Code ${res.status}, StatusText ${res.statusText}`
-        );
+        throw errorBuilder.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -33,4 +32,5 @@ const getFearAndGreed = async (): Promise<
   return { data, error };
 };
 
-export default getOrSetCache(ALTERNATIVE_ME_CACHE_KEY, getFearAndGreed);
+//prod mode
+export default getFearAndGreed;

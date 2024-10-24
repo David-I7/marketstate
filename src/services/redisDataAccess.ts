@@ -13,7 +13,6 @@ const getOrSetCache = async <T>(
 
     if (cacheHit) {
       console.log("Cache hit");
-      console.log(cacheHit);
       return { data: JSON.parse(cacheHit), error: undefined };
     } else {
       console.log("Cache miss");

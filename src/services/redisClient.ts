@@ -8,7 +8,7 @@ const options = {
   },
 };
 
-const redisClient = createClient();
+const redisClient = createClient(options);
 await redisClient.connect();
 
 export default redisClient;

@@ -1,1 +1,1 @@
-import API_ENDPOINTS from "@/data/apiEndPoints";
+import API_ENDPOINTS from "@/data/api";
