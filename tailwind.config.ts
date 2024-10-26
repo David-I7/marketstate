@@ -21,8 +21,8 @@ const config: Config = {
       colors: {
         primary: "#2d5dff",
         secondary: "#333",
-        "price-increasing": "#328016",
-        "price-decreasing": "#bf2246",
+        "price-increasing": "#13BE49",
+        "price-decreasing": "#E00033",
         "primary-container": "#96aeff",
         "secondary-container": "#999999",
         "error-container": "#ffcad6",

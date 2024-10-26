@@ -4,7 +4,9 @@ const API_ENDPOINTS = {
   exchangeIds: `${process.env.NEXT_PUBLIC_CMC_API_URL}/v1/exchange/map`,
   exchangeData: `${process.env.NEXT_PUBLIC_CMC_API_URL}/v1/exchange/info`,
   heatmap: `${process.env.NEXT_PUBLIC_CG_API_URL}/v1/exchange/global`,
+  trending: `${process.env.NEXT_PUBLIC_CG_API_URL}/search/trending`,
   coinList: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
+  coin: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/{id}`,
   nftIds: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/list`,
   nftData: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/{id}`,
   search: `${process.env.NEXT_PUBLIC_CG_API_URL}/search`,
@@ -24,4 +26,5 @@ export const CACHE_KEYS = {
   coinList: "COINLIST",
   nfts: "NFTS",
   search: "SEARCH",
+  trending: "TRENDING",
 };
