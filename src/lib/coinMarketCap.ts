@@ -40,7 +40,7 @@ export const getGolbalMetadata = async (): Promise<
   let error;
   await fetch(API_ENDPOINTS.globalMetadata, {
     headers: {
-      "X-CMC_PRO_API_KEY": "b62f668d-8f74-486b-be57-18cb57d8f7d6",
+      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
   })
     .then((res) => {

@@ -187,3 +187,7 @@ ul {
     ),
     var(--gradient);
 }
+
+.tabular-font {
+  font-variant-numeric: tabular-nums lining-nums;
+}
