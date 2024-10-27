@@ -11,7 +11,7 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
   useEffect(() => {
     const intervalId = setInterval(() => {
       const PARENT_PADDING = -12;
-      console.log(parseInt(trendingRef.current?.style.transform!));
+      console.log();
       if (parseInt(trendingRef.current?.style.transform!) < 0) {
         trendingRef.current!.style.transform = `translateX(0px)`;
       }
