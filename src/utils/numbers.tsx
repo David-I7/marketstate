@@ -1,25 +1,54 @@
-export function formatCurrency(currency: number) {
+import { ReactNode } from "react";
+
+export function formatCurrency(
+  currency: number,
+  type: string = "$"
+): ReactNode {
   const MINPRECISION = 2;
-  const MAXPRECISION = 8;
 
   if (currency >= 1) {
-    return toLocaleString(currency, MINPRECISION, MINPRECISION);
+    return type === "$" ? (
+      <span>${toLocaleString(currency, MINPRECISION, MINPRECISION)}</span>
+    ) : (
+      <span>
+        {toLocaleString(currency, MINPRECISION, MINPRECISION)}
+        {type}
+      </span>
+    );
   } else if (currency > 0.000009999) {
-    return toLocaleString(currency, MINPRECISION, MAXPRECISION);
+    // return toLocaleString(currency, MINPRECISION, MAXPRECISION);
+    const match = currency.toFixed(20).match(/0\.0*([123456789]{1}\d{1,3})/);
+    if (match) {
+      return type === "$" ? (
+        <span>${match[0]}</span>
+      ) : (
+        <span>
+          {match[0]}
+          <span> {type}</span>
+        </span>
+      );
+    } else return <span>null</span>;
   } else {
     // edge case 10390e-10 => 10390 * 10^-10 => 10390/ (10/10^10)
     const match = currency.toFixed(20).match(/0\.0*([123456789]{1}\d{1,3})/);
     if (match) {
       const groupIndex = match[0].indexOf(match[1]);
 
-      return `
-    <span title ="${match[0]}" >
-      0.0
-      <sub>${groupIndex - 3}<sub/>
-      ${match[1]}
-    </span>
-    `;
-    } else return "null"; //we never expect this, but just in case
+      return type === "$" ? (
+        <span title={`${match[0]}`}>
+          $0.0
+          <sub>{groupIndex - 2}</sub>
+          {match[1]}
+        </span>
+      ) : (
+        <span title={`${match[0]}`}>
+          0.0
+          <sub>{groupIndex - 2}</sub>
+          {match[1]}
+          <span> {type}</span>
+        </span>
+      );
+    } else return <span>null</span>; //we never expect this, but just in case
   }
 }
 

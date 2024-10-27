@@ -1,27 +1,47 @@
-import Triangle from "@/components/icons/Triangle";
-import NegativeTriangle from "@/components/icons/NegativeTriangle";
+import Percentage from "@/components/Percentage";
+import { formatCurrency, formatPercentage } from "@/utils/numbers";
 import Link from "next/link";
-import Trending from "@/components/icons/Trending";
 
 type TrendingListItemProps = {
   image: string;
   name: string;
-  currentPrice: number | string;
-  price_change_perventage_24h: string | number;
-  id: string | number;
+  currentPrice: number;
+  price_change_perventage_24h: number;
+  id: number | string;
+  currencySymbol?: string;
 };
 
-const TrendingListItem = () => {
+const TrendingListItem = ({
+  image,
+  name,
+  currentPrice,
+  price_change_perventage_24h,
+  id,
+  currencySymbol,
+}: TrendingListItemProps) => {
   return (
-    <div>
-      <div>
-        <Trending />
-        <p>Trending Coins</p>
-        <button>View more &gt; </button>
-      </div>
+    <li className="font-body-s">
+      <Link
+        href={`/${id}`}
+        prefetch={false}
+        className="flex h-10 items-center justify-between"
+      >
+        <div className="flex gap-2">
+          <div className="h-6 w-6 rounded-full overflow-hidden flex items-center justify-center">
+            <img src={image} loading="lazy" className="object-cover" />
+          </div>
+          {name}
+        </div>
 
-      <Link href={"/"} prefetch={false}></Link>
-    </div>
+        <div className="flex gap-1">
+          {formatCurrency(currentPrice, currencySymbol)}
+
+          <Percentage
+            percentage={formatPercentage(price_change_perventage_24h)}
+          />
+        </div>
+      </Link>
+    </li>
   );
 };
 

@@ -17,7 +17,9 @@ const FearAndGreed = async ({ res }: Props) => {
   return (
     <div className="flex flex-col h-full w-full">
       <div className="flex items-center gap-2">
-        <p className="font-body-m font-medium">Fear and Greed index</p>
+        <p className="font-body-m font-medium text-on-surface-heading-varient">
+          Fear and Greed index
+        </p>
         <MdInfoOutline
           className="fill-on-surface-body-varient-lowest"
           fill="none"
@@ -55,7 +57,7 @@ const FearAndGreed = async ({ res }: Props) => {
           </svg>
 
           <p className="flex flex-col justify-center absolute text-on-surface-body-varient-lowest bottom-0 left-0 right-0 text-center font-body-s">
-            <span className="text-on-surface-heading-varient font-semibold text-center font-body-l">
+            <span className="text-on-surface-heading-varient font-bold text-center font-body-l">
               {data?.value}
             </span>
             {data?.value_classification}

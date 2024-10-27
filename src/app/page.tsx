@@ -7,6 +7,8 @@ import { CACHE_KEYS } from "@/data/api";
 import FearAndGreed from "./components/FearAndGreed";
 import CryptoTable from "./components/CryptoTable";
 import HighlightsContainer from "./components/HighlightsContainer";
+import TrendingHighlight from "./components/TrendingHighlight";
+import { getTrendingData } from "@/lib/coinGecko";
 
 export default function Home() {
   const fearAndGreedData = getOrSetCache(
@@ -17,6 +19,7 @@ export default function Home() {
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata
   );
+  const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
     <>
       <Suspense fallback={"Loading..."}>
@@ -25,6 +28,11 @@ export default function Home() {
       <HighlightsContainer>
         <Suspense fallback={"Loading..."}>
           <FearAndGreed res={fearAndGreedData} />
+        </Suspense>
+      </HighlightsContainer>
+      <HighlightsContainer>
+        <Suspense>
+          <TrendingHighlight res={trendingData} />
         </Suspense>
       </HighlightsContainer>
     </>

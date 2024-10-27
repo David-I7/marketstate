@@ -2,7 +2,7 @@ import API_ENDPOINTS from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import errorBuilder from "@/utils/errorBuilder";
 
-type RelevantCoinListDataType = {
+export type RelevantCoinListDataType = {
   id: string;
   symbol: string;
   name: string;
@@ -24,10 +24,14 @@ type RelevantCoinListDataType = {
   price_change_percentage_7d_in_currency: number;
 };
 
+export type NetworkReqCoinList = NetworkReqReturnType<
+  RelevantCoinListDataType[]
+>;
+
 export const getCoinList = async (
   page: string = "1",
   per_page: string = "100"
-): Promise<NetworkReqReturnType<RelevantCoinListDataType[]>> => {
+): Promise<NetworkReqCoinList> => {
   let data;
   let error;
 
@@ -58,7 +62,7 @@ export const getCoinList = async (
   return { data, error };
 };
 
-type RelevantTrendingData = {
+export type RelevantTrendingData = {
   coins: {
     item: {
       id: string;
@@ -87,9 +91,9 @@ type RelevantTrendingData = {
   }[];
 };
 
-export async function getTrendingData(): Promise<
-  NetworkReqReturnType<RelevantTrendingData>
-> {
+export type NetworkReqTrendingData = NetworkReqReturnType<RelevantTrendingData>;
+
+export async function getTrendingData(): Promise<NetworkReqTrendingData> {
   let data;
   let error;
 
