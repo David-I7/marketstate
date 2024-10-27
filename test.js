@@ -1,3 +1,11 @@
+function fancyEq() {
+  let x = 86;
+  console.log(Math.abs(1 - x ** 2 / 85.5 ** 2));
+  let y = 86 - Math.sqrt(Math.abs(1 - x ** 2 / 85.5 ** 2));
+  console.log(x, y);
+}
+fancyEq();
+
 const data = {
   id: "bitcoin",
   symbol: "btc",

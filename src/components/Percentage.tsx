@@ -18,7 +18,7 @@ const Percentage = ({
   const type = Number(percentage) < 0 ? "Negative" : "Positive";
 
   return (
-    <div className={type === "Positive" ? PositiveStyle : NegativeStyle}>
+    <span className={type === "Positive" ? PositiveStyle : NegativeStyle}>
       {type === "Positive" && (
         <Triangle
           width={width}
@@ -34,7 +34,7 @@ const Percentage = ({
         />
       )}
       {Math.abs(Number(percentage))}%
-    </div>
+    </span>
   );
 };
 
