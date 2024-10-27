@@ -9,12 +9,10 @@ const FearAndGreed = async ({ res }: Props) => {
   if (awaitedRes.error) throw awaitedRes.error;
   const data = awaitedRes.data as FearAndGreedData;
 
-  const RADIUS = 43;
-  const ANGLE = Math.round(180 * (data.value / 100));
-  let RADIANS = (Math.PI / 180) * ANGLE;
-  RADIANS = Number(RADIANS.toFixed(2));
-  const X = Math.round(81 - RADIUS * Math.cos(RADIANS));
-  const Y = Math.round(43 - RADIUS * Math.sin(RADIANS));
+  const rotation = 1.8 * data.value - 180;
+  const transform = {
+    transform: `translate(-50%,50%) rotate(${rotation}deg) translate(78.5px)`,
+  };
 
   return (
     <div className="flex flex-col h-full w-full">
@@ -29,9 +27,9 @@ const FearAndGreed = async ({ res }: Props) => {
         <div className="relative inline-block">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="171"
-            height="86"
-            viewBox="0 0 171 86"
+            width="170"
+            height="85"
+            viewBox="0 0 170 85"
             fill="none"
           >
             <path
@@ -63,7 +61,8 @@ const FearAndGreed = async ({ res }: Props) => {
             {data?.value_classification}
           </p>
           <div
-            className={`inline-grid grid-cols-1 absolute grid-rows-1 place-content-center w-4 h-4 bg-surface-container-lowest p-[1.5px] rounded-full top-[${Y}px] bottom-0 left-[${X}px]`}
+            style={transform}
+            className={`inline-grid grid-cols-1 absolute grid-rows-1 place-content-center w-4 h-4 bg-surface-container-lowest p-[1.5px] rounded-full bottom-0 left-[50%]`}
           >
             <div className="bg-inverse-surface rounded-full"></div>
           </div>
