@@ -2,29 +2,29 @@ import { ReactNode } from "react";
 
 export function formatCurrency(
   currency: number,
-  type: string = "$"
+  nativeCurrency: string = "$"
 ): ReactNode {
   const MINPRECISION = 2;
 
   if (currency >= 1) {
-    return type === "$" ? (
+    return nativeCurrency === "$" ? (
       <span>${toLocaleString(currency, MINPRECISION, MINPRECISION)}</span>
     ) : (
-      <span>
+      <span className="flex gap-1">
         {toLocaleString(currency, MINPRECISION, MINPRECISION)}
-        {type}
+        <span>{nativeCurrency}</span>
       </span>
     );
   } else if (currency > 0.000009999) {
     // return toLocaleString(currency, MINPRECISION, MAXPRECISION);
     const match = currency.toFixed(20).match(/0\.0*([123456789]{1}\d{1,3})/);
     if (match) {
-      return type === "$" ? (
+      return nativeCurrency === "$" ? (
         <span>${match[0]}</span>
       ) : (
-        <span>
+        <span className="flex items-center gap-1">
           {match[0]}
-          <span> {type}</span>
+          <span> {nativeCurrency}</span>
         </span>
       );
     } else return <span>null</span>;
@@ -34,7 +34,7 @@ export function formatCurrency(
     if (match) {
       const groupIndex = match[0].indexOf(match[1]);
 
-      return type === "$" ? (
+      return nativeCurrency === "$" ? (
         <span title={`${match[0]}`}>
           $0.0
           <sub>{groupIndex - 2}</sub>
@@ -45,7 +45,7 @@ export function formatCurrency(
           0.0
           <sub>{groupIndex - 2}</sub>
           {match[1]}
-          <span> {type}</span>
+          <span> {nativeCurrency}</span>
         </span>
       );
     } else return <span>null</span>; //we never expect this, but just in case
@@ -54,10 +54,10 @@ export function formatCurrency(
 
 export function formatPercentage(percentage: number): string {
   const MIN_MAX_PRECISION = 2;
-  return `${toLocaleString(percentage, MIN_MAX_PRECISION, MIN_MAX_PRECISION)}`;
+  return `${percentage.toFixed(MIN_MAX_PRECISION)}`;
 }
 
-export function formatCompactNumber(number: number) {
+export function formatCompactNumber(number: number, nativeCurrency?: string) {
   const MINPRECISION = 0;
   //Don't expect this to exer happen but it is here just in case
   if (number < 1) {
@@ -65,6 +65,9 @@ export function formatCompactNumber(number: number) {
   }
 
   if (number < 1000) {
+    if (nativeCurrency) {
+      return `${Math.round(number).toString()} ${nativeCurrency}`;
+    }
     return Math.round(number).toString();
   }
 
@@ -72,23 +75,53 @@ export function formatCompactNumber(number: number) {
 
   if (number >= 1000 && number < 1000000) {
     compactNumber = number / 1000;
+    if (nativeCurrency) {
+      return `${toLocaleString(
+        compactNumber,
+        MINPRECISION
+      )}K ${nativeCurrency}`;
+    }
     return `${toLocaleString(compactNumber, MINPRECISION)}K`;
   }
 
   if (number >= 1000000 && number < 1000000000) {
     compactNumber = number / 1000000;
+    if (nativeCurrency) {
+      return `${toLocaleString(
+        compactNumber,
+        MINPRECISION
+      )}M ${nativeCurrency}`;
+    }
     return `${toLocaleString(compactNumber, MINPRECISION)}M`;
   }
   if (number >= 1000000000 && number < 1000000000000) {
     compactNumber = number / 1000000000;
+    if (nativeCurrency) {
+      return `${toLocaleString(
+        compactNumber,
+        MINPRECISION
+      )}B ${nativeCurrency}`;
+    }
     return `${toLocaleString(compactNumber, MINPRECISION)}B`;
   }
   if (number >= 1000000000000 && number < 1000000000000000) {
     compactNumber = number / 1000000000000;
+    if (nativeCurrency) {
+      return `${toLocaleString(
+        compactNumber,
+        MINPRECISION
+      )}T ${nativeCurrency}`;
+    }
     return `${toLocaleString(compactNumber, MINPRECISION)}T`;
   }
   if (number >= 1000000000000000) {
     compactNumber = number / 1000000000000000;
+    if (nativeCurrency) {
+      return `${toLocaleString(
+        compactNumber,
+        MINPRECISION
+      )}Q ${nativeCurrency}`;
+    }
     return `${toLocaleString(compactNumber, MINPRECISION)}Q`;
   }
 
@@ -104,4 +137,21 @@ function toLocaleString(
     maximumFractionDigits: maxFractionDigits,
     minimumFractionDigits: minFractionDigits,
   });
+}
+
+export function toNativeCurrencyCompact(
+  dollarAmmount: number,
+  currentNativeCurrencyPrice: number,
+  nativeCurrency: string
+) {
+  const nativeCurrencyConversion = dollarAmmount / currentNativeCurrencyPrice;
+  return formatCompactNumber(nativeCurrencyConversion, nativeCurrency);
+}
+export function toNativeCurrency(
+  dollarAmmount: number,
+  currentNativeCurrencyPrice: number,
+  nativeCurrency: string
+) {
+  const nativeCurrencyConversion = dollarAmmount / currentNativeCurrencyPrice;
+  return formatCurrency(nativeCurrencyConversion, nativeCurrency);
 }

@@ -9,6 +9,7 @@ type TrendingListItemProps = {
   price_change_perventage_24h: number;
   id: number | string;
   currencySymbol?: string;
+  type?: "NFT" | "COIN";
 };
 
 const TrendingListItem = ({
@@ -18,19 +19,24 @@ const TrendingListItem = ({
   price_change_perventage_24h,
   id,
   currencySymbol,
+  type = "COIN",
 }: TrendingListItemProps) => {
   return (
     <li className="font-body-s">
       <Link
         href={`/${id}`}
         prefetch={false}
-        className="flex h-10 items-center justify-between"
+        className="flex h-10 items-center justify-between gap-1"
       >
         <div className="flex gap-2">
-          <div className="h-6 w-6 rounded-full overflow-hidden flex items-center justify-center">
+          <div
+            className={`${
+              type === "NFT" ? "rounded" : "rounded-full"
+            } min-h-6 min-w-6 max-h-6 max-w-6 overflow-hidden flex items-center justify-center`}
+          >
             <img src={image} loading="lazy" className="object-cover" />
           </div>
-          {name}
+          <div className="w-full line-clamp-1">{name}</div>
         </div>
 
         <div className="flex gap-1">

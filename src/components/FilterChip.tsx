@@ -38,7 +38,7 @@ const FilterChip = ({
         handleClick?.();
         setIsClicked(!isClicked);
       }}
-      className={`${padding} ${clickedStyles} h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2`}
+      className={`${padding} ${clickedStyles} h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}
     >
       {leadingIcon}
       {label}

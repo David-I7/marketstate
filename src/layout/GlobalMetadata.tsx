@@ -15,7 +15,7 @@ const GlobalMetadata = async ({ res }: Props) => {
   } = awaitedRes as Required<NetworkReqReturnType<GlobalMetadata>>;
 
   return (
-    <section className="flex font-body-s  gap-4 h-10 items-center px-3 border-t border-b border-outline-varient">
+    <section className="flex font-body-s overflow-y-auto gap-4 h-14 items-center px-3 border-t border-outline-varient">
       <p>
         <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
           Coins:

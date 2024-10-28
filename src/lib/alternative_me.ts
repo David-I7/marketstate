@@ -10,6 +10,8 @@ export type FearAndGreedData = {
   time_until_update: number;
 };
 
+export type NetworkReqFearAndGreedData = NetworkReqReturnType<FearAndGreedData>;
+
 const getFearAndGreed = async (): Promise<
   NetworkReqReturnType<FearAndGreedData>
 > => {

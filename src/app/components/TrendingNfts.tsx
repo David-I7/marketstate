@@ -19,7 +19,8 @@ const TrendingNfts = ({ data }: { data: RelevantTrendingData }) => {
           if (index > 2) return;
           return (
             <TrendingListItem
-              key={nft.id}
+              type="NFT"
+              key={`trending_${nft.id}`}
               image={nft.thumb}
               name={nft.name}
               currentPrice={nft.floor_price_in_native_currency}

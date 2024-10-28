@@ -19,7 +19,7 @@ const TrendingCoins = ({ data }: { data: RelevantTrendingData }) => {
           if (index > 2) return;
           return (
             <TrendingListItem
-              key={coin.item.id}
+              key={`trending_${coin.item.id}`}
               image={coin.item.small}
               name={coin.item.name}
               currentPrice={coin.item.data.price}

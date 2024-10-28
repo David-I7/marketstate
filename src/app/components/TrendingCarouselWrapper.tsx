@@ -1,21 +1,17 @@
 import { NetworkReqTrendingData } from "@/lib/coinGecko";
 import TrendingCarousel from "./TrendingCarousel";
 
-const TrendingHighlight = async ({
-  res,
-}: {
+type TrendingCarouselWrapperProps = {
   res: Promise<NetworkReqTrendingData>;
-}) => {
-  const awaitedRes = await res;
-  if (awaitedRes.error) throw awaitedRes.error;
-  const data = awaitedRes.data!;
-
-  return (
-    <>
-      <TrendingCarousel data={data} />
-      <button></button>
-    </>
-  );
 };
 
-export default TrendingHighlight;
+const TrendingCarouselWrapper = async ({
+  res,
+}: TrendingCarouselWrapperProps) => {
+  const awaitedRes = await res;
+  if (awaitedRes.error) throw awaitedRes.error;
+
+  return <TrendingCarousel data={awaitedRes.data!} />;
+};
+
+export default TrendingCarouselWrapper;

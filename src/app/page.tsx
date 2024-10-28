@@ -4,11 +4,11 @@ import getFearAndGreed from "@/lib/alternative_me";
 import { getGolbalMetadata } from "@/lib/coinMarketCap";
 import getOrSetCache from "@/services/redisDataAccess";
 import { CACHE_KEYS } from "@/data/api";
-import FearAndGreed from "./components/FearAndGreed";
 import CryptoTable from "./components/CryptoTable";
-import HighlightsContainer from "./components/HighlightsContainer";
-import TrendingHighlight from "./components/TrendingHighlight";
-import { getTrendingData } from "@/lib/coinGecko";
+import TrendingHighlights from "./components/TrendingHighlights";
+import { getCoinList, getTrendingData } from "@/lib/coinGecko";
+import FilterChipBar from "./components/FilterChipBar";
+import CryptoCurrencies from "./components/CryptoCurrencies";
 
 export default function Home() {
   const fearAndGreedData = getOrSetCache(
@@ -19,22 +19,18 @@ export default function Home() {
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata
   );
+  const coinList = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
-    <>
+    <main>
       <Suspense fallback={"Loading..."}>
         <GlobalMetadata res={globalMetadata} />
       </Suspense>
-      <HighlightsContainer>
-        <Suspense fallback={"Loading..."}>
-          <FearAndGreed res={fearAndGreedData} />
-        </Suspense>
-      </HighlightsContainer>
-      <HighlightsContainer>
-        <Suspense>
-          <TrendingHighlight res={trendingData} />
-        </Suspense>
-      </HighlightsContainer>
-    </>
+      <TrendingHighlights
+        fearAndGreedData={fearAndGreedData}
+        trendingData={trendingData}
+      />
+      <CryptoCurrencies res={coinList} />
+    </main>
   );
 }
