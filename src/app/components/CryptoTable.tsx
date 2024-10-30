@@ -5,19 +5,20 @@ import {
   formatCurrency,
   toNativeCurrencyCompact,
 } from "@/utils/numbers";
-import styles from "../home.module.css";
 import { MdStarOutline } from "react-icons/md";
+import ProgressBar from "@/components/ProgressBar";
+import SortArrow from "@/components/SortArrow";
+import LineChart from "@/components/LineChart";
+import Sparkline from "@/components/Sparkline";
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
 };
 
 export default async function CryptoTable({ data }: CryptoTableProps) {
-  console.log(styles.crypto_table);
-
   return (
     <>
-      <table className={`${styles.crypto_table} tabular-font font-body-s`}>
+      <table className={`tabular-font font-body-s`}>
         <colgroup>
           <col className="" />
           <col className="" />
@@ -32,16 +33,72 @@ export default async function CryptoTable({ data }: CryptoTableProps) {
           <col className="" />
         </colgroup>
         <thead>
-          <tr>
-            <th></th>
-            <th className="text-left">#</th>
-            <th className="text-left">Name</th>
-            <th className="text-right">Price</th>
-            <th className="text-right">1h%</th>
-            <th className="text-right">24%</th>
-            <th className="text-right">7d%</th>
-            <th className="text-right">Market Cap</th>
-            <th className="text-right">Volume{`(24h)`}</th>
+          <tr className="">
+            <th className=""></th>
+            <th className="text-left cursor-pointer">
+              <div className="flex items-center gap-1">
+                #
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+              </div>
+            </th>
+            <th className="text-left cursor-pointer">
+              <div className="flex items-center gap-1">
+                Name
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                Price
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                1h%
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                24h%
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                7d%
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                Market Cap
+              </div>
+            </th>
+            <th className="text-right cursor-pointer">
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow />
+                </span>
+                Volume{`(24h)`}
+              </div>
+            </th>
             <th className="text-right">Circulating supply</th>
             <th className="text-right">Last 7 days</th>
           </tr>
@@ -49,8 +106,8 @@ export default async function CryptoTable({ data }: CryptoTableProps) {
         <tbody>
           {data.map((coin) => {
             return (
-              <tr>
-                <td>
+              <tr key={`tr_${coin.id}`}>
+                <td className="">
                   <MdStarOutline size={18} />
                 </td>
                 <td>{coin.market_cap_rank}</td>
@@ -62,7 +119,7 @@ export default async function CryptoTable({ data }: CryptoTableProps) {
                     <div className="">
                       <div className="font-medium">{coin.name}</div>
 
-                      <span className="text-on-surface-body-varient-lowest">
+                      <span className="text-on-surface-body-varient-lowest font-body-xs">
                         {coin.symbol.toUpperCase()}
                       </span>
                     </div>
@@ -100,18 +157,21 @@ export default async function CryptoTable({ data }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="text-right">
-                  {formatCompactNumber(
-                    coin.circulating_supply,
-                    coin.symbol.toUpperCase()
-                  )}
+                  <ProgressBar
+                    symbol={coin.symbol}
+                    circulatingSupply={coin.circulating_supply}
+                    maxSupply={coin.max_supply}
+                  />
                 </td>
-                <td>Chart</td>
+                <td>
+                  <Sparkline sparklineData={coin.sparkline_in_7d.price} />
+                </td>
               </tr>
             );
           })}
         </tbody>
-        <tfoot></tfoot>
       </table>
+      <LineChart sparklineData={data[0].sparkline_in_7d.price} />
     </>
   );
 }

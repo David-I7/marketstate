@@ -112,6 +112,7 @@ img {
   /* OUTLINE */
   --color-outline-normal: #666666;
   --color-outline-varient: #cccccc;
+  --color-outline-varient-lowest: #f2f2f2;
 
   /* Inverse */
   --color-inverse-surface: #0b1740;
@@ -191,4 +192,86 @@ ul {
 
 .tabular-font {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+td:nth-child(3),
+th:nth-child(3) {
+  position: sticky;
+  background-color: var(--color-container-surface-lowest);
+  left: 34px;
+  z-index: 100;
+}
+
+/* This  needs to be added via js */
+/* td:nth-child(3)::after,
+th:nth-child(3)::after {
+  background: transparent;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 100%;
+  transform: translate(100%);
+  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
+} */
+
+td,
+th {
+  all: initial;
+}
+
+td {
+  display: table-cell;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: inherit;
+  vertical-align: middle;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+th {
+  display: table-cell;
+  text-wrap: nowrap;
+  vertical-align: middle;
+  font-weight: var(--fw-medium);
+  font-family: inherit;
+  font-size: inherit;
+  max-height: 40px;
+  height: 40px;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+  position: sticky;
+  background-color: var(--color-container-surface-lowest);
+  left: 0;
+}
+
+th {
+  border-block: 1px solid var(--color-outline-varient-lowest);
+  padding: 0 0.5rem;
+}
+
+td {
+  border-bottom: 1px solid var(--color-outline-varient-lowest);
+}
+
+.shadow-right {
+  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
+}
+
+.sort-arrow {
+  visibility: hidden;
+}
+
+th:hover .sort-arrow {
+  visibility: visible;
 }
