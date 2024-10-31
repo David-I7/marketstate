@@ -9,6 +9,7 @@ import TrendingHighlights from "./components/TrendingHighlights";
 import { getCoinList, getTrendingData } from "@/lib/coinGecko";
 import FilterChipBar from "./components/FilterChipBar";
 import CryptoCurrencies from "./components/CryptoCurrencies";
+import TestRerender from "./test/components/TestRerender";
 
 export default function Home() {
   const fearAndGreedData = getOrSetCache(
@@ -23,14 +24,16 @@ export default function Home() {
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
     <main>
-      <Suspense fallback={"Loading..."}>
+      {/* <Suspense fallback={"Loading..."}>
         <GlobalMetadata res={globalMetadata} />
       </Suspense>
       <TrendingHighlights
         fearAndGreedData={fearAndGreedData}
         trendingData={trendingData}
       />
+      */}
       <CryptoCurrencies res={coinList} />
+      {/* <TestRerender /> */}
     </main>
   );
 }

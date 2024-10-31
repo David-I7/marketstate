@@ -1,177 +1,259 @@
-import Percentage from "@/components/Percentage";
+"use client";
+
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import {
-  formatCompactNumber,
-  formatCurrency,
-  toNativeCurrencyCompact,
-} from "@/utils/numbers";
-import { MdStarOutline } from "react-icons/md";
-import ProgressBar from "@/components/ProgressBar";
+
 import SortArrow from "@/components/SortArrow";
-import LineChart from "@/components/LineChart";
-import Sparkline from "@/components/Sparkline";
+
+import { shellSort } from "@/utils/performance";
+import { useEffect, useState } from "react";
+import CryptoTableRow from "./CryptoTableRow";
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
 };
 
-export default async function CryptoTable({ data }: CryptoTableProps) {
+type SortOrder = {
+  field: keyof RelevantCoinListDataType;
+  order: "asc" | "desc";
+};
+
+export default function CryptoTable({ data }: CryptoTableProps) {
+  const [coins, setCoins] = useState(data);
+  const [sortOrder, setSortOrder] = useState<SortOrder>({
+    field: "market_cap_rank",
+    order: "asc",
+  }); //default order
+
+  useEffect(() => {});
+
+  const handleClick = (field: keyof (typeof coins)[0]) => {
+    if (sortOrder.field === field) {
+      if (sortOrder.order === "asc") {
+        setCoins([...shellSort(data, field, "desc")]);
+        setSortOrder({ field: field, order: "desc" });
+      } else {
+        setCoins([...shellSort(data, field, "asc")]);
+        setSortOrder({ field: field, order: "asc" });
+      }
+    } else if (sortOrder.field !== field) {
+      setCoins([...shellSort(data, field, "desc")]);
+      setSortOrder({ field: field, order: "desc" });
+    }
+  };
+
   return (
     <>
-      <table className={`tabular-font font-body-s`}>
-        <colgroup>
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-          <col className="" />
-        </colgroup>
-        <thead>
-          <tr className="">
-            <th className=""></th>
-            <th className="text-left cursor-pointer">
-              <div className="flex items-center gap-1">
-                #
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-              </div>
-            </th>
-            <th className="text-left cursor-pointer">
-              <div className="flex items-center gap-1">
-                Name
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                Price
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                1h%
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                24h%
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                7d%
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                Market Cap
-              </div>
-            </th>
-            <th className="text-right cursor-pointer">
-              <div className="flex items-center gap-1 justify-end">
-                <span className="sort-arrow">
-                  <SortArrow />
-                </span>
-                Volume{`(24h)`}
-              </div>
-            </th>
-            <th className="text-right">Circulating supply</th>
-            <th className="text-right">Last 7 days</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((coin) => {
-            return (
-              <tr key={`tr_${coin.id}`}>
-                <td className="">
-                  <MdStarOutline size={18} />
-                </td>
-                <td>{coin.market_cap_rank}</td>
-                <td>
-                  <div className="flex gap-2 items-center">
-                    <div className="overflow-hidden flex items-center justify-between rounded-full min-w-6 max-w-6 min-h-6 max-h-6">
-                      <img src={coin.image} className="object-cover" />
-                    </div>
-                    <div className="">
-                      <div className="font-medium">{coin.name}</div>
-
-                      <span className="text-on-surface-body-varient-lowest font-body-xs">
-                        {coin.symbol.toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
-                </td>
-                <td className="text-right">
-                  {formatCurrency(coin.current_price)}
-                </td>
-                <td>
-                  <Percentage
-                    percentage={coin.price_change_percentage_1h_in_currency}
-                  />
-                </td>
-                <td>
-                  <Percentage percentage={coin.price_change_percentage_24h} />
-                </td>
-                <td>
-                  <Percentage
-                    percentage={coin.price_change_percentage_7d_in_currency}
-                  />
-                </td>
-                <td className="text-right">
-                  {formatCompactNumber(coin.market_cap)}
-                </td>
-                <td>
-                  <div className="flex flex-col items-end">
-                    ${formatCompactNumber(coin.total_volume)}
-                    <span className="text-on-surface-body-varient-lowest font-body-xs text-nowrap">
-                      {toNativeCurrencyCompact(
-                        coin.total_volume,
-                        coin.current_price,
-                        coin.symbol.toLocaleUpperCase()
-                      )}
-                    </span>
-                  </div>
-                </td>
-                <td className="text-right">
-                  <ProgressBar
-                    symbol={coin.symbol}
-                    circulatingSupply={coin.circulating_supply}
-                    maxSupply={coin.max_supply}
-                  />
-                </td>
-                <td>
-                  <Sparkline sparklineData={coin.sparkline_in_7d.price} />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <LineChart sparklineData={data[0].sparkline_in_7d.price} />
+      <div
+        onScroll={(e) => {
+          if (e.currentTarget.scrollLeft > 0) {
+            document
+              .querySelectorAll(".shadow-right")
+              .forEach((element) => element.classList.remove("hidden"));
+          } else {
+            document
+              .querySelectorAll(".shadow-right")
+              .forEach((element) => element.classList.add("hidden"));
+          }
+        }}
+        className="overflow-x-auto"
+      >
+        <table className={`tabular-font font-body-s`}>
+          <colgroup>
+            <col className="" />
+            <col className="" />
+            <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px]" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+            <col className="" />
+          </colgroup>
+          <thead>
+            <tr className="">
+              <th className=""></th>
+              <th
+                onClick={() => handleClick("market_cap_rank")}
+                className={`text-left cursor-pointer`}
+              >
+                <div className="flex items-center gap-1">
+                  #
+                  <span>
+                    <SortArrow
+                      order={
+                        sortOrder.field === "market_cap_rank"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field === "market_cap_rank" ? true : false
+                      }
+                    />
+                  </span>
+                </div>
+              </th>
+              <th
+                onClick={() => handleClick("name")}
+                className="text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-1">
+                  Name
+                  <span>
+                    <SortArrow
+                      order={
+                        sortOrder.field === "name" ? sortOrder.order : "desc"
+                      }
+                      visible={sortOrder.field === "name" ? true : false}
+                    />
+                  </span>
+                  <div className="shadow-right hidden"></div>
+                </div>
+              </th>
+              <th
+                onClick={() => handleClick("current_price")}
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field === "current_price"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field === "current_price" ? true : false
+                      }
+                    />
+                  </span>
+                  Price
+                </div>
+              </th>
+              <th
+                onClick={() =>
+                  handleClick("price_change_percentage_1h_in_currency")
+                }
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field ===
+                        "price_change_percentage_1h_in_currency"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field ===
+                        "price_change_percentage_1h_in_currency"
+                          ? true
+                          : false
+                      }
+                    />
+                  </span>
+                  1h%
+                </div>
+              </th>
+              <th
+                onClick={() => handleClick("price_change_percentage_24h")}
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field === "price_change_percentage_24h"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field === "price_change_percentage_24h"
+                          ? true
+                          : false
+                      }
+                    />
+                  </span>
+                  24h%
+                </div>
+              </th>
+              <th
+                onClick={() =>
+                  handleClick("price_change_percentage_7d_in_currency")
+                }
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field ===
+                        "price_change_percentage_7d_in_currency"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field ===
+                        "price_change_percentage_7d_in_currency"
+                          ? true
+                          : false
+                      }
+                    />
+                  </span>
+                  7d%
+                </div>
+              </th>
+              <th
+                onClick={() => handleClick("market_cap")}
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field === "market_cap"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={sortOrder.field === "market_cap" ? true : false}
+                    />
+                  </span>
+                  Market Cap
+                </div>
+              </th>
+              <th
+                onClick={() => handleClick("total_volume")}
+                className="text-right cursor-pointer"
+              >
+                <div className="flex items-center gap-1 justify-end">
+                  <span className="sort-arrow">
+                    <SortArrow
+                      order={
+                        sortOrder.field === "total_volume"
+                          ? sortOrder.order
+                          : "desc"
+                      }
+                      visible={
+                        sortOrder.field === "total_volume" ? true : false
+                      }
+                    />
+                  </span>
+                  Volume{`(24h)`}
+                </div>
+              </th>
+              <th className="text-right">Circulating supply</th>
+              <th className="text-right">Last 7 days</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((coin) => {
+              return <CryptoTableRow key={`tr_${coin.id}`} coin={coin} />;
+            })}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

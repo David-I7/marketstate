@@ -9,8 +9,8 @@ export default function Sparkline({
 }) {
   return (
     <Sparklines
-      svgWidth={130}
-      svgHeight={40}
+      svgWidth={"130"}
+      svgHeight={"100%"}
       width={130}
       height={40}
       data={sparklineData}

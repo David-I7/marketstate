@@ -1,6 +1,6 @@
 "use client";
 
-import { getChartColor, getDailyLabels } from "@/utils/chart";
+import { getChartColor, getDailyLabels, getStepSize } from "@/utils/chart";
 import {
   Chart as ChartJS,
   LineController,
@@ -40,11 +40,20 @@ export default function LineChart({
         datasets: [
           {
             data: sparklineData,
-            pointBackgroundColor: "transparent",
+            pointBackgroundColor: "red",
             pointBorderColor: "",
+            pointStyle: "circle",
             borderColor: getChartColor(sparklineData),
             borderWidth: 1,
           },
+          // {
+          //   data: sparklineData,
+          //   pointBackgroundColor: "orange",
+          //   pointBorderColor: "",
+          //   pointStyle: "circle",
+          //   borderColor: getChartColor(sparklineData),
+          //   borderWidth: 1,
+          // },
         ],
       },
       options: {
@@ -53,11 +62,13 @@ export default function LineChart({
             display: false,
           },
           tooltip: {
+            usePointStyle: true,
             position: "nearest",
             intersect: false,
             callbacks: {
               label: function (context: any) {
-                return `Price: $${Math.round(context.raw)}`;
+                console.log(context.dataset);
+                return `BTC Price: $${Math.round(context.raw)}`;
               },
             },
           },
@@ -78,11 +89,11 @@ export default function LineChart({
           y: {
             position: "right",
             grid: {
-              color: "rgba(0,0,0,0.03)",
+              color: "rgba(0,0,0,0.05)",
             },
             ticks: {
-              stepSize: 2500,
-              align: "center",
+              stepSize: getStepSize(sparklineData),
+              align: "inner",
               callback: function (value, index, values) {
                 // Custom formatting function for y-axis labels
                 return `$${value}`;

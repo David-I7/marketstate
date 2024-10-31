@@ -18,7 +18,28 @@ export function getDailyLabels(sparklineData: number[]) {
       daysAgo -= 1;
     }
     counter += 1;
-
-    return format(subDays(new Date(), daysAgo), "dd/MM/yyyy");
+    return format(subDays(new Date(), daysAgo), "d MMM");
   });
+}
+
+export function getStepSize(sparklineData: number[]): number {
+  const min = Math.min(...sparklineData);
+  const max = Math.max(...sparklineData);
+
+  const dif = max - min;
+
+  return Math.round(dif / 2);
+}
+
+export function getMarketCapSparkline(
+  sparklineData: number[],
+  circulatingSupply: number
+) {
+  const marketCapSparkline: number[] = [];
+
+  sparklineData.forEach((price) => {
+    marketCapSparkline.push(price * circulatingSupply);
+  });
+
+  return marketCapSparkline;
 }

@@ -206,13 +206,13 @@ th:nth-child(3) {
   background-color: var(--color-container-surface-lowest);
   left: 34px;
   z-index: 100;
+  max-width: 0;
 }
 
 /* This  needs to be added via js */
-/* td:nth-child(3)::after,
-th:nth-child(3)::after {
+
+.shadow-right {
   background: transparent;
-  content: "";
   position: absolute;
   top: 0;
   right: 0;
@@ -220,7 +220,7 @@ th:nth-child(3)::after {
   height: 100%;
   transform: translate(100%);
   box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
-} */
+}
 
 td,
 th {
@@ -266,10 +266,6 @@ td {
 
 .shadow-right {
   box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
-}
-
-.sort-arrow {
-  visibility: hidden;
 }
 
 th:hover .sort-arrow {
