@@ -15,7 +15,7 @@ const GlobalMetadata = async ({ res }: Props) => {
   } = awaitedRes as Required<NetworkReqReturnType<GlobalMetadata>>;
 
   return (
-    <section className="flex font-body-s overflow-y-auto gap-4 h-14 items-center px-3 border-t border-outline-varient">
+    <section className="flex font-body-s overflow-y-auto gap-4 h-12 items-center px-3 border-t  border-outline-varient absolute top-14 left-0 right-0">
       <p>
         <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
           Coins:
@@ -34,9 +34,9 @@ const GlobalMetadata = async ({ res }: Props) => {
         </span>
         {formatCompactNumber(data.quote.USD.total_market_cap)}
         <Percentage
-          percentage={formatPercentage(
+          percentage={
             data.quote.USD.total_market_cap_yesterday_percentage_change
-          )}
+          }
         />
       </p>
       <p className="flex gap-1 items-center">
@@ -45,9 +45,9 @@ const GlobalMetadata = async ({ res }: Props) => {
         </span>
         {formatCompactNumber(data.quote.USD.total_volume_24h)}
         <Percentage
-          percentage={formatPercentage(
+          percentage={
             data.quote.USD.total_volume_24h_yesterday_percentage_change
-          )}
+          }
         />
       </p>
       <p className="flex gap-1">

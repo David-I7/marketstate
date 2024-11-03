@@ -11,7 +11,11 @@ const TrendingCarouselWrapper = async ({
   const awaitedRes = await res;
   if (awaitedRes.error) throw awaitedRes.error;
 
-  return <TrendingCarousel data={awaitedRes.data!} />;
+  return (
+    <>
+      <TrendingCarousel data={awaitedRes.data!} />
+    </>
+  );
 };
 
 export default TrendingCarouselWrapper;

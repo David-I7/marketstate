@@ -13,19 +13,21 @@ const TrendingHighlights = async ({
   fearAndGreedData: Promise<NetworkReqFearAndGreedData>;
 }) => {
   return (
-    <>
-      <h1 className="my-6">Highlights</h1>
-      <HighlightsContainer>
-        <Suspense fallback={"Loading FearAndGreed..."}>
-          <FearAndGreed res={fearAndGreedData} />
-        </Suspense>
-      </HighlightsContainer>
-      <HighlightsContainer>
-        <Suspense fallback={"Loading Trending..."}>
-          <TrendingCarouselWrapper res={trendingData} />
-        </Suspense>
-      </HighlightsContainer>
-    </>
+    <section>
+      <h1 className="mb-6">Highlights</h1>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <HighlightsContainer>
+          <Suspense fallback={"Loading Trending..."}>
+            <TrendingCarouselWrapper res={trendingData} />
+          </Suspense>
+        </HighlightsContainer>
+        <HighlightsContainer>
+          <Suspense fallback={"Loading FearAndGreed..."}>
+            <FearAndGreed res={fearAndGreedData} />
+          </Suspense>
+        </HighlightsContainer>
+      </div>
+    </section>
   );
 };
 

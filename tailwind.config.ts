@@ -20,6 +20,7 @@ const config: Config = {
       },
       colors: {
         primary: "#2d5dff",
+        primary100: "#CBD6FF",
         secondary: "#333",
         "price-increasing": "#13BE49",
         "price-decreasing": "#E00033",

@@ -42,9 +42,7 @@ const TrendingListItem = ({
         <div className="flex gap-1">
           {formatCurrency(currentPrice, currencySymbol)}
 
-          <Percentage
-            percentage={formatPercentage(price_change_perventage_24h)}
-          />
+          <Percentage percentage={price_change_perventage_24h} />
         </div>
       </Link>
     </li>

@@ -11,7 +11,21 @@ import FilterChipBar from "./components/FilterChipBar";
 import CryptoCurrencies from "./components/CryptoCurrencies";
 import TestRerender from "./test/components/TestRerender";
 
-export default function Home() {
+import { headers } from "next/headers";
+import { UAParser } from "ua-parser-js";
+
+type Props = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default async function Home() {
+  // console.log(await searchParams);
+  // const h = await headers();
+  // const cua = h.get("user-agent")!;
+  // console.log(cua);
+  // const ua = new UAParser(cua);
+  // console.log(ua.getResult().device);
+
   const fearAndGreedData = getOrSetCache(
     CACHE_KEYS.fearAndGreed,
     getFearAndGreed
@@ -23,15 +37,15 @@ export default function Home() {
   const coinList = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
-    <main>
-      {/* <Suspense fallback={"Loading..."}>
+    <main className="px-3 mt-[72px]">
+      <Suspense fallback={"Loading..."}>
         <GlobalMetadata res={globalMetadata} />
       </Suspense>
       <TrendingHighlights
         fearAndGreedData={fearAndGreedData}
         trendingData={trendingData}
       />
-      */}
+
       <CryptoCurrencies res={coinList} />
       {/* <TestRerender /> */}
     </main>

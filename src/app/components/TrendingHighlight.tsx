@@ -13,7 +13,6 @@ const TrendingHighlight = async ({
   return (
     <>
       <TrendingCarousel data={data} />
-      <button></button>
     </>
   );
 };

@@ -9,13 +9,13 @@ type BottomSheetProps = {
 
 const BottomSheet = ({ heading, children }: BottomSheetProps) => {
   return (
-    <section className="flex flex-col">
+    <dialog className="flex flex-col">
       <header className="h-14 border-b border-b-outline-varient text-on-surface-heading">
         {heading}
         <IconTarget hover="" icon={<MdClose size={24} />} />
       </header>
       {children}
-    </section>
+    </dialog>
   );
 };
 

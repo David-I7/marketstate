@@ -9,12 +9,13 @@ const IconTarget = ({
   height = "min-h-10 h-10",
   round = "rounded-full",
   hover = "hover:brightness-85",
+  color = "bg-surface",
   icon,
 }: IconTarget) => {
   return (
     <div
       onClick={handleClick}
-      className={`${width} ${height} ${round} ${hover} bg-surface grid place-content-center cursor-pointer`}
+      className={`${width} ${height} ${round} ${hover} ${color} grid place-content-center cursor-pointer`}
     >
       {icon}
     </div>

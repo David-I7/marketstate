@@ -4,7 +4,7 @@ import { MdOutlineDashboardCustomize } from "react-icons/md";
 
 const FilterChipBar = () => {
   return (
-    <section className="flex gap-2">
+    <section className="flex gap-2 overflow-y-auto">
       <FilterChip
         leadingIcon={<MdOutlineDashboardCustomize size={18} />}
         label={"Customize"}

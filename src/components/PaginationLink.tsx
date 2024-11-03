@@ -1,4 +1,3 @@
-import { useRouter } from "next/router";
 import Link from "next/link";
 import { MdChevronLeft, MdChevronRight, MdMoreHoriz } from "react-icons/md";
 
@@ -36,6 +35,8 @@ const PaginationLink = ({
       {type === "BACK" && (
         <li>
           <Link
+            aria-label="Previous page"
+            aria-disabled={backPage?.disabled}
             href={`/?page=${backPage?.pageNumber}`}
             className={`${
               backPage?.disabled ? "disabled" : ""
@@ -48,6 +49,7 @@ const PaginationLink = ({
       {type === "NEXT" && (
         <li>
           <Link
+            aria-label="Next page"
             aria-disabled={nextPage?.disabled}
             href={`/?page=${nextPage?.pageNumber}`}
             className={`${
@@ -62,6 +64,8 @@ const PaginationLink = ({
         <>
           <li>
             <Link
+              aria-current={selected}
+              aria-label={`Page ${pageNumber}`}
               prefetch={false}
               role="button"
               href={`/?page=${pageNumber}`}

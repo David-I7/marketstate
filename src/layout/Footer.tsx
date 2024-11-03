@@ -3,7 +3,7 @@ import FullLogo from "@/components/FullLogo";
 
 const Footer = () => {
   return (
-    <footer className="bg-inverse-surface text-inverse-on-surface-varient flex flex-col gap-6 py-3 px-3">
+    <footer className="bg-inverse-surface text-inverse-on-surface-varient flex flex-col gap-6 py-3 px-3 mt-32">
       <FullLogo nameColor="text-inverse-on-surface" />
       <div className="flex flex-col gap-6 md:flex-row pb-10">
         <section>
