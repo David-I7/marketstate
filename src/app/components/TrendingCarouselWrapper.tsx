@@ -1,5 +1,7 @@
 import { NetworkReqTrendingData } from "@/lib/coinGecko";
 import TrendingCarousel from "./TrendingCarousel";
+import HighlightsSizeWrapper from "./HighlightsSizeWrapper";
+import HighlightsContainer from "./HighlightsContainer";
 
 type TrendingCarouselWrapperProps = {
   res: Promise<NetworkReqTrendingData>;
@@ -13,7 +15,11 @@ const TrendingCarouselWrapper = async ({
 
   return (
     <>
-      <TrendingCarousel data={awaitedRes.data!} />
+      <HighlightsSizeWrapper startSize={0} endSize={1024}>
+        <HighlightsContainer className="lg:hidden">
+          <TrendingCarousel data={awaitedRes.data!} />
+        </HighlightsContainer>
+      </HighlightsSizeWrapper>
     </>
   );
 };

@@ -48,7 +48,7 @@ const config: Config = {
 
         "inverse-surface": "#0b1740",
         "inverse-on-surface": "#f2f2f2",
-        "inverse-on-surface-varient": "#E5E5E5",
+        "inverse-on-surface-varient": "#cccccc",
         "inverse-primary": "#96aeff",
 
         dark: {},

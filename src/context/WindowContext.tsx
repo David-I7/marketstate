@@ -7,37 +7,22 @@ const initialContextValue: InitContextVal = 1024;
 
 export const WindowContext = createContext<InitContextVal>(initialContextValue);
 
-const useWindowContext = (initSize: InitContextVal) => {
-  const [size, setSize] = useState<InitContextVal>(initSize);
-
-  const handleResize = () => {
-    if (window.innerWidth <= 640) {
-      setSize(640);
-    } else if (window.innerWidth > 640 && window.innerWidth <= 768) {
-      setSize(768);
-    } else {
-      setSize(1024);
-    }
-  };
-
-  useLayoutEffect(() => {
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return window.removeEventListener("resize", handleResize);
-  }, []);
+const useWindowContext = (initSize: "mobile" | "tablet" | "pc") => {
+  const [size, setSize] = useState<InitContextVal>(
+    initSize === "mobile" ? 640 : initSize === "tablet" ? 768 : 1024
+  );
 
   return size;
 };
 
 type WindowProviderProps = {
   children: ReactNode;
+  deviceType: "mobile" | "tablet" | "pc";
 };
 
-const WindowProvider = ({ children }: WindowProviderProps) => {
+const WindowProvider = ({ children, deviceType }: WindowProviderProps) => {
   return (
-    <WindowContext.Provider value={useWindowContext(1024)}>
+    <WindowContext.Provider value={useWindowContext(deviceType)}>
       {children}
     </WindowContext.Provider>
   );

@@ -5,11 +5,8 @@ import TrendingNfts from "./TrendingNfts";
 import { useEffect, useRef, useState } from "react";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import PageBubble from "./PageBubble";
-import { useContext } from "react";
-import { WindowContext } from "@/context/WindowContext";
 
 const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
-  const size = useContext(WindowContext);
   const trendingRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<number>(0);
   useEffect(() => {
@@ -69,26 +66,25 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(trendingRef.current!);
 
+    // Refs get set to null when component unmounts so we store a reference to that element
+    const observedElement = trendingRef.current!;
+
     return () => {
       clearInterval(intervalId);
-      resizeObserver.unobserve(trendingRef.current!);
+      resizeObserver.unobserve(observedElement);
     };
   });
 
   return (
     <>
-      {size < 1024 && (
-        <>
-          <div ref={trendingRef} className="flex gap-3">
-            <TrendingCoins data={data} />
-            <TrendingNfts data={data} />
-          </div>
-          <div className="flex gap-1 justify-center items-end h-4">
-            <PageBubble index={0} selectedIndex={index} setIndex={setIndex} />
-            <PageBubble index={1} selectedIndex={index} setIndex={setIndex} />
-          </div>{" "}
-        </>
-      )}
+      <div ref={trendingRef} className="flex gap-3">
+        <TrendingCoins data={data} />
+        <TrendingNfts data={data} />
+      </div>
+      <div className="flex gap-1 justify-center items-end h-4">
+        <PageBubble index={0} selectedIndex={index} setIndex={setIndex} />
+        <PageBubble index={1} selectedIndex={index} setIndex={setIndex} />
+      </div>
     </>
   );
 };

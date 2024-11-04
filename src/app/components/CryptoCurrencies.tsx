@@ -11,8 +11,8 @@ const CryptoCurrencies = async ({
   if (awaitedRes.error) throw awaitedRes.error;
 
   return (
-    <section>
-      <h2>CryptoCurrencies</h2>
+    <section className="mt-6">
+      <h2 className="mb-4">CryptoCurrencies</h2>
       <FilterChipBar />
       <CryptoTableState data={awaitedRes.data!} />
     </section>

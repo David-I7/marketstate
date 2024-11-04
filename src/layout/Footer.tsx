@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="flex flex-col gap-6 md:flex-row pb-10">
         <section>
           <h3 className="text-inverse-on-surface pb-2">Our Mission</h3>
-          <p>
+          <p className="font-body-s text-inverse-on-surface-varient">
             At MarketState, our mission is to empower individuals by providing
             accurate and up-to-date information on the cryptocurrency market. We
             display real-time cryptocurrency market capitalization, trends, and
@@ -18,7 +18,7 @@ const Footer = () => {
         </section>
         <section>
           <h3 className="text-inverse-on-surface pb-2">Our Goal</h3>
-          <p>
+          <p className="font-body-s text-inverse-on-surface-varient">
             Our goal is to educate users—from beginners to seasoned
             investors—about the digital currency landscape through accessible
             tools, expert insights, and educational resources. With transparency

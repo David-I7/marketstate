@@ -13,18 +13,32 @@ import TestRerender from "./test/components/TestRerender";
 
 import { headers } from "next/headers";
 import { UAParser } from "ua-parser-js";
+import WindowProvider from "@/context/WindowContext";
+import HomeProvider from "@/context/HomeContext";
+import { validatePerPage, validatePage } from "@/utils/validation";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default async function Home() {
-  // console.log(await searchParams);
-  // const h = await headers();
-  // const cua = h.get("user-agent")!;
-  // console.log(cua);
-  // const ua = new UAParser(cua);
-  // console.log(ua.getResult().device);
+export default async function Home({ searchParams }: Props) {
+  const sParams = await searchParams;
+  const h = await headers();
+  const cua = h.get("user-agent")!;
+  const ua = new UAParser(cua);
+  const device = ua.getDevice();
+
+  const deviceType =
+    device.type === "mobile"
+      ? "mobile"
+      : device.type === "tablet" || (device.type === undefined && device.vendor)
+      ? "tablet"
+      : "pc";
+
+  const PER_PAGE = sParams["per_page"];
+  const PAGE = sParams["page"];
+
+  console.log(PER_PAGE, PAGE);
 
   const fearAndGreedData = getOrSetCache(
     CACHE_KEYS.fearAndGreed,
@@ -37,17 +51,21 @@ export default async function Home() {
   const coinList = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
-    <main className="px-3 mt-[72px]">
-      <Suspense fallback={"Loading..."}>
-        <GlobalMetadata res={globalMetadata} />
-      </Suspense>
-      <TrendingHighlights
-        fearAndGreedData={fearAndGreedData}
-        trendingData={trendingData}
-      />
+    <HomeProvider perPage="1" page="1">
+      <WindowProvider deviceType={deviceType}>
+        <main className="px-3 mt-[72px] mx-auto max-w-[1200px]">
+          <Suspense fallback={"Loading..."}>
+            <GlobalMetadata res={globalMetadata} />
+          </Suspense>
+          <TrendingHighlights
+            fearAndGreedData={fearAndGreedData}
+            trendingData={trendingData}
+          />
 
-      <CryptoCurrencies res={coinList} />
-      {/* <TestRerender /> */}
-    </main>
+          <CryptoCurrencies res={coinList} />
+          {/* <TestRerender /> */}
+        </main>
+      </WindowProvider>
+    </HomeProvider>
   );
 }

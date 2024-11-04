@@ -3,30 +3,37 @@ import IconTarget from "./IconTarget";
 
 type RadioButtonProps = {
   value: string;
-  name: string;
-  checked?: boolean;
+  checkedIndex?: boolean;
+  onClick: (index: number) => void;
+  index: number;
 };
 
-const RadioButton = ({ value, name, checked }: RadioButtonProps) => {
-  const checkedStylesInner = checked ? "bg-primary" : "";
-  const checkedStylesOuter = checked
+const RadioButton = ({
+  value,
+  checkedIndex,
+  onClick,
+  index,
+}: RadioButtonProps) => {
+  const checkedStylesInner = checkedIndex ? "bg-primary" : "";
+  const checkedStylesOuter = checkedIndex
     ? "border-primary"
     : "group-hover:bg-primary100 border-outline-normal transition-colors";
 
   return (
     <IconTarget
+      handleClick={() => onClick(index)}
       round="rounded-full"
       hover="hover:bg-surface transition-colors"
       color="group bg-surface-container-lowest"
       icon={
         <div
-          className={`${checkedStylesOuter} min-w-6 min-h-6 rounded-full border  flex items-center justify-center `}
+          aria-checked={checkedIndex}
+          aria-label={value}
+          data-value={value}
+          className={`${checkedStylesOuter} min-w-6 min-h-6 rounded-full border flex items-center justify-center transition-colors `}
         >
           <div
-            aria-checked={checked}
-            aria-label={value}
-            data-value={value}
-            className={`${checkedStylesInner} w-4 h-4 rounded-full`}
+            className={`${checkedStylesInner} w-4 h-4 rounded-full transition-colors`}
           ></div>
         </div>
       }

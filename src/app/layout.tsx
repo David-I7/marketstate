@@ -30,11 +30,9 @@ export default function RootLayout({
         />
       </head>
       <body className="">
-        <WindowProvider>
-          <Header />
-          {children}
-          <Footer />
-        </WindowProvider>
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );
