@@ -1,9 +1,9 @@
 "use client";
 
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-
+import { useContext } from "react";
+import { CryptoTableContext } from "../context/CryptoTableProvider";
 import SortArrow from "@/components/SortArrow";
-
 import { shellSort } from "@/utils/performance";
 import { useEffect, useState } from "react";
 import CryptoTableRow from "./CryptoTableRow";

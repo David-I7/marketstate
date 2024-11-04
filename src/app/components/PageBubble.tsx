@@ -9,7 +9,6 @@ type PageBubbleProps = {
 const PageBubble = ({ selectedIndex, setIndex, index }: PageBubbleProps) => {
   const conditionalStyles = selectedIndex === index ? `bg-primary` : "";
   const handleIndexChange = () => {
-    console.log(index, selectedIndex);
     if (selectedIndex === index) return;
     setIndex(index);
   };

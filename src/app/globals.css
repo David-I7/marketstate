@@ -151,6 +151,13 @@ body {
   min-height: 100vh;
 }
 
+a.disabled {
+  pointer-events: none;
+  cursor: default;
+  color: var(--color-state-disabled);
+}
+
+ol,
 ul {
   list-style-type: none;
 }
@@ -194,6 +201,24 @@ ul {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.absolute-horizontal-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.absolute-vertical-center {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 table {
   border-collapse: collapse;
   max-width: 100%;
@@ -205,7 +230,7 @@ th:nth-child(3) {
   position: sticky;
   background-color: var(--color-container-surface-lowest);
   left: 34px;
-  z-index: 100;
+  z-index: 10;
   max-width: 0;
 }
 
@@ -253,6 +278,7 @@ td:nth-child(1) {
   position: sticky;
   background-color: var(--color-container-surface-lowest);
   left: 0;
+  z-index: 10;
 }
 
 th {
@@ -270,4 +296,28 @@ td {
 
 th:hover .sort-arrow {
   visibility: visible;
+}
+
+::-webkit-scrollbar {
+  height: 0.5rem;
+}
+::-webkit-scrollbar {
+  width: 0.5rem;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-container-surface-high);
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-container-surface-low);
+}
+::-webkit-scrollbar-track {
+  background-color: var(--color-container-surface-low);
+  border-radius: 0.5rem;
+}
+
+@supports (scrollbar-width: 1rem) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-container-surface-high)
+      var(--color-container-surface-low);
+  }
 }

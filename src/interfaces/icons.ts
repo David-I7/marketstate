@@ -12,4 +12,5 @@ export type IconTarget = {
   round?: string;
   icon: ReactNode;
   hover?: string;
+  color?: string;
 };

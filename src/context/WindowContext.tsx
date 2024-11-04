@@ -1,28 +1,30 @@
 "use client";
-import { Children, createContext, ReactNode } from "react";
+import { useState, createContext, ReactNode, useLayoutEffect } from "react";
 
-type InitContextVal = {
-  small: boolean;
-  medium: boolean;
-  large: boolean;
+type InitContextVal = 640 | 768 | 1024;
+
+const initialContextValue: InitContextVal = 1024;
+
+export const WindowContext = createContext<InitContextVal>(initialContextValue);
+
+const useWindowContext = (initSize: "mobile" | "tablet" | "pc") => {
+  const [size, setSize] = useState<InitContextVal>(
+    initSize === "mobile" ? 640 : initSize === "tablet" ? 768 : 1024
+  );
+
+  return size;
 };
-
-const initialContextValue: InitContextVal = {
-  small: false,
-  medium: false,
-  large: true,
-};
-
-const WindowContext = createContext<InitContextVal>(initialContextValue);
-
-const useWindowContext = () => {};
 
 type WindowProviderProps = {
   children: ReactNode;
+  deviceType: "mobile" | "tablet" | "pc";
 };
 
-// const WindowProvider = ({children} : WindowProviderProps) => {
-//   return <WindowContext.Provider value={}>
-//     {children}
-//   </WindowContext.Provider>
-// }
+const WindowProvider = ({ children, deviceType }: WindowProviderProps) => {
+  return (
+    <WindowContext.Provider value={useWindowContext(deviceType)}>
+      {children}
+    </WindowContext.Provider>
+  );
+};
+export default WindowProvider;

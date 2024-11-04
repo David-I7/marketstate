@@ -2,11 +2,17 @@ import { ReactNode } from "react";
 
 type HighlightsContainerProps = {
   children: ReactNode;
+  className?: string;
 };
 
-const HighlightsContainer = ({ children }: HighlightsContainerProps) => {
+const HighlightsContainer = ({
+  children,
+  className,
+}: HighlightsContainerProps) => {
   return (
-    <section className="h-[196px] sm:h-[180px] p-3 border border-outline-varient rounded-3xl overflow-hidden">
+    <section
+      className={`${className} h-[196px] lg:h-[180px] p-3 border border-outline-varient rounded-3xl overflow-hidden sm:flex-1`}
+    >
       {children}
     </section>
   );

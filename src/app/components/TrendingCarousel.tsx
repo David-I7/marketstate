@@ -2,14 +2,13 @@
 
 import TrendingCoins from "./TrendingCoins";
 import TrendingNfts from "./TrendingNfts";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import PageBubble from "./PageBubble";
 
 const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
   const trendingRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<number>(0);
-
   useEffect(() => {
     const PARENT_PADDING = -12;
 
@@ -67,9 +66,12 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(trendingRef.current!);
 
+    // Refs get set to null when component unmounts so we store a reference to that element
+    const observedElement = trendingRef.current!;
+
     return () => {
       clearInterval(intervalId);
-      resizeObserver.unobserve(trendingRef.current!);
+      resizeObserver.unobserve(observedElement);
     };
   });
 

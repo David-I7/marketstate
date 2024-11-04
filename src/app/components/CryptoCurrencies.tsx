@@ -1,6 +1,6 @@
-import CryptoTable from "./CryptoTable";
 import FilterChipBar from "./FilterChipBar";
 import { NetworkReqCoinList } from "@/lib/coinGecko";
+import CryptoTableState from "./CryptoTableState";
 
 const CryptoCurrencies = async ({
   res,
@@ -11,10 +11,10 @@ const CryptoCurrencies = async ({
   if (awaitedRes.error) throw awaitedRes.error;
 
   return (
-    <section>
-      <h2>CryptoCurrencies</h2>
+    <section className="mt-6">
+      <h2 className="mb-4">CryptoCurrencies</h2>
       <FilterChipBar />
-      <CryptoTable data={awaitedRes.data!} />
+      <CryptoTableState data={awaitedRes.data!} />
     </section>
   );
 };

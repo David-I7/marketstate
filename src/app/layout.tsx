@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/layout/Header";
 import Footer from "@/layout/Footer";
+import WindowProvider from "@/context/WindowContext";
 
 export const metadata: Metadata = {
   title: "MarketState",
@@ -29,9 +30,9 @@ export default function RootLayout({
         />
       </head>
       <body className="">
-        {/* <Header /> */}
+        <Header />
         {children}
-        {/* <Footer /> */}
+        <Footer />
       </body>
     </html>
   );

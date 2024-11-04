@@ -7,6 +7,7 @@ type FilledButtonProps = {
   isSpecial?: boolean;
   handleClick?: () => void;
   type?: "button" | "submit" | "reset";
+  customStyles?: string;
 };
 
 const FilledButton = ({
@@ -16,6 +17,7 @@ const FilledButton = ({
   trailingIcon,
   leadingIcon,
   isSpecial = false,
+  customStyles,
 }: FilledButtonProps) => {
   const padding =
     leadingIcon && trailingIcon
@@ -31,7 +33,7 @@ const FilledButton = ({
     : "bg-primary hover:brightness-85";
   return (
     <button
-      className={`${padding} ${bgColor} text-nowrap font-display text-on-primary rounded-md bg- flex gap-2 h-10 items-center text-body-m font-semibold`}
+      className={`${padding} ${bgColor} ${customStyles} text-nowrap font-display text-on-primary rounded-md bg- flex gap-2 h-10 items-center text-body-m font-semibold`}
       type={type}
       onClick={handleClick}
     >

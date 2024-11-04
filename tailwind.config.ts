@@ -20,6 +20,7 @@ const config: Config = {
       },
       colors: {
         primary: "#2d5dff",
+        primary100: "#CBD6FF",
         secondary: "#333",
         "price-increasing": "#13BE49",
         "price-decreasing": "#E00033",
@@ -47,7 +48,7 @@ const config: Config = {
 
         "inverse-surface": "#0b1740",
         "inverse-on-surface": "#f2f2f2",
-        "inverse-on-surface-varient": "#E5E5E5",
+        "inverse-on-surface-varient": "#cccccc",
         "inverse-primary": "#96aeff",
 
         dark: {},

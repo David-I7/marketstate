@@ -5,17 +5,37 @@ import IconTarget from "./IconTarget";
 type BottomSheetProps = {
   heading: ReactNode;
   children: ReactNode;
+  height?: string;
+  onClickClose: () => void;
 };
 
-const BottomSheet = ({ heading, children }: BottomSheetProps) => {
+const BottomSheet = ({
+  heading,
+  children,
+  height = "50vh",
+  onClickClose,
+}: BottomSheetProps) => {
   return (
-    <section className="flex flex-col">
-      <header className="h-14 border-b border-b-outline-varient text-on-surface-heading">
-        {heading}
-        <IconTarget hover="" icon={<MdClose size={24} />} />
-      </header>
-      {children}
-    </section>
+    <div className="fixed z-20 bottom-0 left-0 right-0">
+      <section
+        style={{ height: height }}
+        className={`flex flex-col mx-auto rounded-tr-3xl rounded-tl-3xl bg-surface-container-lowest w-full max-w-[640px] overflow-hidden`}
+      >
+        <header className="relative font-semibold font-display text-on-surface-heading text-xl flex justify-center items-center h-12 border-b border-b-outline-varient bg-surface-container-lowest">
+          {heading}
+
+          <div className="absolute right-0">
+            <IconTarget
+              handleClick={onClickClose}
+              hover="hover:bg-surface-container-normal"
+              color=""
+              icon={<MdClose size={24} />}
+            />
+          </div>
+        </header>
+        {children}
+      </section>
+    </div>
   );
 };
 

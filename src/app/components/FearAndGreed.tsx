@@ -15,7 +15,7 @@ const FearAndGreed = async ({ res }: Props) => {
   };
 
   return (
-    <div className="flex flex-col h-full w-full">
+    <div className="flex flex-col min-h-full w-full">
       <div className="flex items-center gap-2">
         <p className="font-body-m font-medium text-on-surface-heading-varient">
           Fear and Greed index
