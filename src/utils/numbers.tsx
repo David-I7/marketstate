@@ -2,16 +2,16 @@ import { ReactNode } from "react";
 
 export function formatCurrency(
   currency: number,
-  nativeCurrency: string = "$"
+  nativeCurrency: string = "$",
+  MINPRECISION = 2,
+  MAXPRECISION = 2
 ): ReactNode {
-  const MINPRECISION = 2;
-
   if (currency >= 1) {
     return nativeCurrency === "$" ? (
-      <span>${toLocaleString(currency, MINPRECISION, MINPRECISION)}</span>
+      <span>${toLocaleString(currency, MINPRECISION, MAXPRECISION)}</span>
     ) : (
       <span className="flex gap-1">
-        {toLocaleString(currency, MINPRECISION, MINPRECISION)}
+        {toLocaleString(currency, MINPRECISION, MAXPRECISION)}
         <span>{nativeCurrency}</span>
       </span>
     );
@@ -57,8 +57,12 @@ export function formatPercentage(percentage: number): string {
   return `${percentage.toFixed(MIN_MAX_PRECISION)}`;
 }
 
-export function formatCompactNumber(number: number, nativeCurrency?: string) {
-  const MINPRECISION = 0;
+export function formatCompactNumber(
+  number: number,
+  nativeCurrency?: string,
+  MINPRECISION = 0,
+  MAXPRECISION = 2
+) {
   //Don't expect this to exer happen but it is here just in case
   if (number < 1) {
     return formatPercentage(number);
@@ -78,10 +82,11 @@ export function formatCompactNumber(number: number, nativeCurrency?: string) {
     if (nativeCurrency) {
       return `${toLocaleString(
         compactNumber,
-        MINPRECISION
+        MINPRECISION,
+        MAXPRECISION
       )}K ${nativeCurrency}`;
     }
-    return `${toLocaleString(compactNumber, MINPRECISION)}K`;
+    return `${toLocaleString(compactNumber, MINPRECISION, MAXPRECISION)}K`;
   }
 
   if (number >= 1000000 && number < 1000000000) {
@@ -89,46 +94,50 @@ export function formatCompactNumber(number: number, nativeCurrency?: string) {
     if (nativeCurrency) {
       return `${toLocaleString(
         compactNumber,
-        MINPRECISION
+        MINPRECISION,
+        MAXPRECISION
       )}M ${nativeCurrency}`;
     }
-    return `${toLocaleString(compactNumber, MINPRECISION)}M`;
+    return `${toLocaleString(compactNumber, MINPRECISION, MAXPRECISION)}M`;
   }
   if (number >= 1000000000 && number < 1000000000000) {
     compactNumber = number / 1000000000;
     if (nativeCurrency) {
       return `${toLocaleString(
         compactNumber,
-        MINPRECISION
+        MINPRECISION,
+        MAXPRECISION
       )}B ${nativeCurrency}`;
     }
-    return `${toLocaleString(compactNumber, MINPRECISION)}B`;
+    return `${toLocaleString(compactNumber, MINPRECISION, MAXPRECISION)}B`;
   }
   if (number >= 1000000000000 && number < 1000000000000000) {
     compactNumber = number / 1000000000000;
     if (nativeCurrency) {
       return `${toLocaleString(
         compactNumber,
-        MINPRECISION
+        MINPRECISION,
+        MAXPRECISION
       )}T ${nativeCurrency}`;
     }
-    return `${toLocaleString(compactNumber, MINPRECISION)}T`;
+    return `${toLocaleString(compactNumber, MINPRECISION, MAXPRECISION)}T`;
   }
   if (number >= 1000000000000000) {
     compactNumber = number / 1000000000000000;
     if (nativeCurrency) {
       return `${toLocaleString(
         compactNumber,
-        MINPRECISION
+        MINPRECISION,
+        MAXPRECISION
       )}Q ${nativeCurrency}`;
     }
-    return `${toLocaleString(compactNumber, MINPRECISION)}Q`;
+    return `${toLocaleString(compactNumber, MINPRECISION, MAXPRECISION)}Q`;
   }
 
   return "null"; //will happen only the number >= 1QD fails
 }
 
-function toLocaleString(
+export function toLocaleString(
   number: number,
   minFractionDigits: number = 2,
   maxFractionDigits: number = 2
@@ -142,16 +151,30 @@ function toLocaleString(
 export function toNativeCurrencyCompact(
   dollarAmmount: number,
   currentNativeCurrencyPrice: number,
-  nativeCurrency: string
+  nativeCurrency: string,
+  MINPRECISION = 0,
+  MAXPRECISION = 2
 ) {
   const nativeCurrencyConversion = dollarAmmount / currentNativeCurrencyPrice;
-  return formatCompactNumber(nativeCurrencyConversion, nativeCurrency);
+  return formatCompactNumber(
+    nativeCurrencyConversion,
+    nativeCurrency,
+    MINPRECISION,
+    MAXPRECISION
+  );
 }
 export function toNativeCurrency(
   dollarAmmount: number,
   currentNativeCurrencyPrice: number,
-  nativeCurrency: string
+  nativeCurrency: string,
+  MINPRECISION = 2,
+  MAXPRECISION = 2
 ) {
   const nativeCurrencyConversion = dollarAmmount / currentNativeCurrencyPrice;
-  return formatCurrency(nativeCurrencyConversion, nativeCurrency);
+  return formatCurrency(
+    nativeCurrencyConversion,
+    nativeCurrency,
+    MINPRECISION,
+    MAXPRECISION
+  );
 }

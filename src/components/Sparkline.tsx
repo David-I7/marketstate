@@ -4,17 +4,16 @@ import { getChartColor } from "@/utils/chart";
 
 export default function Sparkline({
   sparklineData,
+  large,
 }: {
   sparklineData: number[];
+  large: boolean;
 }) {
+  const svgWidth = large ? "200" : "130";
+  const svgHeight = large ? "56" : "40";
+
   return (
-    <Sparklines
-      svgWidth={"130"}
-      svgHeight={"100%"}
-      width={130}
-      height={40}
-      data={sparklineData}
-    >
+    <Sparklines svgWidth={svgWidth} svgHeight={svgHeight} data={sparklineData}>
       <SparklinesLine
         style={{ fill: "none" }}
         color={getChartColor(sparklineData)}

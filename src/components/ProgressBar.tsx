@@ -21,7 +21,7 @@ export default function ProgressBar({
         <>
           {compact
             ? formatCompactNumber(circulatingSupply, symbol.toUpperCase())
-            : formatCurrency(circulatingSupply, symbol.toUpperCase())}
+            : formatCurrency(circulatingSupply, symbol.toUpperCase(), 0, 0)}
           <div className="mt-1 flex min-h-1 max-h-1 rounded-full w-full bg-surface-container-low">
             <div
               style={{ width: `${widthPercentage.toFixed(0)}%` }}
@@ -32,7 +32,7 @@ export default function ProgressBar({
       ) : compact ? (
         formatCompactNumber(circulatingSupply, symbol.toUpperCase())
       ) : (
-        formatCurrency(circulatingSupply, symbol.toUpperCase())
+        formatCurrency(circulatingSupply, symbol.toUpperCase(), 0, 0)
       )}
     </>
   );

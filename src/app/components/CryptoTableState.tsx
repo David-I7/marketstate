@@ -1,12 +1,14 @@
 "use client";
 
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import CryptoTable from "./CryptoTable";
 import TablePagination from "@/components/TablePagination";
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { useContext, useEffect } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
+import dynamic from "next/dynamic";
+
+const CryptoTable = dynamic(() => import("./CryptoTable"), { ssr: false });
 
 type CryptoTableStateProps = {
   data: RelevantCoinListDataType[];
