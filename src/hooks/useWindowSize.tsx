@@ -1,10 +1,13 @@
 import { useLayoutEffect, useState } from "react";
 
-const useWindowSize = (endSize: number, startSize: number) => {
+const useWindowSize = (endSizeNINCL: number, startSizeINCL: number) => {
   const [inRange, setInRange] = useState<boolean>(true);
 
   const handleSizeChange = () => {
-    if (window.innerWidth >= startSize && window.innerWidth < endSize) {
+    if (
+      window.innerWidth >= startSizeINCL &&
+      window.innerWidth < endSizeNINCL
+    ) {
       setInRange(true);
     } else {
       setInRange(false);

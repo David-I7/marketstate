@@ -12,10 +12,10 @@ import CryptoCurrencies from "./components/CryptoCurrencies";
 import TestRerender from "./test/components/TestRerender";
 
 import { headers } from "next/headers";
-import { UAParser } from "ua-parser-js";
+
 import WindowProvider from "@/context/WindowContext";
 import HomeProvider from "@/context/HomeContext";
-import { validatePerPage, validatePage } from "@/utils/validation";
+import { validateHomeRequest } from "@/utils/validation";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -24,21 +24,17 @@ type Props = {
 export default async function Home({ searchParams }: Props) {
   const sParams = await searchParams;
   const h = await headers();
-  const cua = h.get("user-agent")!;
-  const ua = new UAParser(cua);
-  const device = ua.getDevice();
+  const UAHeader = h.get("user-agent")!;
+  const perPage = sParams["per_page"] as string;
+  const page = sParams["page"] as string;
 
-  const deviceType =
-    device.type === "mobile"
-      ? "mobile"
-      : device.type === "tablet" || (device.type === undefined && device.vendor)
-      ? "tablet"
-      : "pc";
+  const { deviceType, PAGE, PER_PAGE } = validateHomeRequest(
+    page,
+    perPage,
+    UAHeader
+  );
 
-  const PER_PAGE = sParams["per_page"];
-  const PAGE = sParams["page"];
-
-  console.log(PER_PAGE, PAGE);
+  console.log(deviceType, PAGE, PER_PAGE);
 
   const fearAndGreedData = getOrSetCache(
     CACHE_KEYS.fearAndGreed,
@@ -48,10 +44,13 @@ export default async function Home({ searchParams }: Props) {
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata
   );
-  const coinList = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
+  const coinList = getOrSetCache(
+    `${CACHE_KEYS.coinList}page=${PAGE}&per_page=${PER_PAGE}`,
+    () => getCoinList(PAGE.toString(), PER_PAGE.toString())
+  );
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
   return (
-    <HomeProvider perPage="1" page="1">
+    <HomeProvider perPage={PER_PAGE} page={PAGE}>
       <WindowProvider deviceType={deviceType}>
         <main className="px-3 mt-[72px] mx-auto max-w-[1200px]">
           <Suspense fallback={"Loading..."}>

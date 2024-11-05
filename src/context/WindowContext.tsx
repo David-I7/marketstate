@@ -1,5 +1,5 @@
 "use client";
-import { useState, createContext, ReactNode, useLayoutEffect } from "react";
+import { useState, createContext, ReactNode } from "react";
 
 type InitContextVal = 640 | 768 | 1024;
 

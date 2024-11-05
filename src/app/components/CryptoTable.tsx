@@ -1,8 +1,7 @@
-"use client";
-
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import { useContext } from "react";
 import { CryptoTableContext } from "../context/CryptoTableProvider";
+import useWindowSize from "@/hooks/useWindowSize";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
 import { useEffect, useState } from "react";
@@ -10,6 +9,7 @@ import CryptoTableRow from "./CryptoTableRow";
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
+  deviceTypeWidth: 640 | 768 | 1024;
 };
 
 type SortOrder = {
@@ -17,7 +17,10 @@ type SortOrder = {
   order: "asc" | "desc";
 };
 
-export default function CryptoTable({ data }: CryptoTableProps) {
+export default function CryptoTable({
+  data,
+  deviceTypeWidth,
+}: CryptoTableProps) {
   const [coins, setCoins] = useState(data);
   const [sortOrder, setSortOrder] = useState<SortOrder>({
     field: "market_cap_rank",

@@ -16,7 +16,7 @@ const TrendingCoinsWrapper = async ({
   return (
     <HighlightsSizeWrapper startSize={1024} endSize={Number.POSITIVE_INFINITY}>
       <HighlightsContainer className="hidden lg:block">
-        <TrendingCoins data={data} />;
+        <TrendingCoins data={data} />
       </HighlightsContainer>
     </HighlightsSizeWrapper>
   );

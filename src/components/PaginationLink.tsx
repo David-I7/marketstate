@@ -7,6 +7,7 @@ type PaginationLinkProps = {
   selected?: boolean;
   nextPage?: TogglePages;
   backPage?: TogglePages;
+  perPage: number;
 };
 
 type TogglePages = {
@@ -20,9 +21,10 @@ const PaginationLink = ({
   selected = false,
   nextPage,
   backPage,
+  perPage,
 }: PaginationLinkProps) => {
   const selectedStyles = selected
-    ? `bg-secondary text-on-secondary`
+    ? `bg-secondary text-on-secondary pointer-events-none `
     : "bg-surface-container-normal";
 
   return (
@@ -35,9 +37,10 @@ const PaginationLink = ({
       {type === "BACK" && (
         <li>
           <Link
+            prefetch={false}
             aria-label="Previous page"
             aria-disabled={backPage?.disabled}
-            href={`/?page=${backPage?.pageNumber}`}
+            href={`/?page=${backPage?.pageNumber}&per_page=${perPage}`}
             className={`${
               backPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}
@@ -49,9 +52,10 @@ const PaginationLink = ({
       {type === "NEXT" && (
         <li>
           <Link
+            prefetch={false}
             aria-label="Next page"
             aria-disabled={nextPage?.disabled}
-            href={`/?page=${nextPage?.pageNumber}`}
+            href={`/?page=${nextPage?.pageNumber}&per_page=${perPage}`}
             className={`${
               nextPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}
@@ -66,9 +70,10 @@ const PaginationLink = ({
             <Link
               aria-current={selected}
               aria-label={`Page ${pageNumber}`}
+              aria-disabled={selected}
               prefetch={false}
               role="button"
-              href={`/?page=${pageNumber}`}
+              href={`/?page=${pageNumber}&per_page=${perPage}`}
               className={`${selectedStyles} grid place-content-center min-w-8 px-2 max-h-8 min-h-8 rounded-lg hover:brightness-85`}
             >
               {pageNumber}

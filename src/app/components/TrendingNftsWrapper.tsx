@@ -16,7 +16,7 @@ const TrendingNftsWrapper = async ({
   return (
     <HighlightsSizeWrapper startSize={1024} endSize={Number.POSITIVE_INFINITY}>
       <HighlightsContainer className="hidden lg:block">
-        <TrendingNfts data={data} />;
+        <TrendingNfts data={data} />
       </HighlightsContainer>
     </HighlightsSizeWrapper>
   );
