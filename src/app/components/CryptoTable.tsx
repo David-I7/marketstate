@@ -1,7 +1,7 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
 
@@ -31,6 +31,16 @@ export default function CryptoTable({
     "favorites",
     {} as Favorites
   );
+
+  const handleFavoritesChange = (key: string, value: string) => {
+    if (FAVORITES[key]) {
+      delete FAVORITES[key];
+      setFAVORITES({ ...FAVORITES });
+    } else {
+      FAVORITES[key] = value;
+      setFAVORITES({ ...FAVORITES });
+    }
+  };
 
   const handleClick = (field: keyof (typeof coins)[0]) => {
     if (sortOrder.field === field) {
@@ -257,6 +267,7 @@ export default function CryptoTable({
             {data.map((coin) => {
               return (
                 <CryptoTableRow
+                  handleFavoritesChange={handleFavoritesChange}
                   favorites={FAVORITES}
                   key={`tr_${coin.id}`}
                   coin={coin}

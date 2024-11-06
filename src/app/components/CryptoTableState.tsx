@@ -3,19 +3,21 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import TablePagination from "@/components/TablePagination";
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
-import { useContext, useEffect } from "react";
+import { Suspense, useContext, useEffect } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
 import dynamic from "next/dynamic";
+import { lazy } from "react";
+import TableSkeleton from "@/components/TableSkeleton";
 
-const CryptoTable = dynamic(() => import("./CryptoTable"), { ssr: false });
+const CryptoTable = lazy(() => import("./CryptoTable"));
 
 type CryptoTableStateProps = {
   data: RelevantCoinListDataType[];
 };
 
 const CryptoTableState = ({ data }: CryptoTableStateProps) => {
-  const { page, perPage, deviceTypeWidth } = getPagePerPageAndDeviceWidth();
+  const { page, perPage, deviceTypeWidth, category } = getTableState();
 
   useEffect(() => {
     if (page === 1) {
@@ -32,7 +34,13 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 
   return (
     <>
-      <CryptoTable deviceTypeWidth={deviceTypeWidth} data={data} />
+      <Suspense
+        key={`page=${page}&per_page=${perPage}&category=${category}`}
+        fallback={<TableSkeleton perPage={perPage} />}
+      >
+        <CryptoTable deviceTypeWidth={deviceTypeWidth} data={data} />
+      </Suspense>
+
       <TablePagination
         PAGE={page}
         PER_PAGE={perPage}
@@ -45,9 +53,9 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 
 export default CryptoTableState;
 
-function getPagePerPageAndDeviceWidth() {
-  const { page, perPage } = useContext(HomeContext);
+function getTableState() {
+  const { page, perPage, category } = useContext(HomeContext);
   const deviceTypeWidth = useContext(WindowContext);
 
-  return { page, perPage, deviceTypeWidth };
+  return { page, perPage, deviceTypeWidth, category };
 }

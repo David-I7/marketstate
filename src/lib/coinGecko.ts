@@ -30,7 +30,8 @@ export type NetworkReqCoinList = NetworkReqReturnType<
 
 export const getCoinList = async (
   page: string = "1",
-  per_page: string = "100"
+  per_page: string = "100",
+  category: string
 ): Promise<NetworkReqCoinList> => {
   let data;
   let error;
@@ -42,6 +43,7 @@ export const getCoinList = async (
     sparkline: "true",
     precision: "full",
     price_change_percentage: "1h,7d",
+    category,
   }).toString();
 
   await fetch(`${API_ENDPOINTS.coinList}?${queryString}`, {

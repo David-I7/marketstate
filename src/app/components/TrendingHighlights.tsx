@@ -1,19 +1,21 @@
-import { NetworkReqTrendingData } from "@/lib/coinGecko";
+import { getTrendingData } from "@/lib/coinGecko";
 import HighlightsContainer from "../components/HighlightsContainer";
 import FearAndGreed from "../components/FearAndGreed";
 import { Suspense } from "react";
-import { NetworkReqFearAndGreedData } from "@/lib/alternative_me";
+import getFearAndGreed from "@/lib/alternative_me";
 import TrendingCoinsWrapper from "./TrendingCoinsWrapper";
 import TrendingCarouselWrapper from "./TrendingCarouselWrapper";
 import TrendingNftsWrapper from "./TrendingNftsWrapper";
+import getOrSetCache from "@/services/redisDataAccess";
+import { CACHE_KEYS } from "@/data/api";
 
-const TrendingHighlights = async ({
-  fearAndGreedData,
-  trendingData,
-}: {
-  trendingData: Promise<NetworkReqTrendingData>;
-  fearAndGreedData: Promise<NetworkReqFearAndGreedData>;
-}) => {
+const TrendingHighlights = async () => {
+  const fearAndGreedData = getOrSetCache(
+    CACHE_KEYS.fearAndGreed,
+    getFearAndGreed
+  );
+  const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
+
   return (
     <section>
       <h1 className="mb-4">Highlights</h1>

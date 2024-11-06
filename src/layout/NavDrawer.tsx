@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import FullLogo from "@/components/FullLogo";
-
+import Link from "next/link";
 import { MdMenu } from "react-icons/md";
 
 type NavDrawerProps = {
