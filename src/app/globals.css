@@ -225,13 +225,21 @@ table {
   overflow-x: auto;
 }
 
-td:nth-child(3),
-th:nth-child(3) {
-  position: sticky;
-  background-color: var(--color-container-surface-lowest);
-  left: 34px;
-  z-index: 10;
-  max-width: 0;
+@media (min-width: 640px) {
+  td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    padding: 8px 12px;
+  }
+  th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    padding: 0px 12px;
+  }
+}
+@media (min-width: 1024px) {
+  td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    padding: 8px 16px;
+  }
+  th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    padding: 0px 16px;
+  }
 }
 
 /* This  needs to be added via js */
@@ -260,6 +268,8 @@ td {
   vertical-align: middle;
   padding: 0.5rem;
   box-sizing: border-box;
+  border-bottom: 1px solid var(--color-outline-varient-lowest);
+  background-color: var(--color-container-surface-lowest);
 }
 
 th {
@@ -271,6 +281,23 @@ th {
   font-size: inherit;
   max-height: 40px;
   height: 40px;
+  border-block: 1px solid var(--color-outline-varient-lowest);
+  padding: 0 0.5rem;
+  background-color: var(--color-container-surface-lowest);
+}
+
+td:nth-child(3),
+th:nth-child(3) {
+  position: sticky;
+  background-color: var(--color-container-surface-lowest);
+  left: 40px;
+  z-index: 10;
+  max-width: 0;
+}
+
+tr:hover td {
+  background-color: #f8fafd;
+  cursor: pointer;
 }
 
 th:nth-child(1),
@@ -279,15 +306,8 @@ td:nth-child(1) {
   background-color: var(--color-container-surface-lowest);
   left: 0;
   z-index: 10;
-}
-
-th {
-  border-block: 1px solid var(--color-outline-varient-lowest);
-  padding: 0 0.5rem;
-}
-
-td {
-  border-bottom: 1px solid var(--color-outline-varient-lowest);
+  max-width: 0;
+  padding: 0;
 }
 
 .shadow-right {

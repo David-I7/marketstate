@@ -51,6 +51,8 @@ const config: Config = {
         "inverse-on-surface-varient": "#cccccc",
         "inverse-primary": "#96aeff",
 
+        hover: "rgba(0,0,0,0.15)",
+
         dark: {},
       },
     },
