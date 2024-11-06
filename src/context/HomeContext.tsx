@@ -1,22 +1,22 @@
 "use client";
-import { useState, createContext, ReactNode, useLayoutEffect } from "react";
+import { createContext, ReactNode } from "react";
 
 type InitContextVal = {
-  page: string;
-  perPage: string;
+  page: number;
+  perPage: number;
 };
 
 const initialContextValue: InitContextVal = {
-  page: "1",
-  perPage: "100",
+  page: 1,
+  perPage: 100,
 };
 
 export const HomeContext = createContext<InitContextVal>(initialContextValue);
 
 type WindowProviderProps = {
   children: ReactNode;
-  page: string;
-  perPage: string;
+  page: number;
+  perPage: number;
 };
 
 const HomeProvider = ({ children, page, perPage }: WindowProviderProps) => {

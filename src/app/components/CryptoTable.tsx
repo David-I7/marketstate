@@ -1,15 +1,15 @@
-"use client";
-
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import { useContext } from "react";
-import { CryptoTableContext } from "../context/CryptoTableProvider";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
 import { useEffect, useState } from "react";
+import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
+
+type Favorites = Record<string, string>;
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
+  deviceTypeWidth: 640 | 768 | 1024;
 };
 
 type SortOrder = {
@@ -17,14 +17,20 @@ type SortOrder = {
   order: "asc" | "desc";
 };
 
-export default function CryptoTable({ data }: CryptoTableProps) {
+export default function CryptoTable({
+  data,
+  deviceTypeWidth,
+}: CryptoTableProps) {
   const [coins, setCoins] = useState(data);
   const [sortOrder, setSortOrder] = useState<SortOrder>({
     field: "market_cap_rank",
     order: "asc",
   }); //default order
 
-  useEffect(() => {});
+  const [FAVORITES, setFAVORITES] = useLocalStorage(
+    "favorites",
+    {} as Favorites
+  );
 
   const handleClick = (field: keyof (typeof coins)[0]) => {
     if (sortOrder.field === field) {
@@ -55,11 +61,11 @@ export default function CryptoTable({ data }: CryptoTableProps) {
               .forEach((element) => element.classList.add("hidden"));
           }
         }}
-        className="overflow-x-auto"
+        className="overflow-x-auto @container/table"
       >
         <table className={`tabular-font font-body-s`}>
           <colgroup>
-            <col className="" />
+            <col className="min-w-10" />
             <col className="" />
             <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px]" />
             <col className="" />
@@ -249,7 +255,13 @@ export default function CryptoTable({ data }: CryptoTableProps) {
           </thead>
           <tbody>
             {data.map((coin) => {
-              return <CryptoTableRow key={`tr_${coin.id}`} coin={coin} />;
+              return (
+                <CryptoTableRow
+                  favorites={FAVORITES}
+                  key={`tr_${coin.id}`}
+                  coin={coin}
+                />
+              );
             })}
           </tbody>
         </table>
