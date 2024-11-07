@@ -15,7 +15,10 @@ export default function Sparkline({
   return (
     <Sparklines svgWidth={svgWidth} svgHeight={svgHeight} data={sparklineData}>
       <SparklinesLine
-        style={{ fill: "none" }}
+        style={{
+          fill: "none",
+          strokeWidth: "2px",
+        }}
         color={getChartColor(sparklineData)}
       />
     </Sparklines>

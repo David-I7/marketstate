@@ -27,7 +27,7 @@ const BottomSheet = ({
           <div className="absolute right-0">
             <IconTarget
               handleClick={onClickClose}
-              hover="hover:bg-surface-container-normal"
+              hover=""
               color=""
               icon={<MdClose size={24} />}
             />

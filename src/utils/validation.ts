@@ -1,8 +1,9 @@
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { UAParser } from "ua-parser-js";
+import { CATEGORIES } from "@/data/api";
 
 function validatePage(
-  page: string,
+  page: unknown,
   perPage: number,
   totalResults: number = DEFAULT_TOTAL_RESULTS
 ) {
@@ -19,7 +20,7 @@ function validatePage(
   return 1;
 }
 
-function validatePerPage(perPage: string) {
+function validatePerPage(perPage: unknown) {
   // Returning -1 => show default based on device type
 
   if (typeof perPage !== "string") return -1;
@@ -53,13 +54,15 @@ function getDeviceType(UAHeader: string) {
 }
 
 export function validateHomeRequest(
-  page: string,
-  perPage: string,
-  UAHeader: string
+  page: unknown,
+  perPage: unknown,
+  UAHeader: string,
+  category: unknown
 ): {
   PAGE: number;
   PER_PAGE: number;
   deviceType: ReturnType<typeof getDeviceType>;
+  CATEGORY: string;
 } {
   const deviceType = getDeviceType(UAHeader);
 
@@ -70,7 +73,33 @@ export function validateHomeRequest(
   let PAGE = 1;
   PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
 
-  return { PAGE, PER_PAGE, deviceType };
+  const CATEGORY = validateCategory(category) === 1 ? (category as string) : "";
+
+  return { PAGE, PER_PAGE, deviceType, CATEGORY };
+}
+
+export function validateCoinsRequest(
+  page: unknown,
+  perPage: unknown,
+  category: unknown
+): {
+  PAGE: number;
+  PER_PAGE: number;
+  CATEGORY: string;
+} {
+  let PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : null;
+
+  if (!PER_PAGE) throw new Error("Invalid query param: per_page");
+
+  let PAGE = 1;
+  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
+
+  const CATEGORY =
+    validateCategory(category) === 1 ? (category as string) : null;
+
+  if (!CATEGORY) throw new Error("Invalid query param: category");
+
+  return { PAGE, PER_PAGE, CATEGORY };
 }
 
 export function validatePageAndPerPage(
@@ -87,4 +116,12 @@ export function validatePageAndPerPage(
   PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
 
   return { PAGE, PER_PAGE };
+}
+
+function validateCategory(category: unknown) {
+  if (typeof category !== "string") return -1;
+
+  if (!Object.values(CATEGORIES).includes(category)) return -1;
+
+  return 1;
 }

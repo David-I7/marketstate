@@ -3,29 +3,33 @@ import {
   formatCurrency,
   toNativeCurrencyCompact,
   toLocaleString,
-  toNativeCurrency,
 } from "@/utils/numbers";
 import AddToWatchlist from "@/components/AddToWatchlist";
 import ProgressBar from "@/components/ProgressBar";
 import Percentage from "@/components/Percentage";
 import Sparkline from "@/components/Sparkline";
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import { useEffect } from "react";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 
 const CryptoTableRow = ({
   coin,
   favorites,
+  handleFavoritesChange,
 }: {
   coin: RelevantCoinListDataType;
   favorites: Record<string, string>;
+  handleFavoritesChange: (key: string, value: string) => void;
 }) => {
   const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
 
   return (
     <tr className="">
       <td className="">
-        <AddToWatchlist coinId={coin.id} favorites={favorites} />
+        <AddToWatchlist
+          handleFavoritesChange={handleFavoritesChange}
+          coinId={coin.id}
+          favorites={favorites}
+        />
       </td>
       <td className="">{coin.market_cap_rank}</td>
       <td className="">

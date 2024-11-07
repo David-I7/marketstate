@@ -1,14 +1,16 @@
-import type { GlobalMetadata } from "@/lib/coinMarketCap";
+import { getGolbalMetadata, type GlobalMetadata } from "@/lib/coinMarketCap";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import { formatCompactNumber, formatPercentage } from "@/utils/numbers";
 import Percentage from "@/components/Percentage";
+import getOrSetCache from "@/services/redisDataAccess";
+import { CACHE_KEYS } from "@/data/api";
 
-type Props = {
-  res: Promise<NetworkReqReturnType<GlobalMetadata>>;
-};
-
-const GlobalMetadata = async ({ res }: Props) => {
-  const awaitedRes = await res;
+const GlobalMetadata = async () => {
+  const globalMetadata = getOrSetCache(
+    CACHE_KEYS.globalMetadata,
+    getGolbalMetadata
+  );
+  const awaitedRes = await globalMetadata;
   if (awaitedRes.error) throw awaitedRes.error;
   const {
     data: { data },

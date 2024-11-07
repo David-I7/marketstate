@@ -7,15 +7,19 @@ import { useContext, useEffect } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
 import dynamic from "next/dynamic";
+import TableSkeleton from "@/components/TableSkeleton";
 
-const CryptoTable = dynamic(() => import("./CryptoTable"), { ssr: false });
+const CryptoTable = dynamic(() => import("./CryptoTable"), {
+  loading: () => <TableSkeleton perPage={100} />,
+  ssr: false,
+});
 
 type CryptoTableStateProps = {
   data: RelevantCoinListDataType[];
 };
 
 const CryptoTableState = ({ data }: CryptoTableStateProps) => {
-  const { page, perPage, deviceTypeWidth } = getPagePerPageAndDeviceWidth();
+  const { page, perPage, deviceTypeWidth, category } = getTableState();
 
   useEffect(() => {
     if (page === 1) {
@@ -33,11 +37,13 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
   return (
     <>
       <CryptoTable deviceTypeWidth={deviceTypeWidth} data={data} />
+
       <TablePagination
         PAGE={page}
         PER_PAGE={perPage}
         deviceTypeWidth={deviceTypeWidth}
-        totalResults={DEFAULT_TOTAL_RESULTS}
+        totalResults={category ? data.length : DEFAULT_TOTAL_RESULTS}
+        category={category}
       />
     </>
   );
@@ -45,9 +51,9 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 
 export default CryptoTableState;
 
-function getPagePerPageAndDeviceWidth() {
-  const { page, perPage } = useContext(HomeContext);
+function getTableState() {
+  const { page, perPage, category } = useContext(HomeContext);
   const deviceTypeWidth = useContext(WindowContext);
 
-  return { page, perPage, deviceTypeWidth };
+  return { page, perPage, deviceTypeWidth, category };
 }

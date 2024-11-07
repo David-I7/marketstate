@@ -30,3 +30,12 @@ export const CACHE_KEYS = {
   search: "SEARCH",
   trending: "TRENDING",
 };
+
+export const CATEGORIES = {
+  "Layer 1": "layer-1",
+  "Layer 2": "layer-2",
+  Memes: "meme-token",
+  "Smart Contracts": "smart-contract-platform",
+  "Proof of Stake": "proof-of-stake-pos",
+  "Proof of Work": "proof-of-work-pow",
+};

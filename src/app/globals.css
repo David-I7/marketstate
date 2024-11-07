@@ -219,6 +219,16 @@ ul {
   transform: translateY(-50%);
 }
 
+.swipeable {
+  transform: translateX(0);
+  transition: transform 300ms ease-out;
+}
+
+.off-screen {
+  position: absolute;
+  left: -100000px;
+}
+
 table {
   border-collapse: collapse;
   max-width: 100%;
@@ -318,6 +328,23 @@ th:hover .sort-arrow {
   visibility: visible;
 }
 
+.skeleton-table th,
+.skeleton-table td {
+  max-width: 0;
+  max-height: 0;
+  padding-inline: 0;
+}
+
+.skeleton-table th:first-child,
+.skeleton-table td:first-child {
+  padding-left: 0.5rem;
+}
+
+.skeleton-table th:last-child,
+.skeleton-table td:last-child {
+  padding-right: 0.5rem;
+}
+
 ::-webkit-scrollbar {
   height: 0.5rem;
 }
@@ -341,3 +368,20 @@ th:hover .sort-arrow {
       var(--color-container-surface-low);
   }
 }
+
+footer::before {
+  content: "";
+  background-image: url("/svgs/waves.svg");
+  height: 70px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(-90%);
+  z-index: -1;
+}
+
+/* footer {
+  overflow: clip;
+  overflow-clip-margin: 70px;
+} */
