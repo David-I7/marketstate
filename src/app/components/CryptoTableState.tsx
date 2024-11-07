@@ -3,14 +3,16 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import TablePagination from "@/components/TablePagination";
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
-import { Suspense, useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
 import dynamic from "next/dynamic";
-import { lazy } from "react";
 import TableSkeleton from "@/components/TableSkeleton";
 
-const CryptoTable = lazy(() => import("./CryptoTable"));
+const CryptoTable = dynamic(() => import("./CryptoTable"), {
+  loading: () => <TableSkeleton perPage={100} />,
+  ssr: false,
+});
 
 type CryptoTableStateProps = {
   data: RelevantCoinListDataType[];
@@ -34,18 +36,14 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 
   return (
     <>
-      <Suspense
-        key={`page=${page}&per_page=${perPage}&category=${category}`}
-        fallback={<TableSkeleton perPage={perPage} />}
-      >
-        <CryptoTable deviceTypeWidth={deviceTypeWidth} data={data} />
-      </Suspense>
+      <CryptoTable deviceTypeWidth={deviceTypeWidth} data={data} />
 
       <TablePagination
         PAGE={page}
         PER_PAGE={perPage}
         deviceTypeWidth={deviceTypeWidth}
-        totalResults={DEFAULT_TOTAL_RESULTS}
+        totalResults={category ? data.length : DEFAULT_TOTAL_RESULTS}
+        category={category}
       />
     </>
   );

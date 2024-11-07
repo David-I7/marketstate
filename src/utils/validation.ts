@@ -78,6 +78,30 @@ export function validateHomeRequest(
   return { PAGE, PER_PAGE, deviceType, CATEGORY };
 }
 
+export function validateCoinsRequest(
+  page: unknown,
+  perPage: unknown,
+  category: unknown
+): {
+  PAGE: number;
+  PER_PAGE: number;
+  CATEGORY: string;
+} {
+  let PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : null;
+
+  if (!PER_PAGE) throw new Error("Invalid query param: per_page");
+
+  let PAGE = 1;
+  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
+
+  const CATEGORY =
+    validateCategory(category) === 1 ? (category as string) : null;
+
+  if (!CATEGORY) throw new Error("Invalid query param: category");
+
+  return { PAGE, PER_PAGE, CATEGORY };
+}
+
 export function validatePageAndPerPage(
   page: string,
   perPage: string,

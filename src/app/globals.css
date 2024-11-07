@@ -219,6 +219,16 @@ ul {
   transform: translateY(-50%);
 }
 
+.swipeable {
+  transform: translateX(0);
+  transition: transform 300ms ease-out;
+}
+
+.off-screen {
+  position: absolute;
+  left: -100000px;
+}
+
 table {
   border-collapse: collapse;
   max-width: 100%;
@@ -360,7 +370,9 @@ th:hover .sort-arrow {
 }
 
 footer::before {
-  content: url("/svgs/waves.svg");
+  content: "";
+  background-image: url("/svgs/waves.svg");
+  height: 70px;
   position: absolute;
   top: 0;
   left: 0;

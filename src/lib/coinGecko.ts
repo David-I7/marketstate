@@ -31,7 +31,7 @@ export type NetworkReqCoinList = NetworkReqReturnType<
 export const getCoinList = async (
   page: string = "1",
   per_page: string = "100",
-  category: string
+  category: string = ""
 ): Promise<NetworkReqCoinList> => {
   let data;
   let error;

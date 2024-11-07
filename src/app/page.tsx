@@ -32,7 +32,7 @@ export default async function Home({ searchParams }: Props) {
   return (
     <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
       <WindowProvider deviceType={deviceType}>
-        <main className="px-3 mt-[72px] mx-auto max-w-[1200px]">
+        <main className="mt-[72px] mx-auto max-w-[1200px]">
           <Suspense fallback={"Loading..."}>
             <GlobalMetadata />
           </Suspense>

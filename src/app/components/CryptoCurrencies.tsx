@@ -1,5 +1,5 @@
 import FilterChipBar from "../../components/FilterChipBar";
-import { getCoinList, NetworkReqCoinList } from "@/lib/coinGecko";
+import { getCoinList } from "@/lib/coinGecko";
 import CryptoTableState from "./CryptoTableState";
 import getOrSetCache from "@/services/redisDataAccess";
 import { CACHE_KEYS } from "@/data/api";
@@ -23,7 +23,7 @@ const CryptoCurrencies = async ({
 
   return (
     <section className="mt-6">
-      <h2 className="mb-4">CryptoCurrencies</h2>
+      <h2 className="off-screen">CryptoCurrencies</h2>
       <FilterChipBar />
       <CryptoTableState data={awaitedRes.data!} />
     </section>

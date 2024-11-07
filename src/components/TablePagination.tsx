@@ -3,13 +3,13 @@ import PaginationOrder from "./PaginationOrder";
 import PerPageBottomSheet from "./PerPageBottomSheet";
 import DropDown from "./DropDown";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 type TablePaginationProps = {
   totalResults: number;
   PER_PAGE: number;
   PAGE: number;
   deviceTypeWidth: 640 | 768 | 1024;
+  category: string;
 };
 
 export default function TablePagination({
@@ -17,10 +17,12 @@ export default function TablePagination({
   PAGE,
   PER_PAGE,
   deviceTypeWidth,
+  category,
 }: TablePaginationProps) {
   const router = useRouter();
 
-  const totalPages = Math.ceil(totalResults / PER_PAGE);
+  //If a category is selected do not do pagination
+  const totalPages = category ? 1 : Math.ceil(totalResults / PER_PAGE);
 
   const handleConfirmedSelection = (perPage: number) => {
     if (PER_PAGE === perPage) return;
