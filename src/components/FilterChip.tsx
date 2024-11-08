@@ -1,31 +1,44 @@
-import { ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import React, { ReactElement, useState } from "react";
+import { createPortal } from "react-dom";
 
 type FilterChipProps = {
-  trailingIcon?: ReactNode;
-  leadingIcon?: ReactNode;
+  trailingIcon?: ReactElement;
+  leadingIcon?: ReactElement;
   label: string;
-  categoryId?: string;
-  selectedCategory?: string;
-  perPage?: number;
+  id?: string;
+  selectedId?: string;
   type: "DROPDOWN" | "REGULAR";
+  children?: ReactElement;
 };
 
-const FilterChipLink = ({
+const FilterChip = ({
   label,
   trailingIcon,
   leadingIcon,
-  categoryId,
-  selectedCategory,
-  perPage,
+  id,
+  selectedId,
   type,
+  children,
 }: FilterChipProps) => {
-  const router = useRouter();
+  const [isSelected, setIsSelected] = useState<boolean>(selectedId === id);
+
+  const onClickClose = () => {
+    setIsSelected(!isSelected);
+  };
+
+  let clonedChild;
+
+  if (children) {
+    clonedChild = React.cloneElement(children, {
+      ...children.props,
+      onClickClose,
+    });
+  }
 
   const clickedStyles =
     type === "DROPDOWN"
       ? "bg-surface-container-normal"
-      : selectedCategory === categoryId
+      : isSelected
       ? "bg-secondary text-on-secondary"
       : "bg-surface-container-normal";
 
@@ -38,28 +51,21 @@ const FilterChipLink = ({
       ? "pl-4 pr-2"
       : "px-4";
 
-  const handleClick = () => {
-    if (type === "DROPDOWN") return;
-
-    if (selectedCategory === categoryId) {
-      router.push(`/?per_page=${perPage}`, { scroll: false });
-    } else {
-      router.push(`/?per_page=${perPage}&category=${categoryId}`, {
-        scroll: false,
-      });
-    }
-  };
-
   return (
-    <button
-      onClick={handleClick}
-      className={`${padding} ${clickedStyles} h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}
-    >
-      {leadingIcon}
-      {label}
-      {trailingIcon}
-    </button>
+    <>
+      <button
+        onClick={onClickClose}
+        className={`${padding} ${clickedStyles} h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}
+      >
+        {leadingIcon}
+        {label}
+        {trailingIcon}
+      </button>
+      {isSelected &&
+        type === "DROPDOWN" &&
+        createPortal(clonedChild, document.querySelector("body")!)}
+    </>
   );
 };
 
-export default FilterChipLink;
+export default FilterChip;

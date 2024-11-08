@@ -4,7 +4,7 @@ type OutlineButtonProps = {
   trailingIcon?: ReactNode;
   leadingIcon?: ReactNode;
   label: string;
-  customStyles?: string;
+  style?: React.CSSProperties;
   handleClick?: () => void;
   type?: "button" | "submit" | "reset";
 };
@@ -15,7 +15,7 @@ const OutlineButton = ({
   handleClick,
   trailingIcon,
   leadingIcon,
-  customStyles,
+  style,
 }: OutlineButtonProps) => {
   const DEFAULT_SIZE =
     leadingIcon && trailingIcon
@@ -28,11 +28,8 @@ const OutlineButton = ({
 
   return (
     <button
-      className={
-        customStyles
-          ? customStyles
-          : `${DEFAULT_SIZE} rounded-md flex gap-2 items-center text-body-m font-semibold border-outline-normal border text-primary bg-surface-container-lowest hover:brightness-85 text-nowrap`
-      }
+      style={style}
+      className={`${DEFAULT_SIZE} rounded-md flex gap-2 items-center text-body-m font-semibold border-outline-normal border text-primary bg-surface-container-lowest hover:brightness-85 text-nowrap`}
       type={type}
       onClick={handleClick}
     >

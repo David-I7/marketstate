@@ -371,7 +371,7 @@ th:hover .sort-arrow {
 
 footer::before {
   content: "";
-  background-image: url("/svgs/waves.svg");
+  background-image: url("../assets/waves.svg");
   height: 70px;
   position: absolute;
   top: 0;
@@ -381,7 +381,32 @@ footer::before {
   z-index: -1;
 }
 
-/* footer {
-  overflow: clip;
-  overflow-clip-margin: 70px;
-} */
+.switch::before {
+  content: "";
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #2245bf;
+  border-radius: 50%;
+  position: absolute;
+  background-color: var(--color-outline-normal);
+  top: 50%;
+  transform: translateY(-50%);
+  left: 4px;
+  transition: all 100ms ease-out;
+}
+.switch:checked::before {
+  content: "";
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #2245bf;
+  border-radius: 50%;
+  position: absolute;
+  background-color: var(--color-on-primary);
+  left: auto;
+  right: 4px;
+}
+
+.switch:checked {
+  border: none;
+  background-color: var(--color-text-primary);
+}

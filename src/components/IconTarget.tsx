@@ -13,12 +13,12 @@ const IconTarget = ({
   icon,
 }: IconTarget) => {
   return (
-    <div
+    <button
       onClick={handleClick}
       className={`${width} ${height} ${round} ${hover} ${color} grid place-content-center cursor-pointer`}
     >
       {icon}
-    </div>
+    </button>
   );
 };
 

@@ -54,8 +54,6 @@ export const setArrowVisibilty = <T extends HTMLElement, U extends HTMLElement>(
   const minScroll = parentSize - scrollableSize;
   const maxScroll = 0;
 
-  console.log(minScroll, newScrollPosition);
-
   if (newScrollPosition === maxScroll) {
     prevRef.current?.classList.remove("group-hover:visible");
     nextRef.current?.classList.add("group-hover:visible");

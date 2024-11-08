@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import GlobalMetadata from "@/layout/GlobalMetadata";
 import TrendingHighlights from "./components/TrendingHighlights";
 import CryptoCurrencies from "./components/CryptoCurrencies";
-import TestRerender from "./test/components/TestRerender";
+// import TestRerender from "./test/components/TestRerender";
 import { headers } from "next/headers";
 import WindowProvider from "@/context/WindowContext";
 import HomeProvider from "@/context/HomeContext";

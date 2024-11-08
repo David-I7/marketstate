@@ -1,6 +1,7 @@
 "use client";
 
-import FilterChip from "@/components/FilterChip";
+import FilterChip from "./FilterChip";
+import FilterChipLink from "@/components/FilterChipLink";
 import ChevronDown from "@/components/icons/ChevronDown";
 import {
   MdChevronLeft,
@@ -17,6 +18,7 @@ import {
   handleNextWheel,
   handlePreviousWheel,
 } from "@/utils/events";
+import CustomizeTableFullScreenDialog from "@/components/CustomizeTableFullScreenDialog";
 
 const FilterChipBar = () => {
   const { perPage, category: selectedCategory } = useContext(HomeContext);
@@ -40,14 +42,14 @@ const FilterChipBar = () => {
       <div
         ref={prevRef}
         onClick={(e) => handlePreviousWheel(e, scrollableRef, nextRef, prevRef)}
-        className="z-10 cursor-pointer left-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all"
+        className="z-10 cursor-pointer left-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
       >
         <MdChevronLeft size={24} className="fill-on-secondary" />
       </div>
       <div
         ref={nextRef}
         onClick={(e) => handleNextWheel(e, scrollableRef, nextRef, prevRef)}
-        className="z-10 cursor-pointer right-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all"
+        className="z-10 cursor-pointer right-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
       >
         <MdChevronRight size={24} className="fill-on-secondary" />
       </div>
@@ -62,15 +64,21 @@ const FilterChipBar = () => {
           leadingIcon={<MdOutlineDashboardCustomize size={18} />}
           label={"Customize"}
           trailingIcon={<ChevronDown />}
-        />
+          selectedId="customize"
+          id=""
+        >
+          <CustomizeTableFullScreenDialog
+            heading="Customize Table"
+            onClickClose={() => {}}
+          />
+        </FilterChip>
 
         {Object.entries(CATEGORIES).map(([categoryLabel, categoryId]) => (
-          <FilterChip
-            type="REGULAR"
+          <FilterChipLink
             key={`fliter_chip_${categoryId}`}
             label={categoryLabel}
-            categoryId={categoryId}
-            selectedCategory={selectedCategory}
+            id={categoryId}
+            selectedId={selectedCategory}
             perPage={perPage}
           />
         ))}

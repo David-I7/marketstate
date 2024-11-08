@@ -18,6 +18,7 @@ export default API_ENDPOINTS;
 export const DEFAULT_REVALIDATION: number = 3600 * 24 * 7 * 4; //28 days;
 
 export const DEFAULT_TOTAL_RESULTS = 300;
+export const DEFAULT_OPTIMISTIC_CATEGORY_TOTAL_RESULTS = 300;
 
 export const CACHE_KEYS = {
   fearAndGreed: "ALTERNATIVE_ME",

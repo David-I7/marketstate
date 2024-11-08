@@ -64,16 +64,19 @@ export function validateHomeRequest(
   deviceType: ReturnType<typeof getDeviceType>;
   CATEGORY: string;
 } {
+  const CATEGORY = validateCategory(category) === 1 ? (category as string) : "";
+
   const deviceType = getDeviceType(UAHeader);
 
   let PER_PAGE =
     deviceType === "mobile" ? 25 : deviceType === "tablet" ? 50 : 100;
   PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
 
+  // page will always be max 1 for any category
   let PAGE = 1;
-  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
-
-  const CATEGORY = validateCategory(category) === 1 ? (category as string) : "";
+  if (!category) {
+    PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
+  }
 
   return { PAGE, PER_PAGE, deviceType, CATEGORY };
 }
