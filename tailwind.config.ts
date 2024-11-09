@@ -52,6 +52,7 @@ const config: Config = {
         "inverse-primary": "#96aeff",
 
         hover: "rgba(0,0,0,0.15)",
+        disabled: "#cccccc",
 
         dark: {},
       },

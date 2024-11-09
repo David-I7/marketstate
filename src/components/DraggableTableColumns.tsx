@@ -1,88 +1,23 @@
-import { elements } from "chart.js";
-import React, { DragEvent } from "react";
+import React from "react";
+import { handleDragOver } from "@/utils/events";
+import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
+import DraggableItem from "./DraggableItem";
+import { useContext } from "react";
+import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 
 const DraggableTableColumns = () => {
-  const handleDragStart = <T extends HTMLElement>(e: DragEvent<T>) => {
-    e.currentTarget.classList.add("dragging");
-  };
-  const handleDragEnd = <T extends HTMLElement>(e: DragEvent<T>) => {
-    e.currentTarget.classList.remove("dragging");
-  };
-
-  function getDragAfterElement<T extends HTMLElement>(
-    container: T,
-    mouseY: number
-  ) {
-    const draggableElements = container.querySelectorAll(
-      ".draggable:not(dragging)"
-    );
-
-    let closestVal = Number.NEGATIVE_INFINITY;
-    let closestElement!: HTMLElement;
-
-    draggableElements.forEach((draggable) => {
-      const draggablePosition = draggable.getBoundingClientRect();
-      const offset =
-        mouseY - (draggablePosition.top + draggablePosition.height / 2);
-
-      if (offset > closestVal && offset < 0) {
-        closestElement = draggable as HTMLElement;
-        closestVal = offset;
-      }
-    });
-
-    return closestElement;
-  }
+  const [state, dispatch] = useContext(CryptoTableContext);
 
   return (
-    <div
-      onDragOver={(e) => {
-        const draggedElement = document.querySelector(".draggable.dragging")!;
-        const dragAfterElement = getDragAfterElement(
-          e.currentTarget,
-          e.clientY
-        );
-
-        if (!dragAfterElement) {
-          e.currentTarget.appendChild(draggedElement);
-        } else {
-          e.currentTarget.insertBefore(draggedElement, dragAfterElement);
-        }
-      }}
-      className="p-4 flex flex-col gap-2 bg-black"
-    >
-      <div
-        onDragStart={(e) => handleDragStart(e)}
-        onDragEnd={(e) => handleDragEnd(e)}
-        className="draggable cursor-move bg-white"
-        draggable={true}
-      >
-        1
-      </div>
-      <div
-        onDragStart={(e) => handleDragStart(e)}
-        onDragEnd={(e) => handleDragEnd(e)}
-        className="draggable cursor-move bg-white"
-        draggable={true}
-      >
-        2
-      </div>
-      <div
-        onDragStart={(e) => handleDragStart(e)}
-        onDragEnd={(e) => handleDragEnd(e)}
-        className="draggable cursor-move bg-white"
-        draggable={true}
-      >
-        3
-      </div>
-      <div
-        onDragStart={(e) => handleDragStart(e)}
-        onDragEnd={(e) => handleDragEnd(e)}
-        className="draggable cursor-move bg-white"
-        draggable={true}
-      >
-        4
-      </div>
+    <div className="flex flex-col gap-3 bg-surface-container-normal p-3">
+      Your table
+      <ol onDragOver={(e) => handleDragOver(e)} className="flex flex-col gap-2">
+        <DraggableItem label={CRYPTO_TABLE_HEADINGS.NAME} draggable={false} />
+        <DraggableItem label={CRYPTO_TABLE_HEADINGS.PRICE} draggable={false} />
+        {state.selectedColumnsNames.map((name) => (
+          <DraggableItem key={`draggable_${name}`} label={name} />
+        ))}
+      </ol>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import IconTarget from "./IconTarget";
 import { MdClose } from "react-icons/md";
 
@@ -15,8 +15,16 @@ const FullScreenDialog = ({
 
   onClickClose,
 }: FullScreenDialogProps) => {
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  });
+
   return (
-    <div className="fixed z-20 inset-0">
+    <div className="fixed z-20 inset-0 overflow-y-auto">
       <section
         className={`min-h-screen flex flex-col bg-surface-container-lowest w-full overflow-hidden`}
       >

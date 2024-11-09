@@ -1,4 +1,4 @@
-import { MouseEvent, RefObject, WheelEvent } from "react";
+import { DragEvent, MouseEvent, RefObject, WheelEvent } from "react";
 
 export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
   e: WheelEvent<T>,
@@ -186,4 +186,80 @@ export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
 
   scrollableRef.current!.style.transform = `translateX(${newScrollPosition}px)`;
   scrollableRef.current!.dataset.scrollPosition = `${newScrollPosition}`;
+};
+
+// Drag
+
+export const handleDragStart = <T extends HTMLElement>(e: DragEvent<T>) => {
+  e.currentTarget.classList.add("inserting");
+  console.log(e.currentTarget);
+};
+export const handleDragEnd = <T extends HTMLElement>(e: DragEvent<T>) => {
+  const insertingElement = document.querySelector(".inserting");
+  const container = e.currentTarget.parentElement!;
+
+  if (!insertingElement) {
+    container.lastElementChild!.classList.remove("insert-end");
+    container.appendChild(e.currentTarget);
+  }
+
+  if (insertingElement) {
+    insertingElement.classList.remove("inserting");
+    container.insertBefore(e.currentTarget, insertingElement);
+  }
+};
+
+function getDragBeforeElement<T extends HTMLElement>(
+  container: T,
+  mouseY: number
+) {
+  const draggableElements = container.querySelectorAll(".draggable");
+
+  let closestVal = Number.NEGATIVE_INFINITY;
+  let closestElement!: HTMLElement | null;
+
+  draggableElements.forEach((draggable) => {
+    const draggablePosition = draggable.getBoundingClientRect();
+    const offset =
+      mouseY - (draggablePosition.top + draggablePosition.height / 2);
+
+    if (offset > closestVal && offset < 0) {
+      closestElement = draggable as HTMLElement;
+      closestVal = offset;
+    }
+  });
+
+  return closestElement;
+}
+
+export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
+  e.preventDefault();
+  const container = e.currentTarget!;
+  const insertingElement = document.querySelector(".draggable.inserting");
+  const dragBeforeElement = getDragBeforeElement(container, e.clientY);
+
+  if (!dragBeforeElement && !insertingElement) {
+    return;
+  }
+
+  if (!dragBeforeElement && insertingElement) {
+    container.lastElementChild!.classList.add("insert-end");
+    insertingElement.classList.remove("inserting");
+    return;
+  }
+
+  if (!insertingElement && dragBeforeElement) {
+    container.lastElementChild!.classList.remove("insert-end");
+    dragBeforeElement.classList.add("inserting");
+    return;
+  }
+
+  if (
+    !(insertingElement === dragBeforeElement) &&
+    insertingElement !== null &&
+    dragBeforeElement !== null
+  ) {
+    insertingElement.classList.remove("inserting");
+    dragBeforeElement.classList.add("inserting");
+  }
 };

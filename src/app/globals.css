@@ -410,3 +410,36 @@ footer::before {
   border: none;
   background-color: var(--color-text-primary);
 }
+
+.draggable.inserting::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-text-primary);
+}
+
+.draggable.insert-end::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 0.5px;
+  width: 100%;
+  background-color: var(--color-text-primary);
+}
+
+.drag-cursor {
+  cursor: move; /* fallback if grab cursor is unsupported */
+  cursor: grab;
+  cursor: -moz-grab;
+  cursor: -webkit-grab;
+}
+
+.drag-cursor:active {
+  cursor: grabbing;
+  cursor: -moz-grab;
+  cursor: -webkit-grabbing;
+}
