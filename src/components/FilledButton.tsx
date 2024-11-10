@@ -1,5 +1,4 @@
 import React, { ReactNode } from "react";
-
 type FilledButtonProps = {
   trailingIcon?: ReactNode;
   leadingIcon?: ReactNode;
@@ -8,6 +7,7 @@ type FilledButtonProps = {
   handleClick?: () => void;
   type?: "button" | "submit" | "reset";
   customStyles?: string;
+  disabled?: boolean;
 };
 
 const FilledButton = ({
@@ -18,6 +18,7 @@ const FilledButton = ({
   leadingIcon,
   isSpecial = false,
   customStyles,
+  disabled = false,
 }: FilledButtonProps) => {
   const padding =
     leadingIcon && trailingIcon
@@ -31,9 +32,18 @@ const FilledButton = ({
   const bgColor = isSpecial
     ? "primary-gradient"
     : "bg-primary hover:brightness-85";
+
+  const disabledStyles = disabled
+    ? {
+        backgroundColor: "var(--color-state-disabled)",
+        color: "var(--color-on-disabled)",
+      }
+    : {};
   return (
     <button
-      className={`${padding} ${bgColor} ${customStyles} text-nowrap font-display text-on-primary rounded-md bg- flex gap-2 h-10 items-center text-body-m font-semibold`}
+      style={disabledStyles}
+      disabled={disabled}
+      className={`${padding} ${bgColor} ${customStyles} text-nowrap font-display text-on-primary rounded-md bg- flex gap-2 h-10 items-center font-body-s font-semibold`}
       type={type}
       onClick={handleClick}
     >

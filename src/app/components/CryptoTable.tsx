@@ -1,15 +1,16 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
-import { useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
+import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
 
 type Favorites = Record<string, string>;
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
-  deviceTypeWidth: 640 | 768 | 1024;
+  initialMetrics: string[];
 };
 
 type SortOrder = {
@@ -17,10 +18,7 @@ type SortOrder = {
   order: "asc" | "desc";
 };
 
-export default function CryptoTable({
-  data,
-  deviceTypeWidth,
-}: CryptoTableProps) {
+const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   const [coins, setCoins] = useState(data);
   const [sortOrder, setSortOrder] = useState<SortOrder>({
     field: "market_cap_rank",
@@ -31,6 +29,23 @@ export default function CryptoTable({
     "favorites",
     {} as Favorites
   );
+
+  const tableRef = useRef<HTMLTableElement>(null);
+
+  useEffect(() => {
+    const tableParent = tableRef.current!.parentElement!;
+    const dynamicColumn = tableRef.current!.querySelector(
+      ".js-dynamic-column"
+    )! as HTMLTableColElement;
+
+    if (tableParent.offsetWidth > tableRef.current!.offsetWidth) {
+      const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
+
+      dynamicColumn.style.minWidth = `${dynamicColumn.offsetWidth + offset}px`;
+    } else {
+      dynamicColumn.style.removeProperty("min-width");
+    }
+  }, [initialMetrics]);
 
   const handleFavoritesChange = (key: string, value: string) => {
     if (FAVORITES[key]) {
@@ -71,21 +86,70 @@ export default function CryptoTable({
               .forEach((element) => element.classList.add("hidden"));
           }
         }}
-        className="overflow-x-auto @container/table"
+        className="overflow-x-auto w-full"
       >
-        <table className={`tabular-font font-body-s`}>
+        <table
+          ref={tableRef}
+          className={`tabular-font font-body-s min-w-full table-fixed`}
+        >
+          <caption className="off-screen">Top Cryptocurrencies Today</caption>
           <colgroup>
             <col className="min-w-10" />
             <col className="" />
-            <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px]" />
+            <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px] js-dynamic-column" />
             <col className="" />
-            <col className="" />
-            <col className="" />
-            <col className="" />
-            <col className="" />
-            <col className="" />
-            <col className="" />
-            <col className="" />
+
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["1H%"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["24H%"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["7D%"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["MARKETCAP"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["VOLUME(24H)"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(
+                  CRYPTO_TABLE_HEADINGS["CIRCULATING_SUPPLY"]
+                )
+                  ? ""
+                  : "collapse"
+              }`}
+            />
+            <col
+              className={`${
+                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["LAST_7_DAYS"])
+                  ? ""
+                  : "collapse"
+              }`}
+            />
           </colgroup>
           <thead>
             <tr className="">
@@ -279,4 +343,6 @@ export default function CryptoTable({
       </div>
     </>
   );
-}
+});
+
+export default CryptoTable;

@@ -56,10 +56,10 @@ img {
   /* SHADOW */
   --_shadow-level-1-p1: 0 2px 6px 2px rgba(0, 0, 0, 0.15);
   --_shadow-level-1-p2: 0 1px 2px 0px rgba(0, 0, 0, 0.3);
-  --shadow-level-1: var(--_shadow-level-1-p1) var(--_shadow-level-1-p2);
+  --shadow-level-1: var(--_shadow-level-1-p1), var(--_shadow-level-1-p2);
   --_shadow-level-2-p1: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
   --_shadow-level-2-p2: 0 1px 3px 0px rgba(0, 0, 0, 0.3);
-  --shadow-level-2: var(--_shadow-level-2-p1) var(--_shadow-level-2-p2);
+  --shadow-level-2: var(--_shadow-level-2-p1), var(--_shadow-level-2-p2);
 
   /* GRADIENT */
   --color-purple: #662dff;
@@ -429,6 +429,10 @@ footer::before {
   height: 0.5px;
   width: 100%;
   background-color: var(--color-text-primary);
+}
+
+.dragging {
+  box-shadow: var(--shadow-level-1);
 }
 
 .drag-cursor {

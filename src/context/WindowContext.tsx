@@ -1,18 +1,29 @@
 "use client";
 import { useState, createContext, ReactNode } from "react";
 
-type InitContextVal = 640 | 768 | 1024;
+type InitContextVal = {
+  size: 640 | 768 | 1024;
+  deviceType: "mobile" | "tablet" | "pc";
+};
 
-const initialContextValue: InitContextVal = 1024;
+const initialContextValue: InitContextVal = {
+  size: 1024,
+  deviceType: "pc",
+};
 
 export const WindowContext = createContext<InitContextVal>(initialContextValue);
 
 const useWindowContext = (initSize: "mobile" | "tablet" | "pc") => {
-  const [size, setSize] = useState<InitContextVal>(
-    initSize === "mobile" ? 640 : initSize === "tablet" ? 768 : 1024
-  );
+  const size =
+    initSize === "mobile"
+      ? (640 as 640)
+      : initSize === "tablet"
+      ? (768 as 768)
+      : (1024 as 1024);
 
-  return size;
+  const deviceType = initSize;
+
+  return { size, deviceType };
 };
 
 type WindowProviderProps = {

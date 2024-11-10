@@ -18,6 +18,10 @@ const config: Config = {
       brightness: {
         "85": "85%",
       },
+      boxShadow: {
+        "level-2":
+          "0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0px rgba(0, 0, 0, 0.3)",
+      },
       colors: {
         primary: "#2d5dff",
         primary100: "#CBD6FF",
@@ -42,6 +46,7 @@ const config: Config = {
         "on-surface-body-varient-lowest": "#999999",
         "on-surface-heading": "#0d0d0d",
         "on-surface-heading-varient": "#262626",
+        "on-disabled": "#666",
 
         "outline-normal": "#666666",
         "outline-varient": "#cccccc",

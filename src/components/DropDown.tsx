@@ -22,17 +22,19 @@ const DropDown = ({ label, children, style }: DropDownProps) => {
 
   return (
     <>
-      <button
-        onClick={() => {
-          setIsExpanded(!isExpanded);
-        }}
-        style={style}
-        className={`inline-flex items-center justify-between min-h-8 text-on-surface-body font-medium font-body-s bg-surface-container-normal rounded-lg`}
-      >
-        {label}
-        {isExpanded ? <ChevronUp /> : <ChevronDown />}
-      </button>
-      {isExpanded ? clonedChild : null}
+      <div className="relative">
+        <button
+          onClick={() => {
+            setIsExpanded(!isExpanded);
+          }}
+          style={style}
+          className={`inline-flex items-center justify-between min-h-8 text-on-surface-body font-medium font-body-s bg-surface-container-normal rounded-lg`}
+        >
+          {label}
+          {isExpanded ? <ChevronUp /> : <ChevronDown />}
+        </button>
+        {isExpanded ? clonedChild : null}
+      </div>
     </>
   );
 };

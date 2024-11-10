@@ -1,4 +1,4 @@
-import FilterChipBar from "../../components/FilterChipBar";
+import FilterChipBar from "./CryptoFilterChipBar";
 import { getCoinList } from "@/lib/coinGecko";
 import CryptoTableState from "./CryptoTableState";
 import getOrSetCache from "@/services/redisDataAccess";

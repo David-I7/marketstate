@@ -1,6 +1,6 @@
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { UAParser } from "ua-parser-js";
-import { CATEGORIES } from "@/data/api";
+import { CRYPTO_CATEGORIES } from "@/data/api";
 
 function validatePage(
   page: unknown,
@@ -124,7 +124,12 @@ export function validatePageAndPerPage(
 function validateCategory(category: unknown) {
   if (typeof category !== "string") return -1;
 
-  if (!Object.values(CATEGORIES).includes(category)) return -1;
+  if (
+    !Object.values(CRYPTO_CATEGORIES).filter(
+      (categoryDetails) => categoryDetails.id === category
+    ).length
+  )
+    return -1;
 
   return 1;
 }

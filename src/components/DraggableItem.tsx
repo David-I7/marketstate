@@ -1,27 +1,42 @@
 import { MdDragIndicator, MdDeleteOutline } from "react-icons/md";
 import { handleDragEnd, handleDragStart } from "@/utils/events";
+import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 type DraggableItemProps = {
   draggable?: boolean;
-  label: string;
+  headingName: string;
+  handleDelete?: (headingName: string) => void;
+  dispatch?: DispatchCustomize;
 };
 
-const DraggableItem = ({ draggable = true, label }: DraggableItemProps) => {
+const DraggableItem = ({
+  draggable = true,
+  headingName,
+  handleDelete,
+  dispatch,
+}: DraggableItemProps) => {
   return (
     <>
       {draggable && (
         <li
+          data-heading={headingName}
           onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
+          onDragEnd={(e) => handleDragEnd(e, dispatch!)}
           className={`draggable bg-surface-container-lowest flex rounded relative h-8 px-2 justify-between items-center`}
           draggable={true}
         >
           <div className="flex items-center gap-1">
             <MdDragIndicator className="drag-cursor" size={18} />
-            {label}
+            {headingName}
           </div>
 
-          <MdDeleteOutline size={18} />
+          <MdDeleteOutline
+            onClick={() => {
+              handleDelete?.(headingName);
+            }}
+            className="cursor-pointer"
+            size={18}
+          />
         </li>
       )}
       {!draggable && (
@@ -30,7 +45,7 @@ const DraggableItem = ({ draggable = true, label }: DraggableItemProps) => {
         >
           <div className="flex items-center gap-1">
             <MdDragIndicator size={18} />
-            {label}
+            {headingName}
           </div>
         </li>
       )}

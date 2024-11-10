@@ -1,4 +1,5 @@
 import { DragEvent, MouseEvent, RefObject, WheelEvent } from "react";
+import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
   e: WheelEvent<T>,
@@ -191,29 +192,44 @@ export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
 // Drag
 
 export const handleDragStart = <T extends HTMLElement>(e: DragEvent<T>) => {
-  e.currentTarget.classList.add("inserting");
-  console.log(e.currentTarget);
+  e.currentTarget.classList.add("dragging");
+  e.dataTransfer.setDragImage(
+    e.currentTarget,
+    window.outerWidth,
+    window.outerHeight
+  );
+  e.dataTransfer.effectAllowed = "move";
 };
-export const handleDragEnd = <T extends HTMLElement>(e: DragEvent<T>) => {
-  const insertingElement = document.querySelector(".inserting");
+export const handleDragEnd = <T extends HTMLElement>(
+  e: DragEvent<T>,
+  dispatch: DispatchCustomize
+) => {
+  e.currentTarget.classList.remove("dragging");
+
   const container = e.currentTarget.parentElement!;
+  const draggableList = container.querySelectorAll<HTMLLIElement>(".draggable");
 
-  if (!insertingElement) {
-    container.lastElementChild!.classList.remove("insert-end");
-    container.appendChild(e.currentTarget);
-  }
+  let headingList: string[] = [];
+  draggableList.forEach((li) => {
+    headingList.push(li.dataset.heading!);
+  });
 
-  if (insertingElement) {
-    insertingElement.classList.remove("inserting");
-    container.insertBefore(e.currentTarget, insertingElement);
-  }
+  dispatch({
+    type: "UPDATE_VIRTUAL",
+    payload: {
+      updateType: "ORDER",
+      newHeadingOrder: headingList,
+    },
+  });
 };
 
 function getDragBeforeElement<T extends HTMLElement>(
   container: T,
   mouseY: number
 ) {
-  const draggableElements = container.querySelectorAll(".draggable");
+  const draggableElements = container.querySelectorAll(
+    ".draggable:not(dragging)"
+  );
 
   let closestVal = Number.NEGATIVE_INFINITY;
   let closestElement!: HTMLElement | null;
@@ -234,32 +250,40 @@ function getDragBeforeElement<T extends HTMLElement>(
 
 export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
   e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
   const container = e.currentTarget!;
-  const insertingElement = document.querySelector(".draggable.inserting");
+  const draggedElement = document.querySelector(".draggable.dragging")!;
   const dragBeforeElement = getDragBeforeElement(container, e.clientY);
 
-  if (!dragBeforeElement && !insertingElement) {
+  if (!dragBeforeElement) {
+    container.appendChild(draggedElement);
     return;
+  } else {
+    container.insertBefore(draggedElement, dragBeforeElement);
   }
 
-  if (!dragBeforeElement && insertingElement) {
-    container.lastElementChild!.classList.add("insert-end");
-    insertingElement.classList.remove("inserting");
-    return;
-  }
+  // if (!dragBeforeElement && !insertingElement) {
+  //   return;
+  // }
 
-  if (!insertingElement && dragBeforeElement) {
-    container.lastElementChild!.classList.remove("insert-end");
-    dragBeforeElement.classList.add("inserting");
-    return;
-  }
+  // if (!dragBeforeElement && insertingElement) {
+  //   container.lastElementChild!.classList.add("insert-end");
+  //   insertingElement.classList.remove("inserting");
+  //   return;
+  // }
 
-  if (
-    !(insertingElement === dragBeforeElement) &&
-    insertingElement !== null &&
-    dragBeforeElement !== null
-  ) {
-    insertingElement.classList.remove("inserting");
-    dragBeforeElement.classList.add("inserting");
-  }
+  // if (!insertingElement && dragBeforeElement) {
+  //   container.lastElementChild!.classList.remove("insert-end");
+  //   dragBeforeElement.classList.add("inserting");
+  //   return;
+  // }
+
+  // if (
+  //   !(insertingElement === dragBeforeElement) &&
+  //   insertingElement !== null &&
+  //   dragBeforeElement !== null
+  // ) {
+  //   insertingElement.classList.remove("inserting");
+  //   dragBeforeElement.classList.add("inserting");
+  // }
 };

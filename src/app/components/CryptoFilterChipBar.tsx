@@ -1,6 +1,6 @@
 "use client";
 
-import FilterChip from "./FilterChip";
+import FilterChip from "../../components/FilterChip";
 import FilterChipLink from "@/components/FilterChipLink";
 import ChevronDown from "@/components/icons/ChevronDown";
 import {
@@ -8,7 +8,8 @@ import {
   MdChevronRight,
   MdOutlineDashboardCustomize,
 } from "react-icons/md";
-import { CATEGORIES } from "@/data/api";
+import { CRYPTO_CATEGORIES } from "@/data/api";
+import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import { useContext, useLayoutEffect, useRef } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import {
@@ -68,20 +69,23 @@ const FilterChipBar = () => {
           id=""
         >
           <CustomizeTableFullScreenDialog
+            context={CryptoTableContext}
             heading="Customize Table"
             onClickClose={() => {}}
           />
         </FilterChip>
 
-        {Object.entries(CATEGORIES).map(([categoryLabel, categoryId]) => (
-          <FilterChipLink
-            key={`fliter_chip_${categoryId}`}
-            label={categoryLabel}
-            id={categoryId}
-            selectedId={selectedCategory}
-            perPage={perPage}
-          />
-        ))}
+        {Object.entries(CRYPTO_CATEGORIES).map(
+          ([categoryLabel, categoryDetails]) => (
+            <FilterChipLink
+              key={`fliter_chip_${categoryDetails.id}`}
+              label={categoryLabel}
+              id={categoryDetails.id}
+              selectedId={selectedCategory}
+              perPage={perPage}
+            />
+          )
+        )}
       </div>
     </section>
   );
