@@ -17,6 +17,8 @@ img {
 }
 
 :root {
+  scroll-behavior: smooth;
+
   /* FONT-FAMILY */
   --ff-headings: "Poppins", sans-serif;
   --ff-body: "Inter", sans-serif;

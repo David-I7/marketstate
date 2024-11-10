@@ -75,7 +75,6 @@ const PerPageBottomSheet = ({
           </div>
         </section>
       </BottomSheet>
-      <Scrim onClickClose={onClickClose} />
     </>
   );
 };

@@ -33,18 +33,26 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   const tableRef = useRef<HTMLTableElement>(null);
 
   useEffect(() => {
-    const tableParent = tableRef.current!.parentElement!;
-    const dynamicColumn = tableRef.current!.querySelector(
-      ".js-dynamic-column"
-    )! as HTMLTableColElement;
+    const handleTableResize = () => {
+      const tableParent = tableRef.current!.parentElement!;
+      const dynamicColumn = tableRef.current!.querySelector(
+        ".js-dynamic-column"
+      )! as HTMLTableColElement;
 
-    if (tableParent.offsetWidth > tableRef.current!.offsetWidth) {
-      const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
+      if (tableParent.offsetWidth > tableRef.current!.offsetWidth) {
+        const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
 
-      dynamicColumn.style.minWidth = `${dynamicColumn.offsetWidth + offset}px`;
-    } else {
-      dynamicColumn.style.removeProperty("min-width");
-    }
+        dynamicColumn.style.minWidth = `${
+          dynamicColumn.offsetWidth + offset
+        }px`;
+      } else {
+        dynamicColumn.style.removeProperty("min-width");
+      }
+    };
+    handleTableResize();
+    window.addEventListener("resize", handleTableResize);
+
+    return () => window.removeEventListener("resize", handleTableResize);
   }, [initialMetrics]);
 
   const handleFavoritesChange = (key: string, value: string) => {
@@ -88,10 +96,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
         }}
         className="overflow-x-auto w-full"
       >
-        <table
-          ref={tableRef}
-          className={`tabular-font font-body-s min-w-full table-fixed`}
-        >
+        <table ref={tableRef} className={`tabular-font font-body-s`}>
           <caption className="off-screen">Top Cryptocurrencies Today</caption>
           <colgroup>
             <col className="min-w-10" />

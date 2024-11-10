@@ -40,6 +40,7 @@ const config: Config = {
         "surface-container-highest": "#999999",
 
         "on-primary": "white",
+        "on-primary-container": "#2245bf",
         "on-secondary": "white",
         "on-surface-body": "#333",
         "on-surface-body-varient-low": "#666666",

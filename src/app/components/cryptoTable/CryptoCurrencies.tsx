@@ -3,7 +3,7 @@ import { getCoinList } from "@/lib/coinGecko";
 import CryptoTableState from "./CryptoTableState";
 import getOrSetCache from "@/services/redisDataAccess";
 import { CACHE_KEYS } from "@/data/api";
-import CryptoTableProvider from "../context/CryptoTableContext";
+import CryptoTableProvider from "../../context/CryptoTableContext";
 
 const CryptoCurrencies = async ({
   page,

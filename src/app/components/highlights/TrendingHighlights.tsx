@@ -1,6 +1,6 @@
 import { getTrendingData } from "@/lib/coinGecko";
-import HighlightsContainer from "../components/HighlightsContainer";
-import FearAndGreed from "../components/FearAndGreed";
+import HighlightsContainer from "./HighlightsContainer";
+import FearAndGreed from "./FearAndGreed";
 import { Suspense } from "react";
 import getFearAndGreed from "@/lib/alternative_me";
 import TrendingCoinsWrapper from "./TrendingCoinsWrapper";

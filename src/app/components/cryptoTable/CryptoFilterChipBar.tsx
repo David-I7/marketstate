@@ -1,6 +1,6 @@
 "use client";
 
-import FilterChip from "../../components/FilterChip";
+import FilterChip from "../../../components/FilterChip";
 import FilterChipLink from "@/components/FilterChipLink";
 import ChevronDown from "@/components/icons/ChevronDown";
 import {

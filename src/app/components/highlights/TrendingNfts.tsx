@@ -1,6 +1,7 @@
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import TrendingListItem from "./TrendingListItem";
 import Trending from "@/components/icons/Trending";
+import ViewMoreNfts from "../bottomSheets/ViewMoreNfts";
 
 const TrendingNfts = ({ data }: { data: RelevantTrendingData }) => {
   return (
@@ -10,9 +11,7 @@ const TrendingNfts = ({ data }: { data: RelevantTrendingData }) => {
           <Trending />
           <p>Trending Nfts</p>
         </div>
-        <button className="text-primary font-semibold font-body-s">
-          View more &gt;
-        </button>
+        <ViewMoreNfts data={data} />
       </div>
       <ol className="mt-2 min-w-full">
         {data.nfts.map((nft, index) => {

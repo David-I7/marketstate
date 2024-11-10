@@ -31,7 +31,7 @@ const TrendingListItem = ({
         <div className="flex gap-2">
           <div
             className={`${
-              type === "NFT" ? "rounded" : "rounded-full"
+              type === "NFT" ? "rounded pointer-events-none" : "rounded-full"
             } min-h-6 min-w-6 max-h-6 max-w-6 overflow-hidden flex items-center justify-center`}
           >
             <img src={image} loading="lazy" className="object-cover" />
