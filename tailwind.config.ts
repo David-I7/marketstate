@@ -18,6 +18,10 @@ const config: Config = {
       brightness: {
         "85": "85%",
       },
+      boxShadow: {
+        "level-2":
+          "0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0px rgba(0, 0, 0, 0.3)",
+      },
       colors: {
         primary: "#2d5dff",
         primary100: "#CBD6FF",
@@ -36,12 +40,14 @@ const config: Config = {
         "surface-container-highest": "#999999",
 
         "on-primary": "white",
+        "on-primary-container": "#2245bf",
         "on-secondary": "white",
         "on-surface-body": "#333",
         "on-surface-body-varient-low": "#666666",
         "on-surface-body-varient-lowest": "#999999",
         "on-surface-heading": "#0d0d0d",
         "on-surface-heading-varient": "#262626",
+        "on-disabled": "#666",
 
         "outline-normal": "#666666",
         "outline-varient": "#cccccc",
@@ -52,6 +58,8 @@ const config: Config = {
         "inverse-primary": "#96aeff",
 
         hover: "rgba(0,0,0,0.15)",
+        "hover-varient": "#f8fafd",
+        disabled: "#cccccc",
 
         dark: {},
       },

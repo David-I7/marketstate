@@ -27,6 +27,8 @@ const RadioButton = ({
       color="group bg-surface-container-lowest"
       icon={
         <div
+          tabIndex={1}
+          role="radio"
           aria-checked={checkedIndex}
           aria-label={value}
           data-value={value}

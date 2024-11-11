@@ -1,4 +1,5 @@
-import { MouseEvent, RefObject, WheelEvent } from "react";
+import { DragEvent, MouseEvent, RefObject, WheelEvent } from "react";
+import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
   e: WheelEvent<T>,
@@ -53,8 +54,6 @@ export const setArrowVisibilty = <T extends HTMLElement, U extends HTMLElement>(
 
   const minScroll = parentSize - scrollableSize;
   const maxScroll = 0;
-
-  console.log(minScroll, newScrollPosition);
 
   if (newScrollPosition === maxScroll) {
     prevRef.current?.classList.remove("group-hover:visible");
@@ -188,4 +187,103 @@ export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
 
   scrollableRef.current!.style.transform = `translateX(${newScrollPosition}px)`;
   scrollableRef.current!.dataset.scrollPosition = `${newScrollPosition}`;
+};
+
+// Drag
+
+export const handleDragStart = <T extends HTMLElement>(e: DragEvent<T>) => {
+  e.currentTarget.classList.add("dragging");
+  e.dataTransfer.setDragImage(
+    e.currentTarget,
+    window.outerWidth,
+    window.outerHeight
+  );
+  e.dataTransfer.effectAllowed = "move";
+};
+export const handleDragEnd = <T extends HTMLElement>(
+  e: DragEvent<T>,
+  dispatch: DispatchCustomize
+) => {
+  e.currentTarget.classList.remove("dragging");
+
+  const container = e.currentTarget.parentElement!;
+  const draggableList = container.querySelectorAll<HTMLLIElement>(".draggable");
+
+  let headingList: string[] = [];
+  draggableList.forEach((li) => {
+    headingList.push(li.dataset.heading!);
+  });
+
+  dispatch({
+    type: "UPDATE_VIRTUAL",
+    payload: {
+      updateType: "ORDER",
+      newHeadingOrder: headingList,
+    },
+  });
+};
+
+function getDragBeforeElement<T extends HTMLElement>(
+  container: T,
+  mouseY: number
+) {
+  const draggableElements = container.querySelectorAll(
+    ".draggable:not(dragging)"
+  );
+
+  let closestVal = Number.NEGATIVE_INFINITY;
+  let closestElement!: HTMLElement | null;
+
+  draggableElements.forEach((draggable) => {
+    const draggablePosition = draggable.getBoundingClientRect();
+    const offset =
+      mouseY - (draggablePosition.top + draggablePosition.height / 2);
+
+    if (offset > closestVal && offset < 0) {
+      closestElement = draggable as HTMLElement;
+      closestVal = offset;
+    }
+  });
+
+  return closestElement;
+}
+
+export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  const container = e.currentTarget!;
+  const draggedElement = document.querySelector(".draggable.dragging")!;
+  const dragBeforeElement = getDragBeforeElement(container, e.clientY);
+
+  if (!dragBeforeElement) {
+    container.appendChild(draggedElement);
+    return;
+  } else {
+    container.insertBefore(draggedElement, dragBeforeElement);
+  }
+
+  // if (!dragBeforeElement && !insertingElement) {
+  //   return;
+  // }
+
+  // if (!dragBeforeElement && insertingElement) {
+  //   container.lastElementChild!.classList.add("insert-end");
+  //   insertingElement.classList.remove("inserting");
+  //   return;
+  // }
+
+  // if (!insertingElement && dragBeforeElement) {
+  //   container.lastElementChild!.classList.remove("insert-end");
+  //   dragBeforeElement.classList.add("inserting");
+  //   return;
+  // }
+
+  // if (
+  //   !(insertingElement === dragBeforeElement) &&
+  //   insertingElement !== null &&
+  //   dragBeforeElement !== null
+  // ) {
+  //   insertingElement.classList.remove("inserting");
+  //   dragBeforeElement.classList.add("inserting");
+  // }
 };

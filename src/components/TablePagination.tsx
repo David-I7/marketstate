@@ -24,13 +24,17 @@ export default function TablePagination({
   //If a category is selected do not do pagination
   const totalPages = category ? 1 : Math.ceil(totalResults / PER_PAGE);
 
-  const handleConfirmedSelection = (perPage: number) => {
+  const handleConfirmedSelection = (perPage: number, category: string) => {
     if (PER_PAGE === perPage) return;
-    router.push(`/?page=1&per_page=${perPage}`);
+
+    if (!category) router.push(`/?page=1&per_page=${perPage}`);
+    else {
+      router.push(`/?page=1&per_page=${perPage}&category=${category}`);
+    }
   };
 
   return (
-    <section className="flex flex-wrap justify-between lg:flex-nowrap mt-4">
+    <section className="flex flex-wrap [@media(min-width:340px)]:justify-between [@media(min-width:340px)]:gap-0 gap-2 justify-center lg:flex-nowrap mt-4 mx-3 lg:mx-6">
       <div className="min-w-full pb-2 flex justify-center lg:min-w-[auto] lg:pb-0">
         <ol className="inline-flex items-center gap-2">
           <PaginationOrder
@@ -48,16 +52,19 @@ export default function TablePagination({
         out of {totalResults}
       </p>
       <div>
-        <p className=" flex gap-2 items-center font-body-xs text-on-surface-body-varient-lowest pr-4">
+        <div className=" flex gap-2 items-center font-body-xs text-on-surface-body-varient-lowest pr-4">
           Per page
-          <DropDown label={PER_PAGE.toString()}>
+          <DropDown
+            style={{ paddingRight: "4px", paddingLeft: "8px", gap: "4px" }}
+            label={PER_PAGE.toString()}
+          >
             <PerPageBottomSheet
               size={deviceTypeWidth}
               onClickClose={() => {}}
               handleConfirmedSelection={handleConfirmedSelection}
             />
           </DropDown>
-        </p>
+        </div>
       </div>
     </section>
   );

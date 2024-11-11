@@ -1,6 +1,6 @@
 import { getTrendingData } from "@/lib/coinGecko";
-import HighlightsContainer from "../components/HighlightsContainer";
-import FearAndGreed from "../components/FearAndGreed";
+import HighlightsContainer from "./HighlightsContainer";
+import FearAndGreed from "./FearAndGreed";
 import { Suspense } from "react";
 import getFearAndGreed from "@/lib/alternative_me";
 import TrendingCoinsWrapper from "./TrendingCoinsWrapper";
@@ -17,7 +17,7 @@ const TrendingHighlights = async () => {
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
 
   return (
-    <section>
+    <section className="px-3 lg:px-6">
       <h1 className="mb-4">Highlights</h1>
       <div className="flex flex-col gap-2 sm:flex-row">
         <TrendingCarouselWrapper res={trendingData} />

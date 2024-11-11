@@ -18,6 +18,7 @@ export default API_ENDPOINTS;
 export const DEFAULT_REVALIDATION: number = 3600 * 24 * 7 * 4; //28 days;
 
 export const DEFAULT_TOTAL_RESULTS = 300;
+export const DEFAULT_OPTIMISTIC_CATEGORY_TOTAL_RESULTS = 300;
 
 export const CACHE_KEYS = {
   fearAndGreed: "ALTERNATIVE_ME",
@@ -31,11 +32,17 @@ export const CACHE_KEYS = {
   trending: "TRENDING",
 };
 
-export const CATEGORIES = {
-  "Layer 1": "layer-1",
-  "Layer 2": "layer-2",
-  Memes: "meme-token",
-  "Smart Contracts": "smart-contract-platform",
-  "Proof of Stake": "proof-of-stake-pos",
-  "Proof of Work": "proof-of-work-pow",
+export type Category = {
+  id: string;
+};
+
+export const CRYPTO_CATEGORIES = {
+  "Layer 1": { id: "layer-1" } as Category,
+  "Layer 2": { id: "layer-2" } as Category,
+  Memes: { id: "meme-token" } as Category,
+  "Smart Contracts": {
+    id: "smart-contract-platform",
+  } as Category,
+  "Proof of Stake": { id: "proof-of-stake-pos" } as Category,
+  "Proof of Work": { id: "proof-of-work-pow" } as Category,
 };

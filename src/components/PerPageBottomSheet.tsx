@@ -3,11 +3,13 @@ import RadioButton from "./RadioButton";
 import FilledButton from "./FilledButton";
 import Scrim from "./Scrim";
 import { useState } from "react";
+import { useContext } from "react";
+import { HomeContext } from "@/context/HomeContext";
 
 type PerPageBottomSheetProps = {
   onClickClose: () => void;
   size: number;
-  handleConfirmedSelection: (per_page: number) => void;
+  handleConfirmedSelection: (per_page: number, category: string) => void;
 };
 
 const PerPageBottomSheet = ({
@@ -17,6 +19,7 @@ const PerPageBottomSheet = ({
 }: PerPageBottomSheetProps) => {
   const initialCheckedIndex = size === 640 ? 1 : size === 768 ? 2 : 3;
   const [checkedIndex, setCheckedIndex] = useState<number>(initialCheckedIndex);
+  const { category } = useContext(HomeContext);
 
   const handleIndexChange = (index: number) => {
     if (index === checkedIndex) return;
@@ -61,7 +64,8 @@ const PerPageBottomSheet = ({
             <FilledButton
               handleClick={() => {
                 handleConfirmedSelection(
-                  checkedIndex === 1 ? 25 : checkedIndex === 2 ? 50 : 100
+                  checkedIndex === 1 ? 25 : checkedIndex === 2 ? 50 : 100,
+                  category
                 );
                 onClickClose();
               }}
@@ -71,7 +75,6 @@ const PerPageBottomSheet = ({
           </div>
         </section>
       </BottomSheet>
-      <Scrim onClickClose={onClickClose} />
     </>
   );
 };

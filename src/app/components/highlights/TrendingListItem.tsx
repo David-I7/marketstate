@@ -26,7 +26,9 @@ const TrendingListItem = ({
       <Link
         href={`/${id}`}
         prefetch={false}
-        className="flex h-10 items-center justify-between gap-1"
+        className={`${
+          type === "NFT" ? "pointer-events-none" : ""
+        } flex h-10 items-center justify-between gap-1`}
       >
         <div className="flex gap-2">
           <div

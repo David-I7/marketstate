@@ -52,8 +52,10 @@ export function formatCurrency(
   }
 }
 
-export function formatPercentage(percentage: number): string {
-  const MIN_MAX_PRECISION = 2;
+export function formatPercentage(
+  percentage: number,
+  MIN_MAX_PRECISION = 2
+): string {
   return `${percentage.toFixed(MIN_MAX_PRECISION)}`;
 }
 

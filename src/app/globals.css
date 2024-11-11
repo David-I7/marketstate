@@ -17,6 +17,8 @@ img {
 }
 
 :root {
+  scroll-behavior: smooth;
+
   /* FONT-FAMILY */
   --ff-headings: "Poppins", sans-serif;
   --ff-body: "Inter", sans-serif;
@@ -56,10 +58,10 @@ img {
   /* SHADOW */
   --_shadow-level-1-p1: 0 2px 6px 2px rgba(0, 0, 0, 0.15);
   --_shadow-level-1-p2: 0 1px 2px 0px rgba(0, 0, 0, 0.3);
-  --shadow-level-1: var(--_shadow-level-1-p1) var(--_shadow-level-1-p2);
+  --shadow-level-1: var(--_shadow-level-1-p1), var(--_shadow-level-1-p2);
   --_shadow-level-2-p1: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
   --_shadow-level-2-p2: 0 1px 3px 0px rgba(0, 0, 0, 0.3);
-  --shadow-level-2: var(--_shadow-level-2-p1) var(--_shadow-level-2-p2);
+  --shadow-level-2: var(--_shadow-level-2-p1), var(--_shadow-level-2-p2);
 
   /* GRADIENT */
   --color-purple: #662dff;
@@ -80,6 +82,7 @@ img {
 
   /* STATES */
   --color-state-hover: rgba(0, 0, 0, 0.15);
+  --color-state-hover-varient: #f8fafd;
   --color-state-focused: rgba(0, 0, 0, 0.15);
   --color-state-disabled: #cccccc;
 
@@ -306,7 +309,7 @@ th:nth-child(3) {
 }
 
 tr:hover td {
-  background-color: #f8fafd;
+  background-color: var(--color-state-hover-varient);
   cursor: pointer;
 }
 
@@ -371,7 +374,7 @@ th:hover .sort-arrow {
 
 footer::before {
   content: "";
-  background-image: url("/svgs/waves.svg");
+  background-image: url("../assets/waves.svg");
   height: 70px;
   position: absolute;
   top: 0;
@@ -381,7 +384,69 @@ footer::before {
   z-index: -1;
 }
 
-/* footer {
-  overflow: clip;
-  overflow-clip-margin: 70px;
-} */
+.switch::before {
+  content: "";
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #2245bf;
+  border-radius: 50%;
+  position: absolute;
+  background-color: var(--color-outline-normal);
+  top: 50%;
+  transform: translateY(-50%);
+  left: 4px;
+  transition: all 100ms ease-out;
+}
+.switch:checked::before {
+  content: "";
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #2245bf;
+  border-radius: 50%;
+  position: absolute;
+  background-color: var(--color-on-primary);
+  left: auto;
+  right: 4px;
+}
+
+.switch:checked {
+  border: none;
+  background-color: var(--color-text-primary);
+}
+
+.draggable.inserting::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-text-primary);
+}
+
+.draggable.insert-end::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 0.5px;
+  width: 100%;
+  background-color: var(--color-text-primary);
+}
+
+.dragging {
+  box-shadow: var(--shadow-level-1);
+}
+
+.drag-cursor {
+  cursor: move; /* fallback if grab cursor is unsupported */
+  cursor: grab;
+  cursor: -moz-grab;
+  cursor: -webkit-grab;
+}
+
+.drag-cursor:active {
+  cursor: grabbing;
+  cursor: -moz-grab;
+  cursor: -webkit-grabbing;
+}

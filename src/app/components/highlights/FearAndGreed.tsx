@@ -1,6 +1,6 @@
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import { FearAndGreedData } from "@/lib/alternative_me";
-import { MdInfoOutline } from "react-icons/md";
+import FearAndGreedInfoBS from "../bottomSheets/FearAndGreedInfoBS";
 
 type Props = { res: Promise<NetworkReqReturnType<FearAndGreedData>> };
 
@@ -20,10 +20,8 @@ const FearAndGreed = async ({ res }: Props) => {
         <p className="font-body-m font-medium text-on-surface-heading-varient">
           Fear and Greed index
         </p>
-        <MdInfoOutline
-          className="fill-on-surface-body-varient-lowest"
-          fill="none"
-        />
+
+        <FearAndGreedInfoBS />
       </div>
       <div className="flex-1 h-full flex items-center justify-center">
         <div className="relative inline-block">

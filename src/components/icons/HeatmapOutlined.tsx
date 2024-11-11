@@ -7,9 +7,9 @@ const HeatmapOutlined = () => {
       width="24"
       height="24"
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
     >
-      <mask id="path-2-inside-1_593_5373">
+      <mask id="path-2-inside-1_1082_3135" fill="white">
         <rect x="1.5" y="1.5" width="10" height="10" rx="1" />
       </mask>
       <rect
@@ -19,10 +19,10 @@ const HeatmapOutlined = () => {
         height="10"
         rx="1"
         stroke="#333333"
-        strokeWidth="3"
-        mask="url(#path-2-inside-1_593_5373)"
+        stroke-width="3"
+        mask="url(#path-2-inside-1_1082_3135)"
       />
-      <mask id="path-3-inside-2_593_5373">
+      <mask id="path-3-inside-2_1082_3135" fill="white">
         <rect x="12.5" y="1.5" width="10" height="10" rx="1" />
       </mask>
       <rect
@@ -32,10 +32,10 @@ const HeatmapOutlined = () => {
         height="10"
         rx="1"
         stroke="#333333"
-        strokeWidth="3"
-        mask="url(#path-3-inside-2_593_5373)"
+        stroke-width="3"
+        mask="url(#path-3-inside-2_1082_3135)"
       />
-      <mask id="path-5-inside-3_593_5373">
+      <mask id="path-5-inside-3_1082_3135" fill="white">
         <rect x="1.5" y="12.5" width="10" height="10" rx="1" />
       </mask>
       <rect
@@ -45,10 +45,10 @@ const HeatmapOutlined = () => {
         height="10"
         rx="1"
         stroke="#333333"
-        strokeWidth="3"
-        mask="url(#path-5-inside-3_593_5373)"
+        stroke-width="3"
+        mask="url(#path-5-inside-3_1082_3135)"
       />
-      <mask id="path-6-inside-4_593_5373">
+      <mask id="path-6-inside-4_1082_3135" fill="white">
         <rect x="12.5" y="12.5" width="10" height="10" rx="1" />
       </mask>
       <rect
@@ -58,8 +58,8 @@ const HeatmapOutlined = () => {
         height="10"
         rx="1"
         stroke="#333333"
-        strokeWidth="3"
-        mask="url(#path-6-inside-4_593_5373)"
+        stroke-width="3"
+        mask="url(#path-6-inside-4_1082_3135)"
       />
     </svg>
   );

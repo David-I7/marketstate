@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { MdClose } from "react-icons/md";
 import IconTarget from "./IconTarget";
+import Scrim from "./Scrim";
 
 type BottomSheetProps = {
   heading: ReactNode;
@@ -16,26 +17,29 @@ const BottomSheet = ({
   onClickClose,
 }: BottomSheetProps) => {
   return (
-    <div className="fixed z-20 bottom-0 left-0 right-0">
-      <section
-        style={{ height: height }}
-        className={`flex flex-col mx-auto rounded-tr-3xl rounded-tl-3xl bg-surface-container-lowest w-full max-w-[640px] overflow-hidden`}
-      >
-        <header className="relative font-semibold font-display text-on-surface-heading text-xl flex justify-center items-center h-12 border-b border-b-outline-varient bg-surface-container-lowest">
-          {heading}
+    <>
+      <div className="fixed z-30 bottom-0 left-0 right-0">
+        <section
+          style={{ height: height }}
+          className={`flex flex-col mx-auto rounded-tr-3xl rounded-tl-3xl bg-surface-container-lowest w-full max-w-[640px] overflow-hidden`}
+        >
+          <header className="relative font-semibold font-display text-on-surface-heading text-xl flex justify-center items-center h-12 border-b border-b-outline-varient bg-surface-container-lowest">
+            {heading}
 
-          <div className="absolute right-0">
-            <IconTarget
-              handleClick={onClickClose}
-              hover=""
-              color=""
-              icon={<MdClose size={24} />}
-            />
-          </div>
-        </header>
-        {children}
-      </section>
-    </div>
+            <div className="absolute right-0">
+              <IconTarget
+                handleClick={onClickClose}
+                hover=""
+                color=""
+                icon={<MdClose size={24} />}
+              />
+            </div>
+          </header>
+          {children}
+        </section>
+      </div>
+      <Scrim onClickClose={onClickClose} />
+    </>
   );
 };
 

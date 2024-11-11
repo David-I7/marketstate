@@ -6,6 +6,7 @@ import { formatPercentage } from "@/utils/numbers";
 type PercentageProps = {
   size?: string;
   percentage: number;
+  MIN_MAX_PRECISION?: number;
 };
 
 const Percentage = ({
@@ -13,6 +14,7 @@ const Percentage = ({
   width = "8px",
   height = "5px",
   size = "14px",
+  MIN_MAX_PRECISION = 2,
 }: PercentageProps & Icon) => {
   const PositiveStyle = `text-price-increasing text-[${size}] tabular-font flex items-center gap-1`;
   const NegativeStyle = `text-price-decreasing text-[${size}] tabular-font flex items-center gap-1`;
@@ -34,7 +36,7 @@ const Percentage = ({
           color="fill-price-decreasing"
         />
       )}
-      {formatPercentage(Math.abs(percentage))}%
+      {formatPercentage(Math.abs(percentage), MIN_MAX_PRECISION)}%
     </span>
   );
 };
