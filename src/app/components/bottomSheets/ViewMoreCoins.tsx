@@ -1,0 +1,89 @@
+"use client";
+
+import ViewMore from "@/components/ViewMore";
+import BottomSheet from "@/components/BottomSheet";
+import Trending from "@/components/icons/Trending";
+import { RelevantTrendingData } from "@/lib/coinGecko";
+import { formatCurrency } from "@/utils/numbers";
+import Percentage from "@/components/Percentage";
+import Link from "next/link";
+
+const ViewMoreCoins = ({ data }: { data: RelevantTrendingData }) => {
+  return (
+    <ViewMore>
+      <BottomSheet
+        height="75vh"
+        heading={
+          <div className="flex items-center text-on-surface-varient font-medium">
+            <Trending />
+            <p>Top Trending Coins</p>
+          </div>
+        }
+        onClickClose={() => {}}
+      >
+        <section className="font-body-s flex-1 p-3 overflow-y-auto">
+          <div className="flex font-medium justify-between">
+            Coin{" "}
+            <div className="flex gap-2">
+              Price <div className="w-[66px]  flex justify-end">24h%</div>
+            </div>
+          </div>
+          <ol>
+            {data.coins.map((coin) => {
+              return (
+                <li
+                  className="border-b border-outline-varient last:border-b-0 hover:bg-hover-varient cursor-pointer"
+                  key={`view_more_${coin.item.id}`}
+                >
+                  <Link
+                    prefetch={false}
+                    href={`/currencies/${coin.item.id}`}
+                    className="flex items-center justify-between gap-2  min-h-14"
+                  >
+                    <div className="flex items-center gap-2 font-medium">
+                      <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-full overflow-hidden flex items-center justify-center">
+                        <img
+                          loading="lazy"
+                          src={coin.item.small}
+                          width={"24px"}
+                          height={"24px"}
+                        />
+                      </div>
+                      {coin.item.name}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {formatCurrency(coin.item.data.price)}
+                      <div className="max-w-[66px] flex justify-end overflow-hidden">
+                        {coin.item.data.price_change_percentage_24h.usd >=
+                        100 ? (
+                          <Percentage
+                            percentage={
+                              coin.item.data.price_change_percentage_24h.usd
+                            }
+                            MIN_MAX_PRECISION={0}
+                          />
+                        ) : (
+                          <Percentage
+                            percentage={
+                              coin.item.data.price_change_percentage_24h.usd
+                            }
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="font-body-s text-on-surface-body-varient-low mt-4 mb-1">
+            This list is sorted by Coins that are most searched for in the last
+            day
+          </p>
+        </section>
+      </BottomSheet>
+    </ViewMore>
+  );
+};
+
+export default ViewMoreCoins;

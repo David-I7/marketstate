@@ -18,7 +18,7 @@ const BottomSheet = ({
 }: BottomSheetProps) => {
   return (
     <>
-      <div className="fixed z-20 bottom-0 left-0 right-0">
+      <div className="fixed z-30 bottom-0 left-0 right-0">
         <section
           style={{ height: height }}
           className={`flex flex-col mx-auto rounded-tr-3xl rounded-tl-3xl bg-surface-container-lowest w-full max-w-[640px] overflow-hidden`}

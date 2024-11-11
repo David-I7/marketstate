@@ -16,15 +16,14 @@ const FearAndGreedInfoBS = () => {
             When the value is closer to 100, the market is in Extreme Greed,
             indicating a likely market correction.
           </p>
-          <p>
-            MarketState uses data provided by{" "}
+          <p className="font-body-s h-full flex items-end pb-3 gap-1 text-on-surface-body-varient-low">
+            powered by
             <a
               className="underline text-primary"
               href="https://alternative.me/crypto/fear-and-greed-index/"
             >
               alternative.me
             </a>{" "}
-            to display the most up to date Fear & Greed Index.
           </p>
         </section>
       </BottomSheet>

@@ -2,11 +2,13 @@ import { Suspense } from "react";
 import GlobalMetadata from "@/layout/GlobalMetadata";
 import TrendingHighlights from "./components/highlights/TrendingHighlights";
 import CryptoCurrencies from "./components/cryptoTable/CryptoCurrencies";
-// import TestRerender from "./test/components/TestRerender";
+import TestFeatures from "@/test/components/TestFeatures";
 import { headers } from "next/headers";
 import WindowProvider from "@/context/WindowContext";
 import HomeProvider from "@/context/HomeContext";
 import { validateHomeRequest } from "@/utils/validation";
+import NavRailLink from "@/layout/components/NavRailLink";
+import NavRail from "@/layout/NavRail";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -32,19 +34,22 @@ export default async function Home({ searchParams }: Props) {
   return (
     <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
       <WindowProvider deviceType={deviceType}>
-        <main className="mt-[72px] mx-auto max-w-[1200px]">
-          <Suspense fallback={"Loading..."}>
-            <GlobalMetadata />
-          </Suspense>
-          <TrendingHighlights />
+        <NavRail selectedIndex={0} />
+        <div className="md:ml-20">
+          <main className="mt-32 mx-auto max-w-[1280px]">
+            <Suspense fallback={"Loading..."}>
+              <GlobalMetadata />
+            </Suspense>
+            <TrendingHighlights />
 
-          <CryptoCurrencies
-            page={PAGE}
-            perPage={PER_PAGE}
-            category={CATEGORY}
-          />
-          {/* <TestRerender /> */}
-        </main>
+            <CryptoCurrencies
+              page={PAGE}
+              perPage={PER_PAGE}
+              category={CATEGORY}
+            />
+            {/* <TestFeatures /> */}
+          </main>
+        </div>
       </WindowProvider>
     </HomeProvider>
   );

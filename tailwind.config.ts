@@ -58,6 +58,7 @@ const config: Config = {
         "inverse-primary": "#96aeff",
 
         hover: "rgba(0,0,0,0.15)",
+        "hover-varient": "#f8fafd",
         disabled: "#cccccc",
 
         dark: {},

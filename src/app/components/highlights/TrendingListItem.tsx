@@ -26,12 +26,14 @@ const TrendingListItem = ({
       <Link
         href={`/${id}`}
         prefetch={false}
-        className="flex h-10 items-center justify-between gap-1"
+        className={`${
+          type === "NFT" ? "pointer-events-none" : ""
+        } flex h-10 items-center justify-between gap-1`}
       >
         <div className="flex gap-2">
           <div
             className={`${
-              type === "NFT" ? "rounded pointer-events-none" : "rounded-full"
+              type === "NFT" ? "rounded" : "rounded-full"
             } min-h-6 min-w-6 max-h-6 max-w-6 overflow-hidden flex items-center justify-center`}
           >
             <img src={image} loading="lazy" className="object-cover" />

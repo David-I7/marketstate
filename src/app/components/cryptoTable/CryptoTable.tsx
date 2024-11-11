@@ -1,10 +1,12 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, MouseEvent, useEffect, useRef, useState } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
-import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
+import { TableTHLookup } from "@/data/table";
+import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
+import { useRouter } from "next/navigation";
 
 type Favorites = Record<string, string>;
 
@@ -24,6 +26,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     field: "market_cap_rank",
     order: "asc",
   }); //default order
+  const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
 
   const [FAVORITES, setFAVORITES] = useLocalStorage(
     "favorites",
@@ -31,6 +34,12 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   );
 
   const tableRef = useRef<HTMLTableElement>(null);
+  const tableHeadRef = useRef<HTMLTableSectionElement>(null);
+
+  const router = useRouter();
+  const handleNavClick = (coinID: string) => {
+    router.push(`/currencies/${coinID}`);
+  };
 
   useEffect(() => {
     const handleTableResize = () => {
@@ -51,11 +60,17 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     };
     handleTableResize();
     window.addEventListener("resize", handleTableResize);
-
-    return () => window.removeEventListener("resize", handleTableResize);
+    return () => {
+      window.removeEventListener("resize", handleTableResize);
+    };
   }, [initialMetrics]);
 
-  const handleFavoritesChange = (key: string, value: string) => {
+  const handleFavoritesChange = <T,>(
+    e: MouseEvent<T>,
+    key: string,
+    value: string
+  ) => {
+    e.stopPropagation();
     if (FAVORITES[key]) {
       delete FAVORITES[key];
       setFAVORITES({ ...FAVORITES });
@@ -94,7 +109,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
               .forEach((element) => element.classList.add("hidden"));
           }
         }}
-        className="overflow-x-auto w-full"
+        className="overflow-x-auto max-w-full mx-3 lg:mx-6"
       >
         <table ref={tableRef} className={`tabular-font font-body-s`}>
           <caption className="off-screen">Top Cryptocurrencies Today</caption>
@@ -103,60 +118,14 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
             <col className="" />
             <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px] js-dynamic-column" />
             <col className="" />
-
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["1H%"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["24H%"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["7D%"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["MARKETCAP"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["VOLUME(24H)"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(
-                  CRYPTO_TABLE_HEADINGS["CIRCULATING_SUPPLY"]
-                )
-                  ? ""
-                  : "collapse"
-              }`}
-            />
-            <col
-              className={`${
-                initialMetrics.includes(CRYPTO_TABLE_HEADINGS["LAST_7_DAYS"])
-                  ? ""
-                  : "collapse"
-              }`}
-            />
+            {initialMetrics.map((metric) => (
+              <col key={`dynamic_col_${metric}`} />
+            ))}
           </colgroup>
-          <thead>
+          <thead
+            ref={tableHeadRef}
+            className="top-0 bg-surface-container-lowest z-[11]"
+          >
             <tr className="">
               <th className=""></th>
               <th
@@ -216,126 +185,26 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
                   Price
                 </div>
               </th>
-              <th
-                onClick={() =>
-                  handleClick("price_change_percentage_1h_in_currency")
-                }
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field ===
-                        "price_change_percentage_1h_in_currency"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field ===
-                        "price_change_percentage_1h_in_currency"
-                          ? true
-                          : false
-                      }
-                    />
-                  </span>
-                  1h%
-                </div>
-              </th>
-              <th
-                onClick={() => handleClick("price_change_percentage_24h")}
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field === "price_change_percentage_24h"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field === "price_change_percentage_24h"
-                          ? true
-                          : false
-                      }
-                    />
-                  </span>
-                  24h%
-                </div>
-              </th>
-              <th
-                onClick={() =>
-                  handleClick("price_change_percentage_7d_in_currency")
-                }
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field ===
-                        "price_change_percentage_7d_in_currency"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field ===
-                        "price_change_percentage_7d_in_currency"
-                          ? true
-                          : false
-                      }
-                    />
-                  </span>
-                  7d%
-                </div>
-              </th>
-              <th
-                onClick={() => handleClick("market_cap")}
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field === "market_cap"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={sortOrder.field === "market_cap" ? true : false}
-                    />
-                  </span>
-                  Market Cap
-                </div>
-              </th>
-              <th
-                onClick={() => handleClick("total_volume")}
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field === "total_volume"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field === "total_volume" ? true : false
-                      }
-                    />
-                  </span>
-                  Volume{`(24h)`}
-                </div>
-              </th>
-              <th className="text-right">Circulating supply</th>
-              <th className="text-right">Last 7 days</th>
+              {initialMetrics.map((metric, index) => {
+                const TH = TableTHLookup.get(metric)!;
+
+                return (
+                  <TH
+                    key={`dynamic_th_${index}`}
+                    handleClick={handleClick}
+                    sortOrder={sortOrder}
+                  />
+                );
+              })}
             </tr>
           </thead>
           <tbody>
             {data.map((coin) => {
               return (
                 <CryptoTableRow
+                  handleNavClick={handleNavClick}
+                  inRangeLarge={inRangeLarge}
+                  initialMetrics={initialMetrics}
                   handleFavoritesChange={handleFavoritesChange}
                   favorites={FAVORITES}
                   key={`tr_${coin.id}`}

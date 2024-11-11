@@ -18,7 +18,7 @@ const TableLayouts = ({ onClickClose }: { onClickClose: () => void }) => {
   };
   return (
     <>
-      <ul className="absolute w-full p-2 bg-surface-container-normal z-20 rounded-lg shadow-level-2 font-body-s -bottom-2 translate-y-full">
+      <ul className="absolute w-full p-2 bg-surface-container-normal z-30 rounded-lg shadow-level-2 font-body-s -bottom-2 translate-y-full">
         <li
           onClick={() => {
             onClickClose();

@@ -1,6 +1,7 @@
 import Trending from "@/components/icons/Trending";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import TrendingListItem from "./TrendingListItem";
+import ViewMoreCoins from "../bottomSheets/ViewMoreCoins";
 
 const TrendingCoins = ({ data }: { data: RelevantTrendingData }) => {
   return (
@@ -10,9 +11,8 @@ const TrendingCoins = ({ data }: { data: RelevantTrendingData }) => {
           <Trending />
           <p>Trending Coins</p>
         </div>
-        <button className="text-primary font-semibold font-body-s">
-          View more &gt;
-        </button>
+
+        <ViewMoreCoins data={data} />
       </div>
       <ol className="mt-2 min-w-full">
         {data.coins.map((coin, index) => {

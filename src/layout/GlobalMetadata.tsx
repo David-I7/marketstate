@@ -17,50 +17,54 @@ const GlobalMetadata = async () => {
   } = awaitedRes as Required<NetworkReqReturnType<GlobalMetadata>>;
 
   return (
-    <section className="flex font-body-s overflow-y-auto gap-4 h-12 items-center px-3 [@media_(min-width:892px)]:border-b [@media_(min-width:892px)]:h-10  border-outline-varient absolute top-14 left-0 right-0 max-w-[1200px] mx-auto">
-      <p>
-        <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
-          Coins:
-        </span>
-        {formatCompactNumber(data.total_cryptocurrencies)}
-      </p>
-      <p>
-        <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
-          Exchanges:
-        </span>
-        {data?.active_exchanges}
-      </p>
-      <p className="flex gap-1 items-center">
-        <span className="text-on-surface-body-varient-lowest text-nowrap">
-          Market Cap:
-        </span>
-        {formatCompactNumber(data.quote.USD.total_market_cap)}
-        <Percentage
-          percentage={
-            data.quote.USD.total_market_cap_yesterday_percentage_change
-          }
-        />
-      </p>
-      <p className="flex gap-1 items-center">
-        <span className="text-on-surface-body-varient-lowest text-nowrap">
-          24h Vol:
-        </span>
-        {formatCompactNumber(data.quote.USD.total_volume_24h)}
-        <Percentage
-          percentage={
-            data.quote.USD.total_volume_24h_yesterday_percentage_change
-          }
-        />
-      </p>
-      <p className="flex gap-1">
-        <span className="text-on-surface-body-varient-lowest">Dominance:</span>
-        <span className="text-nowrap pr-1">
-          BTC {formatPercentage(data.btc_dominance)}%
-        </span>
-        <span className="text-nowrap">
-          ETH {formatPercentage(data.eth_dominance)}%
-        </span>
-      </p>
+    <section className="overflow-y-auto flex items-center h-12 md:ml-20 [@media_(min-width:980px)]:border-b [@media_(min-width:980px)]:justify-center [@media_(min-width:980px)]:h-10  border-outline-varient absolute top-14 left-0 right-0">
+      <div className="flex font-body-s gap-4 items-center flex-1 max-w-[1280px] px-3 lg:px-6 ">
+        <p>
+          <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
+            Coins:
+          </span>
+          {formatCompactNumber(data.total_cryptocurrencies)}
+        </p>
+        <p>
+          <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
+            Exchanges:
+          </span>
+          {data?.active_exchanges}
+        </p>
+        <p className="flex gap-1 items-center">
+          <span className="text-on-surface-body-varient-lowest text-nowrap">
+            Market Cap:
+          </span>
+          {formatCompactNumber(data.quote.USD.total_market_cap)}
+          <Percentage
+            percentage={
+              data.quote.USD.total_market_cap_yesterday_percentage_change
+            }
+          />
+        </p>
+        <p className="flex gap-1 items-center">
+          <span className="text-on-surface-body-varient-lowest text-nowrap">
+            24h Vol:
+          </span>
+          {formatCompactNumber(data.quote.USD.total_volume_24h)}
+          <Percentage
+            percentage={
+              data.quote.USD.total_volume_24h_yesterday_percentage_change
+            }
+          />
+        </p>
+        <p className="flex gap-1">
+          <span className="text-on-surface-body-varient-lowest">
+            Dominance:
+          </span>
+          <span className="text-nowrap pr-1">
+            BTC {formatPercentage(data.btc_dominance)}%
+          </span>
+          <span className="text-nowrap">
+            ETH {formatPercentage(data.eth_dominance)}%
+          </span>
+        </p>
+      </div>
     </section>
   );
 };

@@ -82,6 +82,7 @@ img {
 
   /* STATES */
   --color-state-hover: rgba(0, 0, 0, 0.15);
+  --color-state-hover-varient: #f8fafd;
   --color-state-focused: rgba(0, 0, 0, 0.15);
   --color-state-disabled: #cccccc;
 
@@ -308,7 +309,7 @@ th:nth-child(3) {
 }
 
 tr:hover td {
-  background-color: #f8fafd;
+  background-color: var(--color-state-hover-varient);
   cursor: pointer;
 }
 

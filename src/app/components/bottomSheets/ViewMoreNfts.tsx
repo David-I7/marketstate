@@ -11,6 +11,7 @@ const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
   return (
     <ViewMore>
       <BottomSheet
+        height="75vh"
         heading={
           <div className="flex items-center text-on-surface-varient font-medium">
             <Trending />
@@ -31,7 +32,7 @@ const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
               return (
                 <li
                   key={`view_more_${NFT.id}`}
-                  className="flex items-center justify-between gap-2 border-b border-outline-varient py-2 last:border-b-0 first:mt-2"
+                  className="flex items-center justify-between gap-2 border-b border-outline-varient py-2 last:border-b-0  min-h-14"
                 >
                   <div className="flex items-center gap-2">
                     <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-lg overflow-hidden flex items-center justify-center">
