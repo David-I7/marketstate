@@ -6,60 +6,13 @@ const HeatmapOutlined = () => {
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
-      viewBox="0 0 24 24"
+      viewBox="0 0 21 21"
       fill="none"
     >
-      <mask id="path-2-inside-1_1082_3135" fill="white">
-        <rect x="1.5" y="1.5" width="10" height="10" rx="1" />
-      </mask>
-      <rect
-        x="1.5"
-        y="1.5"
-        width="10"
-        height="10"
-        rx="1"
-        stroke="#333333"
-        stroke-width="3"
-        mask="url(#path-2-inside-1_1082_3135)"
-      />
-      <mask id="path-3-inside-2_1082_3135" fill="white">
-        <rect x="12.5" y="1.5" width="10" height="10" rx="1" />
-      </mask>
-      <rect
-        x="12.5"
-        y="1.5"
-        width="10"
-        height="10"
-        rx="1"
-        stroke="#333333"
-        stroke-width="3"
-        mask="url(#path-3-inside-2_1082_3135)"
-      />
-      <mask id="path-5-inside-3_1082_3135" fill="white">
-        <rect x="1.5" y="12.5" width="10" height="10" rx="1" />
-      </mask>
-      <rect
-        x="1.5"
-        y="12.5"
-        width="10"
-        height="10"
-        rx="1"
-        stroke="#333333"
-        stroke-width="3"
-        mask="url(#path-5-inside-3_1082_3135)"
-      />
-      <mask id="path-6-inside-4_1082_3135" fill="white">
-        <rect x="12.5" y="12.5" width="10" height="10" rx="1" />
-      </mask>
-      <rect
-        x="12.5"
-        y="12.5"
-        width="10"
-        height="10"
-        rx="1"
-        stroke="#333333"
-        stroke-width="3"
-        mask="url(#path-6-inside-4_1082_3135)"
+      <path
+        d="M1 0.75H9C9.13807 0.75 9.25 0.861929 9.25 1V9C9.25 9.13807 9.13807 9.25 9 9.25H1C0.861929 9.25 0.75 9.13807 0.75 9V1C0.75 0.861929 0.861929 0.75 1 0.75ZM1 11.75H9C9.13807 11.75 9.25 11.8619 9.25 12V20C9.25 20.1381 9.13807 20.25 9 20.25H1C0.861929 20.25 0.75 20.1381 0.75 20V12C0.75 11.8619 0.861929 11.75 1 11.75ZM12 0.75H20C20.1381 0.75 20.25 0.861929 20.25 1V9C20.25 9.13807 20.1381 9.25 20 9.25H12C11.8619 9.25 11.75 9.13807 11.75 9V1C11.75 0.861929 11.8619 0.75 12 0.75ZM12 11.75H20C20.1381 11.75 20.25 11.8619 20.25 12V20C20.25 20.1381 20.1381 20.25 20 20.25H12C11.8619 20.25 11.75 20.1381 11.75 20V12C11.75 11.8619 11.8619 11.75 12 11.75Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
       />
     </svg>
   );

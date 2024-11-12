@@ -4,7 +4,6 @@ import {
   MdOutlineHome,
   MdStar,
   MdOutlineCurrencyExchange,
-  MdOutlineStar,
   MdStarOutline,
 } from "react-icons/md";
 import Heatmap from "@/components/icons/Heatmap";
@@ -18,7 +17,7 @@ type NavRailProps = {
 
 const NavRail = ({ selectedIndex }: NavRailProps) => {
   return (
-    <nav className="bg-surface fixed top-14 bottom-0 left-0 px-1 py-2 font-body-xs hidden md:block">
+    <nav className="bg-surface fixed top-14 bottom-0 left-0 px-1 py-2 font-body-xs hidden md:block z-20">
       <ul>
         <li>
           <Link

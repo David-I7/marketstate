@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/layout/Header";
 import Footer from "@/layout/Footer";
 import FabSmall from "@/components/FabSmall";
+import { NavContextProvider } from "@/context/NavContext";
 
 export const metadata: Metadata = {
   title: "MarketState",
@@ -30,10 +31,12 @@ export default function RootLayout({
         />
       </head>
       <body className="">
-        <Header />
-        {children}
-        <FabSmall />
-        <Footer />
+        <NavContextProvider>
+          <Header />
+          {children}
+          <FabSmall />
+          <Footer />
+        </NavContextProvider>
       </body>
     </html>
   );

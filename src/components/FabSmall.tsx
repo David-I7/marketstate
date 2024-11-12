@@ -26,7 +26,7 @@ const FabSmall = () => {
     <button
       ref={buttonRef}
       onClick={() => handleClick()}
-      className={`invisible transition-visibility fixed bottom-3 right-3 lg:bottom-6 lg:right-6 bg-primary-container text-on-primary-container rounded-md flex gap-2 h-10 w-10 items-center justify-center shadow-level-2`}
+      className={`invisible transition-visibility fixed bottom-3 right-3 lg:bottom-6 lg:right-6 bg-primary-container text-on-primary-container rounded-md flex gap-2 h-10 w-10 items-center justify-center shadow-level-2 z-20`}
     >
       <ChevronUp width="32px" height="32px" />
     </button>

@@ -1,4 +1,4 @@
-import { MouseEvent } from "react";
+import { MouseEvent, useState, useTransition } from "react";
 import { MdStarOutline, MdStar } from "react-icons/md";
 
 const AddToWatchlist = ({
@@ -14,11 +14,19 @@ const AddToWatchlist = ({
     value: string
   ) => void;
 }) => {
-  const isFavorited = favorites[coinId];
+  const [isFavorited, setIsFavorited] = useState<boolean>(
+    Boolean(favorites[coinId])
+  );
+  const [isPending, startTransition] = useTransition();
 
   return (
     <button
-      onClick={(e) => handleFavoritesChange(e, coinId, coinId)}
+      onClick={(e) => {
+        setIsFavorited(!isFavorited);
+        startTransition(() => {
+          handleFavoritesChange(e, coinId, coinId);
+        });
+      }}
       title="Add to watchlist"
       className="h-10 w-10 flex items-center justify-center"
     >
