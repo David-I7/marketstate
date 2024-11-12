@@ -10,7 +10,13 @@ import {
 } from "react-icons/md";
 import { CRYPTO_CATEGORIES } from "@/data/api";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
-import { useContext, useLayoutEffect, useRef } from "react";
+import {
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import { HomeContext } from "@/context/HomeContext";
 import {
   handleWheel,
@@ -20,9 +26,34 @@ import {
   handlePreviousWheel,
 } from "@/utils/events";
 import CustomizeTableFullScreenDialog from "@/components/CustomizeTableFullScreenDialog";
+import { useRouter } from "next/navigation";
 
 const FilterChipBar = () => {
-  const { perPage, category: selectedCategory } = useContext(HomeContext);
+  const { perPage, category } = useContext(HomeContext);
+
+  const router = useRouter();
+  const [selectedCategory, setSelectedCategory] = useState<string>(category);
+
+  //Only this component and its children re-render 2 times because of isPending
+
+  const [isPending, startTransition] = useTransition();
+
+  const handleCategoryChange = (id: string) => {
+    if (selectedCategory === id) {
+      setSelectedCategory("");
+      startTransition(() => {
+        router.push(`/?per_page=${perPage}`, { scroll: false });
+      });
+    } else {
+      setSelectedCategory(id);
+      startTransition(() => {
+        router.push(`/?per_page=${perPage}&category=${id}`, {
+          scroll: false,
+        });
+      });
+    }
+  };
+
   const scrollableRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLDivElement>(null);
@@ -82,7 +113,7 @@ const FilterChipBar = () => {
               label={categoryLabel}
               id={categoryDetails.id}
               selectedId={selectedCategory}
-              perPage={perPage}
+              handleCategoryChange={handleCategoryChange}
             />
           )
         )}

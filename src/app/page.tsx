@@ -7,8 +7,8 @@ import { headers } from "next/headers";
 import WindowProvider from "@/context/WindowContext";
 import HomeProvider from "@/context/HomeContext";
 import { validateHomeRequest } from "@/utils/validation";
-import NavRailLink from "@/layout/components/NavRailLink";
 import NavRail from "@/layout/NavRail";
+import NavDrawer from "@/layout/NavDrawer";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -35,6 +35,7 @@ export default async function Home({ searchParams }: Props) {
     <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
       <WindowProvider deviceType={deviceType}>
         <NavRail selectedIndex={0} />
+        <NavDrawer selectedIndex={0} />
         <div className="md:ml-20">
           <main className="mt-32 mx-auto max-w-[1280px]">
             <Suspense fallback={"Loading..."}>

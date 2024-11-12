@@ -1,5 +1,4 @@
-import { ReactElement, ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { ReactNode } from "react";
 
 type FilterChipProps = {
   trailingIcon?: ReactNode;
@@ -7,7 +6,7 @@ type FilterChipProps = {
   label: string;
   id?: string;
   selectedId?: string;
-  perPage?: number;
+  handleCategoryChange?: (id: string) => void;
 };
 
 const FilterChipLink = ({
@@ -16,10 +15,8 @@ const FilterChipLink = ({
   leadingIcon,
   id,
   selectedId,
-  perPage,
+  handleCategoryChange,
 }: FilterChipProps) => {
-  const router = useRouter();
-
   const clickedStyles =
     selectedId === id
       ? "bg-secondary text-on-secondary"
@@ -34,19 +31,9 @@ const FilterChipLink = ({
       ? "pl-4 pr-2"
       : "px-4";
 
-  const handleClick = () => {
-    if (selectedId === id) {
-      router.push(`/?per_page=${perPage}`, { scroll: false });
-    } else {
-      router.push(`/?per_page=${perPage}&category=${id}`, {
-        scroll: false,
-      });
-    }
-  };
-
   return (
     <button
-      onClick={handleClick}
+      onClick={() => handleCategoryChange?.(id!)}
       className={`${padding} ${clickedStyles} h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}
     >
       {leadingIcon}

@@ -7,6 +7,7 @@ import CryptoTableRow from "./CryptoTableRow";
 import { TableTHLookup } from "@/data/table";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
+import SnackBar from "@/components/SnackBar";
 
 type Favorites = Record<string, string>;
 
@@ -65,6 +66,8 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     };
   }, [initialMetrics]);
 
+  const [showSnackBar, setShowSnackBar] = useState<boolean>(false);
+
   const handleFavoritesChange = <T,>(
     e: MouseEvent<T>,
     key: string,
@@ -74,9 +77,11 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     if (FAVORITES[key]) {
       delete FAVORITES[key];
       setFAVORITES({ ...FAVORITES });
+      setShowSnackBar(true);
     } else {
       FAVORITES[key] = value;
       setFAVORITES({ ...FAVORITES });
+      setShowSnackBar(true);
     }
   };
 
@@ -214,6 +219,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
             })}
           </tbody>
         </table>
+        {/* {showSnackBar && <SnackBar />} */}
       </div>
     </>
   );
