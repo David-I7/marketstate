@@ -450,3 +450,17 @@ footer::before {
   cursor: -moz-grab;
   cursor: -webkit-grabbing;
 }
+
+.navDrawer {
+  transform: translateX(-280px);
+}
+
+.navDrawer.hideNavDrawer {
+  transform: translateX(-280px);
+  transition: transform 150ms ease-out;
+}
+
+.navDrawer.showNavDrawer {
+  transform: translateX(0px);
+  transition: transform 250ms ease-out;
+}

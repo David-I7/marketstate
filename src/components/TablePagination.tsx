@@ -3,6 +3,7 @@ import PaginationOrder from "./PaginationOrder";
 import PerPageBottomSheet from "./PerPageBottomSheet";
 import DropDown from "./DropDown";
 import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 
 type TablePaginationProps = {
   totalResults: number;
