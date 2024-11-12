@@ -5,9 +5,11 @@ const AddToWatchlist = ({
   favorites,
   coinId,
   handleFavoritesChange,
+  coinName,
 }: {
   favorites: Record<string, string>;
   coinId: string;
+  coinName: string;
   handleFavoritesChange: <T>(
     e: MouseEvent<T>,
     key: string,
@@ -24,7 +26,7 @@ const AddToWatchlist = ({
       onClick={(e) => {
         setIsFavorited(!isFavorited);
         startTransition(() => {
-          handleFavoritesChange(e, coinId, coinId);
+          handleFavoritesChange(e, coinId, coinName);
         });
       }}
       title="Add to watchlist"

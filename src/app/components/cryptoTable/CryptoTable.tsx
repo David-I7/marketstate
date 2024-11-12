@@ -1,7 +1,14 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
-import { memo, MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  memo,
+  MouseEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
 import { TableTHLookup } from "@/data/table";
@@ -66,7 +73,11 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     };
   }, [initialMetrics]);
 
-  const [showSnackBar, setShowSnackBar] = useState<boolean>(false);
+  const [snackBar, setSnackBar] = useState({ visible: false, message: "" });
+  const onClose = useCallback(
+    () => setSnackBar({ visible: false, message: "" }),
+    [snackBar]
+  );
 
   const handleFavoritesChange = <T,>(
     e: MouseEvent<T>,
@@ -77,11 +88,17 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     if (FAVORITES[key]) {
       delete FAVORITES[key];
       setFAVORITES({ ...FAVORITES });
-      setShowSnackBar(true);
+      setSnackBar({
+        visible: true,
+        message: `Removed ${value} from your watchlist`,
+      });
     } else {
       FAVORITES[key] = value;
       setFAVORITES({ ...FAVORITES });
-      setShowSnackBar(true);
+      setSnackBar({
+        visible: true,
+        message: `Added ${value} to your watchlist`,
+      });
     }
   };
 
@@ -103,6 +120,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   return (
     <>
       <div
+        aria-live="polite"
         onScroll={(e) => {
           if (e.currentTarget.scrollLeft > 0) {
             document
@@ -219,7 +237,9 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
             })}
           </tbody>
         </table>
-        {/* {showSnackBar && <SnackBar />} */}
+        {snackBar.visible && (
+          <SnackBar onClose={onClose} message={snackBar.message} />
+        )}
       </div>
     </>
   );

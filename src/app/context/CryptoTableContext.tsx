@@ -8,6 +8,7 @@ import {
 } from "react";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
 import { WindowContext } from "@/context/WindowContext";
+import useLocalStorage from "@/hooks/useLocalStorage";
 
 export type InitContextState = {
   totalMetrics: number;

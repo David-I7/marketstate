@@ -57,6 +57,7 @@ const CustomizeTableFullScreenDialog = ({
         <div className="flex justify-between mb-4">
           <DropDown
             style={{
+              zIndex: "30",
               width: "8rem",
               paddingLeft: "0.5rem",
               paddingRight: "0.25rem",

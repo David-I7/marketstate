@@ -29,6 +29,7 @@ const CryptoTableRow = ({
         <AddToWatchlist
           handleFavoritesChange={handleFavoritesChange}
           coinId={coin.id}
+          coinName={coin.name}
           favorites={favorites}
         />
       </td>

@@ -1,6 +1,11 @@
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import { FearAndGreedData } from "@/lib/alternative_me";
 import FearAndGreedInfoBS from "../bottomSheets/FearAndGreedInfoBS";
+import SmallSizeWrapper from "@/components/SmallSizeWrapper";
+import MediumSizeWrapper from "@/components/MediumSizeWrapper";
+import TooltipContainer from "@/components/TooltipContainer";
+import { MdInfoOutline } from "react-icons/md";
+import FearAndGreedTooltip from "./FearAndGreedTooltip";
 
 type Props = { res: Promise<NetworkReqReturnType<FearAndGreedData>> };
 
@@ -20,8 +25,20 @@ const FearAndGreed = async ({ res }: Props) => {
         <p className="font-body-m font-medium text-on-surface-heading-varient">
           Fear and Greed index
         </p>
-
-        <FearAndGreedInfoBS />
+        <SmallSizeWrapper>
+          <FearAndGreedInfoBS />
+        </SmallSizeWrapper>
+        <MediumSizeWrapper>
+          <TooltipContainer
+            tooltipId="fear_and_greed_tooltip"
+            toolTip={<FearAndGreedTooltip id={"fear_and_greed_tooltip"} />}
+          >
+            <MdInfoOutline
+              className="text-on-surface-body-varient-lowest"
+              size={18}
+            />
+          </TooltipContainer>
+        </MediumSizeWrapper>
       </div>
       <div className="flex-1 h-full flex items-center justify-center">
         <div className="relative inline-block">

@@ -18,7 +18,10 @@ const FabSmall = () => {
       }
     };
     document.addEventListener("scroll", handleScroll);
-
+    //initialize in case page refreshes
+    if (document.documentElement.scrollTop > 56) {
+      buttonRef.current!.classList.remove("invisible");
+    }
     return () => document.removeEventListener("scroll", handleScroll);
   }, []);
 

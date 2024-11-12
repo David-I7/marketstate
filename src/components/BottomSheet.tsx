@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { MdClose } from "react-icons/md";
 import IconTarget from "./IconTarget";
 import Scrim from "./Scrim";
+import { createPortal } from "react-dom";
 
 type BottomSheetProps = {
   heading: ReactNode;
@@ -38,7 +39,7 @@ const BottomSheet = ({
           {children}
         </section>
       </div>
-      <Scrim onClickClose={onClickClose} />
+      {createPortal(<Scrim onClickClose={onClickClose} />, document.body)}
     </>
   );
 };

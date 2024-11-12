@@ -24,7 +24,7 @@ const TrendingHighlights = async () => {
         <TrendingCoinsWrapper res={trendingData} />
         <TrendingNftsWrapper res={trendingData} />
 
-        <HighlightsContainer>
+        <HighlightsContainer style={{ overflow: "visible" }}>
           <Suspense fallback={"Loading FearAndGreed..."}>
             <FearAndGreed res={fearAndGreedData} />
           </Suspense>
