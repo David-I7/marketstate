@@ -90,7 +90,7 @@ export function validateCoinsRequest(
   PER_PAGE: number;
   CATEGORY: string;
 } {
-  let PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : null;
+  const PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : null;
 
   if (!PER_PAGE) throw new Error("Invalid query param: per_page");
 

@@ -11,11 +11,11 @@ import {
 import { CRYPTO_CATEGORIES } from "@/data/api";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import {
+  TransitionStartFunction,
   useContext,
   useLayoutEffect,
   useRef,
   useState,
-  useTransition,
 } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import {
@@ -28,15 +28,17 @@ import {
 import CustomizeTableFullScreenDialog from "@/components/CustomizeTableFullScreenDialog";
 import { useRouter } from "next/navigation";
 
-const FilterChipBar = () => {
+const FilterChipBar = ({
+  startTransition,
+}: {
+  startTransition: TransitionStartFunction;
+}) => {
   const { perPage, category } = useContext(HomeContext);
 
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>(category);
 
   //Only this component and its children re-render 2 times because of isPending
-
-  const [isPending, startTransition] = useTransition();
 
   const handleCategoryChange = (id: string) => {
     if (selectedCategory === id) {

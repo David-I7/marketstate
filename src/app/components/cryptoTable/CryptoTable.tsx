@@ -5,7 +5,7 @@ import {
   memo,
   MouseEvent,
   useCallback,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -49,14 +49,14 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     router.push(`/currencies/${coinID}`);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleTableResize = () => {
       const tableParent = tableRef.current!.parentElement!;
       const dynamicColumn = tableRef.current!.querySelector(
         ".js-dynamic-column"
       )! as HTMLTableColElement;
 
-      if (tableParent.offsetWidth > tableRef.current!.offsetWidth) {
+      if (tableParent.offsetWidth >= tableRef.current!.offsetWidth) {
         const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
 
         dynamicColumn.style.minWidth = `${
@@ -244,5 +244,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     </>
   );
 });
+
+CryptoTable.displayName = "CryptoTable";
 
 export default CryptoTable;

@@ -6,17 +6,14 @@ import DropDown from "@/components/DropDown";
 import OutlineButton from "@/components/OutlineButton";
 import { MdRestartAlt } from "react-icons/md";
 import DraggableTableColumns from "./DraggableTableColumns";
-import {
-  DispatchCustomize,
-  InitContextState,
-} from "@/app/context/CryptoTableContext";
+import { InitContextState } from "@/app/context/CryptoTableContext";
 import TableLayouts from "./TableLayouts";
 import FilledButton from "./FilledButton";
 
 type CustomizeTableFullScreenDialogProps = {
   heading: string;
   onClickClose: () => void;
-  context: Context<[InitContextState, DispatchCustomize]>;
+  context: Context<InitContextState>;
 };
 
 const CustomizeTableFullScreenDialog = ({
@@ -24,7 +21,10 @@ const CustomizeTableFullScreenDialog = ({
   onClickClose,
   context,
 }: CustomizeTableFullScreenDialogProps) => {
-  const [state, dispatch] = useContext(context);
+  const {
+    localStorage: [tableColumnState, setTableColumnState],
+    reducer: [state, dispatch],
+  } = useContext(context);
   const handleSwitchClick = (headingName: string, checked?: boolean) => {
     if (checked)
       dispatch({
@@ -37,13 +37,10 @@ const CustomizeTableFullScreenDialog = ({
         payload: {
           headingName,
           updateType: "ADD",
-          positionIndex: state.virtualState.selectedMetrics.length,
         },
       });
     }
   };
-
-  console.log(state);
 
   return (
     <FullScreenDialog heading={heading} onClickClose={onClickClose}>
@@ -87,7 +84,6 @@ const CustomizeTableFullScreenDialog = ({
                 type: "UPDATE_VIRTUAL",
                 payload: {
                   updateType: "RESET",
-                  headingName: "",
                 },
               });
             }}
@@ -205,6 +201,7 @@ const CustomizeTableFullScreenDialog = ({
                     : state.virtualState.currentLayout === "Compact"
                     ? "COMPACT"
                     : "CUSTOM",
+                payload: { setTableColumnState },
               });
               onClickClose();
             }}

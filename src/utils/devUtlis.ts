@@ -14,7 +14,7 @@ export async function wait(milis: number = 1000): Promise<string> {
 }
 
 export function heavyComputation(loops: number = 100000) {
-  let res = [];
+  const res = [];
   for (let i = 0; i < loops; i++) {
     res.push(i);
   }

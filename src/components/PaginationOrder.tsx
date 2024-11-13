@@ -20,7 +20,7 @@ const PaginationOrder = ({
   const backIndex = page - 1;
   const nextIndex = page + 1;
 
-  let PaginationOrder: React.ReactNode[] = [];
+  const PaginationOrder: React.ReactNode[] = [];
 
   if (page === 1 && totalPages === 1) return PaginationOrder;
 

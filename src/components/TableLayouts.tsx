@@ -3,16 +3,19 @@ import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import Scrim from "./Scrim";
 
 const TableLayouts = ({ onClickClose }: { onClickClose: () => void }) => {
-  const [state, dispatch] = useContext(CryptoTableContext);
+  const {
+    localStorage: [tableColumnState, setTableColumnState],
+    reducer: [state, dispatch],
+  } = useContext(CryptoTableContext);
 
   const selectedStyles = "bg-secondary text-on-secondary";
   const handleLayoutChange = (presetName: "All" | "Custom" | "Compact") => {
     dispatch({
       type: "UPDATE_VIRTUAL",
       payload: {
-        headingName: "",
         updateType: "DEFAULTS",
         presetName,
+        tableColumnState,
       },
     });
   };
@@ -45,21 +48,19 @@ const TableLayouts = ({ onClickClose }: { onClickClose: () => void }) => {
         >
           Compact
         </li>
-        {state.initialLayout === "Custom" && (
-          <li
-            onClick={() => {
-              onClickClose();
-              handleLayoutChange("Custom");
-            }}
-            className={`${
-              state.virtualState.currentLayout === "Custom"
-                ? selectedStyles
-                : "bg-surface-container-normal"
-            } flex items-center h-8 px-2 hover:brightness-85 rounded-lg cursor-pointer`}
-          >
-            Custom
-          </li>
-        )}
+        <li
+          onClick={() => {
+            onClickClose();
+            handleLayoutChange("Custom");
+          }}
+          className={`${
+            state.virtualState.currentLayout === "Custom"
+              ? selectedStyles
+              : "bg-surface-container-normal"
+          } flex items-center h-8 px-2 hover:brightness-85 rounded-lg cursor-pointer`}
+        >
+          Custom
+        </li>
       </ul>
       <Scrim
         style={{ backgroundColor: "transparent" }}

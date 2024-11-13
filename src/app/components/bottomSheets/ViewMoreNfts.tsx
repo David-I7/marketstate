@@ -41,6 +41,7 @@ const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
                         src={NFT.thumb}
                         width={"24px"}
                         height={"24px"}
+                        alt="Logo"
                       />
                     </div>
                     {NFT.name}

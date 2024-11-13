@@ -21,7 +21,7 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
       trendingRef.current!.style.transform = `translateX(0px)`;
       isTransitioning = true;
     } else {
-      const trendingWidth = trendingRef.current?.offsetWidth!;
+      const trendingWidth = trendingRef.current!.offsetWidth!;
 
       trendingRef.current!.style.transform = `translateX(${
         -trendingWidth + PARENT_PADDING

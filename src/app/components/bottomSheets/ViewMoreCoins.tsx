@@ -47,6 +47,7 @@ const ViewMoreCoins = ({ data }: { data: RelevantTrendingData }) => {
                           src={coin.item.small}
                           width={"24px"}
                           height={"24px"}
+                          alt="Logo"
                         />
                       </div>
                       {coin.item.name}
