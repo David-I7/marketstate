@@ -1,40 +1,29 @@
 "use client";
-import React, { ReactElement, useEffect, useState } from "react";
+import React, { ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { MdChevronRight } from "react-icons/md";
 
 type DropDownProps = {
   children: ReactElement;
+  toggleDialog: () => void;
+  isOpen: boolean;
+  id: string;
 };
 
-const ViewMore = ({ children }: DropDownProps) => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-
-  const handleClick = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const clonedChild = isExpanded
-    ? React.cloneElement(children, {
-        ...children.props,
-        onClickClose: handleClick,
-      })
-    : null;
-
+const ViewMore = ({ children, toggleDialog, isOpen, id }: DropDownProps) => {
   return (
     <>
       <div className="relative">
         <button
-          aria-expanded={isExpanded}
-          onClick={() => {
-            setIsExpanded(!isExpanded);
-          }}
+          aria-controls={id}
+          aria-expanded={isOpen}
+          onClick={toggleDialog}
           className={`flex items-center text-primary font-medium font-body-s`}
         >
           View More
           <MdChevronRight size={18} />
         </button>
-        {isExpanded && clonedChild && createPortal(clonedChild, document.body)}
+        {isOpen && children && createPortal(children, document.body)}
       </div>
     </>
   );

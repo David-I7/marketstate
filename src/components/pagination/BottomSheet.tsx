@@ -5,6 +5,7 @@ import Scrim from "../Scrim";
 import { createPortal } from "react-dom";
 
 type BottomSheetProps = {
+  id: string;
   heading: ReactNode;
   children: ReactNode;
   height?: string;
@@ -16,10 +17,12 @@ const BottomSheet = ({
   children,
   height = "50vh",
   onClickClose,
+  id,
 }: BottomSheetProps) => {
   return (
     <>
       <div
+        id={id}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClickClose();
         }}

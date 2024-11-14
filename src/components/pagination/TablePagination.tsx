@@ -5,8 +5,8 @@ import DropDown from "../buttons/DropDown";
 import { useRouter } from "next/navigation";
 import SmallSizeWrapper from "../SmallSizeWrapper";
 import MediumSizeWrapper from "../MediumSizeWrapper";
-import Menu from "../Menu";
 import PerPageList from "./PerPageList";
+import DynamicDropDown from "./DynamicDropDown";
 
 type TablePaginationProps = {
   totalResults: number;
@@ -58,38 +58,12 @@ export default function TablePagination({
       <div>
         <div className="flex gap-2 items-center font-body-xs text-on-surface-body-varient-lowest pr-4">
           Per page
-          <MediumSizeWrapper>
-            <DropDown
-              containerClass="max-h-8"
-              style={{
-                paddingRight: "4px",
-                paddingLeft: "8px",
-                gap: "4px",
-                zIndex: 30,
-              }}
-              label={PER_PAGE.toString()}
-            >
-              <PerPageList
-                perPage={PER_PAGE}
-                handleConfirmedSelection={handleConfirmedSelection}
-                category={category}
-                id={"SET_BY_PARENT"}
-                onClickClose={() => {}}
-              />
-            </DropDown>
-          </MediumSizeWrapper>
-          <SmallSizeWrapper>
-            <DropDown
-              style={{ paddingRight: "4px", paddingLeft: "8px", gap: "4px" }}
-              label={PER_PAGE.toString()}
-            >
-              <PerPageBottomSheet
-                size={deviceTypeWidth}
-                onClickClose={() => {}}
-                handleConfirmedSelection={handleConfirmedSelection}
-              />
-            </DropDown>
-          </SmallSizeWrapper>
+          <DynamicDropDown
+            handleConfirmedSelection={handleConfirmedSelection}
+            perPage={PER_PAGE}
+            category={category}
+            deviceTypeWidth={deviceTypeWidth}
+          />
         </div>
       </div>
     </section>

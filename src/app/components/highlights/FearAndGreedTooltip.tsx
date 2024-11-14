@@ -32,7 +32,7 @@ const FearAndGreedTooltip = ({ id }: FearAndGreedTooltipProps) => {
   }, []);
 
   return (
-    <div ref={tooltipRef} className="absolute bottom-0 pt-2 z-30">
+    <div ref={tooltipRef} className="absolute py-2 z-30">
       <section
         id={id}
         className=" shadow-level-2 bg-surface-container-lowest w-96 rounded-2xl px-3 py-4 font-body-s"

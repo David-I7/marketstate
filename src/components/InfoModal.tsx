@@ -1,32 +1,28 @@
 "use client";
 
-import React, { ReactElement, useState } from "react";
+import React, { ReactElement } from "react";
 import { MdInfoOutline } from "react-icons/md";
 
 type InfoModalProps = {
   children: ReactElement;
+  toggleVisibility: () => void;
+  isOpen: boolean;
+  id: string;
 };
 
-const InfoModal = ({ children }: InfoModalProps) => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-
-  const onClickClose = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const clonedChild = isExpanded
-    ? React.cloneElement(children, {
-        ...children.props,
-        onClickClose,
-      })
-    : undefined;
-
+const InfoModal = ({
+  children,
+  isOpen,
+  id,
+  toggleVisibility,
+}: InfoModalProps) => {
   return (
     <div className="relative flex items-center justify-center">
       <button
-        onClick={() => setIsExpanded(!isExpanded)}
+        aria-controls={id}
+        aria-expanded={isOpen}
+        onClick={toggleVisibility}
         className="text-start"
-        aria-expanded={isExpanded}
       >
         <MdInfoOutline
           size={18}
@@ -34,7 +30,7 @@ const InfoModal = ({ children }: InfoModalProps) => {
           fill="none"
         />
       </button>
-      {clonedChild}
+      {isOpen && children}
     </div>
   );
 };

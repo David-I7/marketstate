@@ -3,10 +3,24 @@
 import InfoModal from "@/components/InfoModal";
 import BottomSheet from "@/components/pagination/BottomSheet";
 
-const FearAndGreedInfoBS = () => {
+type FearAndGreedInfoBSProps = {
+  toggleVisibility: () => void;
+  isOpen: boolean;
+  id: string;
+};
+
+const FearAndGreedInfoBS = ({
+  toggleVisibility,
+  isOpen,
+  id,
+}: FearAndGreedInfoBSProps) => {
   return (
-    <InfoModal>
-      <BottomSheet heading="Fear & Greed Index" onClickClose={() => {}}>
+    <InfoModal id={id} isOpen={isOpen} toggleVisibility={toggleVisibility}>
+      <BottomSheet
+        id={id}
+        heading="Fear & Greed Index"
+        onClickClose={toggleVisibility}
+      >
         <section className="h-full flex flex-col gap-6 mt-3 px-6">
           <p>
             When the value is closer to 0, the market is in Extreme Fear, and

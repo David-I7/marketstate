@@ -1,18 +1,19 @@
 import BottomSheet from "./BottomSheet";
 import RadioButton from "../buttons/RadioButton";
 import FilledButton from "../buttons/FilledButton";
-import Scrim from "../Scrim";
 import { useState } from "react";
 import { useContext } from "react";
 import { HomeContext } from "@/context/HomeContext";
 
 type PerPageBottomSheetProps = {
+  id: string;
   onClickClose: () => void;
   size: number;
   handleConfirmedSelection: (per_page: number, category: string) => void;
 };
 
 const PerPageBottomSheet = ({
+  id,
   onClickClose,
   size,
   handleConfirmedSelection,
@@ -28,7 +29,7 @@ const PerPageBottomSheet = ({
 
   return (
     <>
-      <BottomSheet onClickClose={onClickClose} heading="Per page">
+      <BottomSheet id={id} onClickClose={onClickClose} heading="Per page">
         <section className="h-full relative">
           <div className="pt-2">
             <div className="flex gap-2 font-body-m text-on-surface-body items-center h-12 px-3">

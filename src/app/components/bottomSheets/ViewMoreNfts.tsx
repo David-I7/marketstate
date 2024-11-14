@@ -7,10 +7,23 @@ import { RelevantTrendingData } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";
 import Percentage from "@/components/Percentage";
 
-const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
+type ViewMoreNftsProps = {
+  data: RelevantTrendingData;
+  toggleDialog: () => void;
+  id: string;
+  isOpen: boolean;
+};
+
+const ViewMoreNfts = ({
+  data,
+  id,
+  isOpen,
+  toggleDialog,
+}: ViewMoreNftsProps) => {
   return (
-    <ViewMore>
+    <ViewMore isOpen={isOpen} id={id} toggleDialog={toggleDialog}>
       <BottomSheet
+        id={id}
         height="75vh"
         heading={
           <div className="flex items-center text-on-surface-varient font-medium">
@@ -18,7 +31,7 @@ const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
             <p>Top Trending Nfts</p>
           </div>
         }
-        onClickClose={() => {}}
+        onClickClose={toggleDialog}
       >
         <section className="font-body-s flex-1 p-3 overflow-y-auto">
           <div className="flex font-medium justify-between">

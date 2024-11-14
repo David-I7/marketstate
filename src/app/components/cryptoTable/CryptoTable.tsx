@@ -50,20 +50,31 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   };
 
   useLayoutEffect(() => {
-    const handleTableResize = () => {
-      const tableParent = tableRef.current!.parentElement!;
-      const dynamicColumn = tableRef.current!.querySelector(
-        ".js-dynamic-column"
-      )! as HTMLTableColElement;
+    const tableParent = tableRef.current!.parentElement!;
+    const table = tableRef.current!;
+    const dynamicColumn = tableRef.current!.querySelector(
+      ".js-dynamic-column"
+    )! as HTMLTableColElement;
 
-      if (tableParent.offsetWidth >= tableRef.current!.offsetWidth) {
-        const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
+    const handleTableResize = () => {
+      const dynamicColumnSize =
+        window.innerWidth < 640 ? 120 : window.innerWidth < 1024 ? 200 : 300;
+
+      if (tableParent.offsetWidth > table.offsetWidth) {
+        const offset = tableParent.offsetWidth - table.offsetWidth;
 
         dynamicColumn.style.minWidth = `${
           dynamicColumn.offsetWidth + offset
         }px`;
-      } else {
-        dynamicColumn.style.removeProperty("min-width");
+      } else if (tableParent.offsetWidth < table.offsetWidth) {
+        if (dynamicColumn.offsetWidth <= dynamicColumnSize) {
+          dynamicColumn.style.removeProperty("min-width");
+        } else if (dynamicColumn.offsetWidth > dynamicColumnSize) {
+          const offset = table.offsetWidth - tableParent.offsetWidth;
+          dynamicColumn.style.minWidth = `${
+            dynamicColumn.offsetWidth - offset
+          }px`;
+        }
       }
     };
     handleTableResize();

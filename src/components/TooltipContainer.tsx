@@ -1,12 +1,14 @@
 "use client";
 
-import React, { ReactElement, useState } from "react";
+import React, { ReactElement } from "react";
 
 type TooltipContainerProps = {
   children: ReactElement;
   style?: React.CSSProperties;
   tooltipId: string;
   toolTip: ReactElement;
+  isOpen: boolean;
+  toggleVisibility: (value?: boolean) => void;
 };
 
 const TooltipContainer = ({
@@ -14,24 +16,25 @@ const TooltipContainer = ({
   children,
   style,
   toolTip,
+  toggleVisibility,
+  isOpen,
 }: TooltipContainerProps) => {
-  const [isVisible, setIsVisble] = useState<boolean>(false);
   // aria-describedBy points to the id of the tooltip when it becomes visible
 
   return (
     <div
       onMouseEnter={() => {
-        setIsVisble(true);
+        toggleVisibility(true);
       }}
       onMouseLeave={() => {
-        setIsVisble(false);
+        toggleVisibility(false);
       }}
       style={style}
-      aria-describedby={isVisible ? tooltipId : ""}
+      aria-describedby={isOpen ? tooltipId : ""}
       className="relative"
     >
       {children}
-      {isVisible ? toolTip : null}
+      {isOpen ? toolTip : null}
     </div>
   );
 };

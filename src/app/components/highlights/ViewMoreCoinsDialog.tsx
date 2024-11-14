@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { MdChevronRight, MdClose } from "react-icons/md";
 import Percentage from "../../../components/Percentage";
 import { formatCurrency } from "@/utils/numbers";
@@ -9,14 +9,19 @@ import Dialog from "@/components/Dialog";
 import Trending from "@/components/icons/Trending";
 import IconTarget from "@/components/IconTarget";
 
-const ViewMoreDialogCoins = ({ data }: { data: RelevantTrendingData }) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const id = "view_more_coins_dialog";
+type ViewMoreDialogCoinsProps = {
+  data: RelevantTrendingData;
+  id: string;
+  isOpen: boolean;
+  toggleDialog: () => void;
+};
 
-  const toggleDialog = () => {
-    setIsOpen(!isOpen);
-  };
-
+const ViewMoreDialogCoins = ({
+  data,
+  isOpen,
+  toggleDialog,
+  id,
+}: ViewMoreDialogCoinsProps) => {
   return (
     <>
       <button

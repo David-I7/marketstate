@@ -6,6 +6,7 @@ import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import TooltipContainer from "@/components/TooltipContainer";
 import { MdInfoOutline } from "react-icons/md";
 import FearAndGreedTooltip from "./FearAndGreedTooltip";
+import DynamicFnGDialog from "@/components/DynamicFnGDialog";
 
 type Props = { res: Promise<NetworkReqReturnType<FearAndGreedData>> };
 
@@ -25,20 +26,7 @@ const FearAndGreed = async ({ res }: Props) => {
         <p className="font-body-m font-medium text-on-surface-heading-varient">
           Fear and Greed index
         </p>
-        <SmallSizeWrapper>
-          <FearAndGreedInfoBS />
-        </SmallSizeWrapper>
-        <MediumSizeWrapper>
-          <TooltipContainer
-            tooltipId="fear_and_greed_tooltip"
-            toolTip={<FearAndGreedTooltip id={"fear_and_greed_tooltip"} />}
-          >
-            <MdInfoOutline
-              className="text-on-surface-body-varient-lowest"
-              size={18}
-            />
-          </TooltipContainer>
-        </MediumSizeWrapper>
+        <DynamicFnGDialog />
       </div>
       <div className="flex-1 h-full flex items-center justify-center">
         <div className="relative inline-block">

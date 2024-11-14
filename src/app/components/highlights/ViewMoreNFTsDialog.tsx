@@ -12,13 +12,13 @@ const ViewMoreDialogNFTs = ({
   data,
   toggleDialog,
   isOpen,
+  id,
 }: {
   data: RelevantTrendingData;
   isOpen: boolean;
   toggleDialog: () => void;
+  id: string;
 }) => {
-  const id = "view_more_coins_dialog";
-
   return (
     <>
       <button

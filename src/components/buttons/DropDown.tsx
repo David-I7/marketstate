@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo, useState } from "react";
+import React, { ReactElement } from "react";
 import ChevronDown from "../icons/ChevronDown";
 import ChevronUp from "../icons/ChevronUp";
 
@@ -7,44 +7,35 @@ type DropDownProps = {
   children: ReactElement;
   style?: React.CSSProperties;
   containerClass?: string;
+  isOpen: boolean;
+  toggleVisibility: () => void;
+  id: string;
 };
 
 const DropDown = ({
+  id,
+  toggleVisibility,
+  isOpen,
   containerClass,
   label,
   children,
   style,
 }: DropDownProps) => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const id = useMemo(() => crypto.randomUUID(), []);
-
-  const handleClick = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const clonedChild = React.cloneElement(children, {
-    ...children.props,
-    onClickClose: handleClick,
-    id,
-  });
-
   return (
     <>
       <div className={`${containerClass} relative`}>
         <button
           suppressHydrationWarning
-          aria-expanded={isExpanded}
+          aria-expanded={isOpen}
           aria-controls={id}
-          onClick={() => {
-            setIsExpanded(!isExpanded);
-          }}
+          onClick={toggleVisibility}
           style={style}
           className={`relative inline-flex items-center justify-between min-h-8 text-on-surface-body font-medium font-body-s bg-surface-container-normal rounded-lg`}
         >
           {label}
-          {isExpanded ? <ChevronUp /> : <ChevronDown />}
+          {isOpen ? <ChevronUp /> : <ChevronDown />}
         </button>
-        {isExpanded ? clonedChild : null}
+        {isOpen ? children : null}
       </div>
     </>
   );

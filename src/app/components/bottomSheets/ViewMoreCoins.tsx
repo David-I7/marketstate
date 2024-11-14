@@ -8,10 +8,23 @@ import { formatCurrency } from "@/utils/numbers";
 import Percentage from "@/components/Percentage";
 import Link from "next/link";
 
-const ViewMoreCoins = ({ data }: { data: RelevantTrendingData }) => {
+type ViewMoreCoinsProps = {
+  data: RelevantTrendingData;
+  toggleDialog: () => void;
+  id: string;
+  isOpen: boolean;
+};
+
+const ViewMoreCoins = ({
+  data,
+  id,
+  toggleDialog,
+  isOpen,
+}: ViewMoreCoinsProps) => {
   return (
-    <ViewMore>
+    <ViewMore id={id} toggleDialog={toggleDialog} isOpen={isOpen}>
       <BottomSheet
+        id={id}
         height="75vh"
         heading={
           <div className="flex items-center text-on-surface-varient font-medium">
@@ -19,7 +32,7 @@ const ViewMoreCoins = ({ data }: { data: RelevantTrendingData }) => {
             <p>Top Trending Coins</p>
           </div>
         }
-        onClickClose={() => {}}
+        onClickClose={toggleDialog}
       >
         <section className="font-body-s flex-1 p-3 overflow-y-auto">
           <div className="flex font-medium justify-between">
