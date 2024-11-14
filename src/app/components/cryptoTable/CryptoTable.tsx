@@ -8,13 +8,16 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  lazy,
+  Suspense,
 } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
 import { TableTHLookup } from "@/data/table";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
-import SnackBar from "@/components/SnackBar";
+
+const SnackBar = lazy(() => import("@/components/SnackBar"));
 
 type Favorites = Record<string, string>;
 
@@ -249,7 +252,9 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
           </tbody>
         </table>
         {snackBar.visible && (
-          <SnackBar onClose={onClose} message={snackBar.message} />
+          <Suspense fallback={<></>}>
+            <SnackBar onClose={onClose} message={snackBar.message} />
+          </Suspense>
         )}
       </div>
     </>

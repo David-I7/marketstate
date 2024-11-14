@@ -1,8 +1,8 @@
 import Trending from "@/components/icons/Trending";
 import { RelevantTrendingData } from "@/lib/coinGecko";
-import TrendingListItem from "./TrendingListItem";
-import DynamicViewMoreCoins from "./DynamicViewMoreCoins";
+import TrendingListItem from "../TrendingListItem";
 import React from "react";
+import DynamicViewMoreCoins from "./DynamicViewMoreCoins";
 
 type TrendingCoinsProps = {
   data: RelevantTrendingData;
@@ -19,6 +19,7 @@ const TrendingCoins = React.memo(
             <Trending />
             <p>Trending Coins</p>
           </div>
+
           <DynamicViewMoreCoins
             data={data}
             isOpen={isOpen}

@@ -1,7 +1,7 @@
 "use client";
 
-import TrendingCoins from "./TrendingCoins";
-import TrendingNfts from "./TrendingNfts";
+import TrendingCoins from "./coins/TrendingCoins";
+import TrendingNfts from "./nfts/TrendingNfts";
 import { useEffect, useRef, useState } from "react";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import PageBubble from "./PageBubble";

@@ -4,8 +4,8 @@ import HighlightsSizeWrapper from "./HighlightsSizeWrapper";
 import HighlightsContainer from "./HighlightsContainer";
 import TrendingCarousel from "./TrendingCarousel";
 import { RelevantTrendingData } from "@/lib/coinGecko";
-import TrendingCoins from "./TrendingCoins";
-import TrendingNfts from "./TrendingNfts";
+import TrendingCoins from "./coins/TrendingCoins";
+import TrendingNfts from "./nfts/TrendingNfts";
 
 type TrendingStateWrapperProps = {
   data: RelevantTrendingData;

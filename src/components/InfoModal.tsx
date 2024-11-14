@@ -20,7 +20,7 @@ const InfoModal = ({
     <div className="relative flex items-center justify-center">
       <button
         aria-controls={id}
-        aria-expanded={isOpen}
+        aria-haspopup={isOpen}
         onClick={toggleVisibility}
         className="text-start"
       >

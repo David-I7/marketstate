@@ -16,7 +16,7 @@ const ViewMore = ({ children, toggleDialog, isOpen, id }: DropDownProps) => {
       <div className="relative">
         <button
           aria-controls={id}
-          aria-expanded={isOpen}
+          aria-haspopup={isOpen}
           onClick={toggleDialog}
           className={`flex items-center text-primary font-medium font-body-s`}
         >

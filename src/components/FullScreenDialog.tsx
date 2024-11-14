@@ -7,12 +7,13 @@ type FullScreenDialogProps = {
   children: ReactNode;
   height?: string;
   onClickClose: () => void;
+  id: string;
 };
 
 const FullScreenDialog = ({
   heading,
   children,
-
+  id,
   onClickClose,
 }: FullScreenDialogProps) => {
   useEffect(() => {
@@ -24,7 +25,7 @@ const FullScreenDialog = ({
   });
 
   return (
-    <div className="fixed z-20 inset-0 overflow-y-auto">
+    <div id={id} className="fixed z-20 inset-0 overflow-y-auto">
       <section
         className={`min-h-screen flex flex-col bg-surface-container-lowest w-full overflow-hidden`}
       >

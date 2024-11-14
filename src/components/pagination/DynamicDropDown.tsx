@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import MediumSizeWrapper from "../MediumSizeWrapper";
 import DropDown from "../buttons/DropDown";
-import PerPageList from "./PerPageList";
 import SmallSizeWrapper from "../SmallSizeWrapper";
-import PerPageBottomSheet from "./PerPageBottomSheet";
+import { lazy } from "react";
+
+const PerPageList = lazy(() => import("./PerPageList"));
+const PerPageBottomSheet = lazy(() => import("./PerPageBottomSheet"));
 
 type DynamicDropDownProps = {
   deviceTypeWidth: number;
@@ -43,13 +45,15 @@ const DynamicDropDown = ({
           }}
           label={perPage.toString()}
         >
-          <PerPageList
-            perPage={perPage}
-            handleConfirmedSelection={handleConfirmedSelection}
-            category={category}
-            id={id}
-            onClickClose={onClickClose}
-          />
+          <Suspense fallback={<></>}>
+            <PerPageList
+              perPage={perPage}
+              handleConfirmedSelection={handleConfirmedSelection}
+              category={category}
+              id={id}
+              onClickClose={onClickClose}
+            />
+          </Suspense>
         </DropDown>
       </MediumSizeWrapper>
       <SmallSizeWrapper>
@@ -60,12 +64,14 @@ const DynamicDropDown = ({
           style={{ paddingRight: "4px", paddingLeft: "8px", gap: "4px" }}
           label={perPage.toString()}
         >
-          <PerPageBottomSheet
-            id={id}
-            size={deviceTypeWidth}
-            onClickClose={onClickClose}
-            handleConfirmedSelection={handleConfirmedSelection}
-          />
+          <Suspense fallback={<></>}>
+            <PerPageBottomSheet
+              id={id}
+              size={deviceTypeWidth}
+              onClickClose={onClickClose}
+              handleConfirmedSelection={handleConfirmedSelection}
+            />
+          </Suspense>
         </DropDown>
       </SmallSizeWrapper>
     </>

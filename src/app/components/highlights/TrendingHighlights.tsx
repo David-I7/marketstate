@@ -1,6 +1,6 @@
 import { getTrendingData } from "@/lib/coinGecko";
 import HighlightsContainer from "./HighlightsContainer";
-import FearAndGreed from "./FearAndGreed";
+import FearAndGreed from "./fng/FearAndGreed";
 import { Suspense } from "react";
 import getFearAndGreed from "@/lib/alternative_me";
 import getOrSetCache from "@/services/redisDataAccess";

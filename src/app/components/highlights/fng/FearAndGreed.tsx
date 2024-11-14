@@ -1,12 +1,12 @@
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import { FearAndGreedData } from "@/lib/alternative_me";
-import FearAndGreedInfoBS from "../bottomSheets/FearAndGreedInfoBS";
+import FearAndGreedInfoBS from "./bottomSheets/FearAndGreedInfoBS";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import TooltipContainer from "@/components/TooltipContainer";
 import { MdInfoOutline } from "react-icons/md";
 import FearAndGreedTooltip from "./FearAndGreedTooltip";
-import DynamicFnGDialog from "@/components/DynamicFnGDialog";
+import DynamicFnGDialog from "@/app/components/highlights/fng/DynamicFnGDialog";
 
 type Props = { res: Promise<NetworkReqReturnType<FearAndGreedData>> };
 

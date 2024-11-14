@@ -1,11 +1,15 @@
 "use client";
 
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
-import React, { useState } from "react";
+import React, { Suspense } from "react";
 import ViewMoreDialogNFTs from "./ViewMoreNFTsDialog";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
-import ViewMoreNfts from "../bottomSheets/ViewMoreNfts";
 import { RelevantTrendingData } from "@/lib/coinGecko";
+import ViewMore from "@/components/buttons/ViewMore";
+import { lazy } from "react";
+import ScrimFallback from "../ScrimFallback";
+
+const ViewMoreNfts = lazy(() => import("../bottomSheets/ViewMoreNfts"));
 
 type DynamicViewMoreNftsProps = {
   data: RelevantTrendingData;
@@ -31,12 +35,11 @@ const DynamicViewMoreNfts = ({
         />
       </MediumSizeWrapper>
       <SmallSizeWrapper>
-        <ViewMoreNfts
-          isOpen={isOpen}
-          toggleDialog={toggleDialog}
-          id={id}
-          data={data}
-        />
+        <ViewMore isOpen={isOpen} id={id} toggleDialog={toggleDialog}>
+          <Suspense fallback={<ScrimFallback />}>
+            <ViewMoreNfts toggleDialog={toggleDialog} id={id} data={data} />
+          </Suspense>
+        </ViewMore>
       </SmallSizeWrapper>
     </>
   );

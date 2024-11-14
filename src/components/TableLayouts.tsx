@@ -2,7 +2,13 @@ import { useContext } from "react";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import Scrim from "./Scrim";
 
-const TableLayouts = ({ onClickClose }: { onClickClose: () => void }) => {
+const TableLayouts = ({
+  onClickClose,
+  id,
+}: {
+  id: string;
+  onClickClose: () => void;
+}) => {
   const {
     localStorage: [tableColumnState, setTableColumnState],
     reducer: [state, dispatch],
@@ -21,7 +27,10 @@ const TableLayouts = ({ onClickClose }: { onClickClose: () => void }) => {
   };
   return (
     <>
-      <ul className="absolute w-full p-2 bg-surface-container-normal z-30 rounded-lg shadow-level-2 font-body-s -bottom-2 translate-y-full">
+      <ul
+        id={id}
+        className="absolute w-full p-2 bg-surface-container-normal z-30 rounded-lg shadow-level-2 font-body-s -bottom-2 translate-y-full"
+      >
         <li
           onClick={() => {
             onClickClose();

@@ -1,40 +1,42 @@
-"use client";
-
-import ViewMore from "@/components/buttons/ViewMore";
-import BottomSheet from "@/components/pagination/BottomSheet";
 import Trending from "@/components/icons/Trending";
+import IconTarget from "@/components/IconTarget";
+import Percentage from "@/components/Percentage";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";
-import Percentage from "@/components/Percentage";
 import Link from "next/link";
+import React from "react";
+import { MdClose } from "react-icons/md";
 
-type ViewMoreCoinsProps = {
+type ViewMoreDialogCoinsContentProps = {
   data: RelevantTrendingData;
   toggleDialog: () => void;
-  id: string;
-  isOpen: boolean;
 };
 
-const ViewMoreCoins = ({
-  data,
-  id,
+const ViewMoreCoinsDialogContent = ({
   toggleDialog,
-  isOpen,
-}: ViewMoreCoinsProps) => {
+  data,
+}: ViewMoreDialogCoinsContentProps) => {
   return (
-    <ViewMore id={id} toggleDialog={toggleDialog} isOpen={isOpen}>
-      <BottomSheet
-        id={id}
-        height="75vh"
-        heading={
-          <div className="flex items-center text-on-surface-varient font-medium">
-            <Trending />
-            <p>Top Trending Coins</p>
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) toggleDialog();
+      }}
+      className="p-6 h-full overflow-hidden rounded-[32px]"
+    >
+      <div className="flex flex-col overflow-hidden bg-surface-container-lowest  h-full rounded-[32px]">
+        <div className="relative flex items-center justify-center text-on-surface-heading-varient font-body-l font-medium h-12 border-b border-b-outline-varient">
+          <Trending />
+          <p>Top Trending Coins</p>
+          <div className="absolute right-3">
+            <IconTarget
+              handleClick={toggleDialog}
+              hover=""
+              color=""
+              icon={<MdClose size={24} />}
+            />
           </div>
-        }
-        onClickClose={toggleDialog}
-      >
-        <section className="font-body-s flex-1 p-3 overflow-y-auto">
+        </div>
+        <section className="font-body-s flex-1 px-6 py-3 overflow-y-auto">
           <div className="flex font-medium justify-between">
             Coin{" "}
             <div className="flex gap-2">
@@ -67,7 +69,7 @@ const ViewMoreCoins = ({
                     </div>
                     <div className="flex items-center gap-2">
                       {formatCurrency(coin.item.data.price)}
-                      <div className="max-w-[66px] flex justify-end overflow-hidden">
+                      <div className="max-w-[66px] w-[66px] flex justify-end overflow-hidden">
                         {coin.item.data.price_change_percentage_24h.usd >=
                         100 ? (
                           <Percentage
@@ -95,9 +97,9 @@ const ViewMoreCoins = ({
             day
           </p>
         </section>
-      </BottomSheet>
-    </ViewMore>
+      </div>
+    </div>
   );
 };
 
-export default ViewMoreCoins;
+export default ViewMoreCoinsDialogContent;

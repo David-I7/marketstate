@@ -1,9 +1,13 @@
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
-import React from "react";
+import React, { Suspense } from "react";
 import ViewMoreDialogCoins from "./ViewMoreCoinsDialog";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
-import ViewMoreCoins from "../bottomSheets/ViewMoreCoins";
 import { RelevantTrendingData } from "@/lib/coinGecko";
+import ViewMore from "@/components/buttons/ViewMore";
+import { lazy } from "react";
+import ScrimFallback from "../ScrimFallback";
+
+const ViewMoreCoins = lazy(() => import("../bottomSheets/ViewMoreCoinsBS"));
 
 type DynamicViewMoreCoinsProps = {
   data: RelevantTrendingData;
@@ -29,12 +33,11 @@ const DynamicViewMoreCoins = ({
         />
       </MediumSizeWrapper>
       <SmallSizeWrapper>
-        <ViewMoreCoins
-          id={id}
-          isOpen={isOpen}
-          toggleDialog={toggleDialog}
-          data={data}
-        />
+        <ViewMore id={id} toggleDialog={toggleDialog} isOpen={isOpen}>
+          <Suspense fallback={<ScrimFallback />}>
+            <ViewMoreCoins id={id} toggleDialog={toggleDialog} data={data} />
+          </Suspense>
+        </ViewMore>
       </SmallSizeWrapper>
     </>
   );

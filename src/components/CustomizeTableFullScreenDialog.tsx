@@ -1,5 +1,5 @@
 import FullScreenDialog from "@/components/FullScreenDialog";
-import React, { Context, useContext } from "react";
+import React, { Context, useContext, useState } from "react";
 import Switch from "@/components/buttons/Switch";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
 import DropDown from "@/components/buttons/DropDown";
@@ -14,13 +14,21 @@ type CustomizeTableFullScreenDialogProps = {
   heading: string;
   onClickClose: () => void;
   context: Context<InitContextState>;
+  id: string;
 };
 
 const CustomizeTableFullScreenDialog = ({
   heading,
   onClickClose,
   context,
+  id,
 }: CustomizeTableFullScreenDialogProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+  const menuId = "customize_crypto_table_menu";
+
   const {
     localStorage: [tableColumnState, setTableColumnState],
     reducer: [state, dispatch],
@@ -43,7 +51,7 @@ const CustomizeTableFullScreenDialog = ({
   };
 
   return (
-    <FullScreenDialog heading={heading} onClickClose={onClickClose}>
+    <FullScreenDialog id={id} heading={heading} onClickClose={onClickClose}>
       <div className="p-3">
         <div className="font-medium font-body-l mb-6">
           <span className="px-1 py-[2px] mr-1 rounded bg-surface-container-normal ">
@@ -53,6 +61,9 @@ const CustomizeTableFullScreenDialog = ({
         </div>
         <div className="flex justify-between mb-4">
           <DropDown
+            id={menuId}
+            toggleVisibility={toggleMenu}
+            isOpen={isOpen}
             style={{
               zIndex: "30",
               width: "8rem",
@@ -61,7 +72,7 @@ const CustomizeTableFullScreenDialog = ({
             }}
             label={state.virtualState.currentLayout}
           >
-            <TableLayouts onClickClose={() => {}} />
+            <TableLayouts id={menuId} onClickClose={toggleMenu} />
           </DropDown>
           <OutlineButton
             style={{

@@ -1,5 +1,5 @@
 import { RelevantTrendingData } from "@/lib/coinGecko";
-import TrendingListItem from "./TrendingListItem";
+import TrendingListItem from "../TrendingListItem";
 import Trending from "@/components/icons/Trending";
 import DynamicViewMoreNfts from "./DynamicViewMoreNfts";
 import React from "react";

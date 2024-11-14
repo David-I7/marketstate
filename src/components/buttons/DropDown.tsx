@@ -26,7 +26,7 @@ const DropDown = ({
       <div className={`${containerClass} relative`}>
         <button
           suppressHydrationWarning
-          aria-expanded={isOpen}
+          aria-haspopup={isOpen}
           aria-controls={id}
           onClick={toggleVisibility}
           style={style}
