@@ -1,5 +1,5 @@
 import React from "react";
-import IconTarget from "./IconTarget";
+import IconTarget from "../IconTarget";
 
 type RadioButtonProps = {
   value: string;

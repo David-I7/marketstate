@@ -10,7 +10,7 @@ import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
 import Nfts from "@/components/icons/Nfts";
 import NFTsOutlined from "@/components/icons/NFTsOutlined";
-import FullLogo from "@/components/FullLogo";
+import FullLogo from "@/components/logo/FullLogo";
 import Link from "next/link";
 import { MdMenu } from "react-icons/md";
 import Scrim from "@/components/Scrim";

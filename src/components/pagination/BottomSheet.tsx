@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { MdClose } from "react-icons/md";
-import IconTarget from "./IconTarget";
-import Scrim from "./Scrim";
+import IconTarget from "../IconTarget";
+import Scrim from "../Scrim";
 import { createPortal } from "react-dom";
 
 type BottomSheetProps = {
@@ -19,7 +19,12 @@ const BottomSheet = ({
 }: BottomSheetProps) => {
   return (
     <>
-      <div className="fixed z-30 bottom-0 left-0 right-0">
+      <div
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClickClose();
+        }}
+        className="fixed z-30 bottom-0 left-0 right-0"
+      >
         <section
           style={{ height: height }}
           className={`flex flex-col mx-auto rounded-tr-3xl rounded-tl-3xl bg-surface-container-lowest w-full max-w-[640px] overflow-hidden`}

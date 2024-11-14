@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import ChevronUp from "./icons/ChevronUp";
+import ChevronUp from "../icons/ChevronUp";
 
 const FabSmall = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);

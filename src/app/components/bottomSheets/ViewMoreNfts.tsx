@@ -1,7 +1,7 @@
 "use client";
 
-import ViewMore from "@/components/ViewMore";
-import BottomSheet from "@/components/BottomSheet";
+import ViewMore from "@/components/buttons/ViewMore";
+import BottomSheet from "@/components/pagination/BottomSheet";
 import Trending from "@/components/icons/Trending";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";
@@ -52,9 +52,16 @@ const ViewMoreNfts = ({ data }: { data: RelevantTrendingData }) => {
                       NFT.symbol
                     )}
                     <div className="w-[66px] flex justify-end">
-                      <Percentage
-                        percentage={NFT.floor_price_24h_percentage_change}
-                      />
+                      {NFT.floor_price_24h_percentage_change >= 100 ? (
+                        <Percentage
+                          percentage={NFT.floor_price_24h_percentage_change}
+                          MIN_MAX_PRECISION={0}
+                        />
+                      ) : (
+                        <Percentage
+                          percentage={NFT.floor_price_24h_percentage_change}
+                        />
+                      )}
                     </div>
                   </div>
                 </li>

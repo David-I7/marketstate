@@ -1,6 +1,6 @@
 import React from "react";
-import Logo from "../components/Logo";
-import FullLogo from "../components/FullLogo";
+import Logo from "../components/logo/Logo";
+import FullLogo from "../components/logo/FullLogo";
 import { MdOutlineSearch, MdOutlineNotifications } from "react-icons/md";
 import IconTarget from "../components/IconTarget";
 import DefaultAvatar from "../components/icons/DefaultAvatar";

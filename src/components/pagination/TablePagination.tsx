@@ -1,11 +1,11 @@
 "use client";
 import PaginationOrder from "./PaginationOrder";
 import PerPageBottomSheet from "./PerPageBottomSheet";
-import DropDown from "./DropDown";
+import DropDown from "../buttons/DropDown";
 import { useRouter } from "next/navigation";
-import SmallSizeWrapper from "./SmallSizeWrapper";
-import MediumSizeWrapper from "./MediumSizeWrapper";
-import Menu from "./Menu";
+import SmallSizeWrapper from "../SmallSizeWrapper";
+import MediumSizeWrapper from "../MediumSizeWrapper";
+import Menu from "../Menu";
 import PerPageList from "./PerPageList";
 
 type TablePaginationProps = {

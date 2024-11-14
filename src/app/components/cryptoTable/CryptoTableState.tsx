@@ -1,7 +1,7 @@
 "use client";
 
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import TablePagination from "@/components/TablePagination";
+import TablePagination from "@/components/pagination/TablePagination";
 import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { useContext, useEffect, useTransition } from "react";
 import { HomeContext } from "@/context/HomeContext";

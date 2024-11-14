@@ -347,13 +347,22 @@ th:hover .sort-arrow {
 .skeleton-table th div::before {
   content: "";
   display: inline-block;
-  width: 100%;
-  height: 20px;
+
   border-radius: 8px;
   background-color: var(--color-container-surface-low);
 }
+.skeleton-table th div::before {
+  height: 20px;
+  max-width: 100%;
+  width: 80px;
+}
+.skeleton-table th:nth-child(1) div::before {
+  height: 0px;
+  width: 0px;
+}
 .skeleton-table td div::before {
   height: 28px;
+  width: 100%;
 }
 
 .skeleton-table th:first-child,

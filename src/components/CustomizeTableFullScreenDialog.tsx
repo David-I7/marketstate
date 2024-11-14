@@ -1,14 +1,14 @@
 import FullScreenDialog from "@/components/FullScreenDialog";
 import React, { Context, useContext } from "react";
-import Switch from "@/components/Switch";
+import Switch from "@/components/buttons/Switch";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
-import DropDown from "@/components/DropDown";
-import OutlineButton from "@/components/OutlineButton";
+import DropDown from "@/components/buttons/DropDown";
+import OutlineButton from "@/components/buttons/OutlineButton";
 import { MdRestartAlt } from "react-icons/md";
 import DraggableTableColumns from "./DraggableTableColumns";
 import { InitContextState } from "@/app/context/CryptoTableContext";
 import TableLayouts from "./TableLayouts";
-import FilledButton from "./FilledButton";
+import FilledButton from "./buttons/FilledButton";
 
 type CustomizeTableFullScreenDialogProps = {
   heading: string;

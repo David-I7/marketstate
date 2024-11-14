@@ -1,7 +1,7 @@
 "use client";
 
-import ViewMore from "@/components/ViewMore";
-import BottomSheet from "@/components/BottomSheet";
+import ViewMore from "@/components/buttons/ViewMore";
+import BottomSheet from "@/components/pagination/BottomSheet";
 import Trending from "@/components/icons/Trending";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";

@@ -1,7 +1,7 @@
 "use client";
 
-import FilterChip from "../../../components/FilterChip";
-import FilterChipLink from "@/components/FilterChipLink";
+import FilterChip from "../../../components/chips/FilterChip";
+import FilterChipLink from "@/components/chips/FilterChipLink";
 import ChevronDown from "@/components/icons/ChevronDown";
 import {
   MdChevronLeft,

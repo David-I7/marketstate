@@ -35,25 +35,25 @@ const TableSkeleton = ({ perPage }: { perPage: number }) => {
               <div className="h-8 flex items-center"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
             <th>
-              <div className="h-8 flex items-center"></div>
+              <div className="h-8 flex items-center justify-end"></div>
             </th>
           </tr>
         </thead>

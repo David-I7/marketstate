@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Menu from "./Menu";
+import Menu from "../Menu";
 
 type PerPageListProps = {
   perPage: number;

@@ -1,5 +1,5 @@
 import { formatCurrency } from "@/utils/numbers";
-import AddToWatchlist from "@/components/AddToWatchlist";
+import AddToWatchlist from "@/components/buttons/AddToWatchlist";
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import { TableTDLookup } from "@/data/table";
 import { MouseEvent } from "react";

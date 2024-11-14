@@ -24,7 +24,7 @@ const TrendingListItem = ({
   return (
     <li className="font-body-s">
       <Link
-        href={`/${id}`}
+        href={`/currencies/${id}`}
         prefetch={false}
         className={`${
           type === "NFT" ? "pointer-events-none" : ""

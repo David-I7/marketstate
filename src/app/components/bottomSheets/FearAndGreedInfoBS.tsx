@@ -1,7 +1,7 @@
 "use client";
 
 import InfoModal from "@/components/InfoModal";
-import BottomSheet from "@/components/BottomSheet";
+import BottomSheet from "@/components/pagination/BottomSheet";
 
 const FearAndGreedInfoBS = () => {
   return (

@@ -1,6 +1,6 @@
 import React, { ReactElement, useMemo, useState } from "react";
-import ChevronDown from "./icons/ChevronDown";
-import ChevronUp from "./icons/ChevronUp";
+import ChevronDown from "../icons/ChevronDown";
+import ChevronUp from "../icons/ChevronUp";
 
 type DropDownProps = {
   label: string;
