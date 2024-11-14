@@ -24,7 +24,7 @@ const TrendingListItem = ({
   return (
     <li className="font-body-s">
       <Link
-        href={`/${id}`}
+        href={`/currencies/${id}`}
         prefetch={false}
         className={`${
           type === "NFT" ? "pointer-events-none" : ""
@@ -36,7 +36,12 @@ const TrendingListItem = ({
               type === "NFT" ? "rounded" : "rounded-full"
             } min-h-6 min-w-6 max-h-6 max-w-6 overflow-hidden flex items-center justify-center`}
           >
-            <img src={image} loading="lazy" className="object-cover" />
+            <img
+              src={image}
+              loading="lazy"
+              className="object-cover"
+              alt="Logo"
+            />
           </div>
           <div className="w-full line-clamp-1">{name}</div>
         </div>

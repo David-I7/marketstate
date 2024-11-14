@@ -1,5 +1,5 @@
 import React from "react";
-import FullLogo from "@/components/FullLogo";
+import FullLogo from "@/components/logo/FullLogo";
 
 const Footer = () => {
   return (

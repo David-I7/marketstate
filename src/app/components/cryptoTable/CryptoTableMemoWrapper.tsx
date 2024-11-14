@@ -9,7 +9,9 @@ const CryptoTableMemoWrapper = ({
 }: {
   data: RelevantCoinListDataType[];
 }) => {
-  const [state, dispatch] = useContext(CryptoTableContext);
+  const {
+    reducer: [state, dispatch],
+  } = useContext(CryptoTableContext);
 
   return <CryptoTable initialMetrics={state.initialMetrics} data={data} />;
 };

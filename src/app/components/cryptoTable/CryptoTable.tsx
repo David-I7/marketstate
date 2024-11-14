@@ -1,13 +1,23 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import SortArrow from "@/components/SortArrow";
 import { shellSort } from "@/utils/performance";
-import { memo, MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  memo,
+  MouseEvent,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+} from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
 import { TableTHLookup } from "@/data/table";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
-import SnackBar from "@/components/SnackBar";
+
+const SnackBar = lazy(() => import("@/components/SnackBar"));
 
 type Favorites = Record<string, string>;
 
@@ -42,21 +52,32 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     router.push(`/currencies/${coinID}`);
   };
 
-  useEffect(() => {
-    const handleTableResize = () => {
-      const tableParent = tableRef.current!.parentElement!;
-      const dynamicColumn = tableRef.current!.querySelector(
-        ".js-dynamic-column"
-      )! as HTMLTableColElement;
+  useLayoutEffect(() => {
+    const tableParent = tableRef.current!.parentElement!;
+    const table = tableRef.current!;
+    const dynamicColumn = tableRef.current!.querySelector(
+      ".js-dynamic-column"
+    )! as HTMLTableColElement;
 
-      if (tableParent.offsetWidth > tableRef.current!.offsetWidth) {
-        const offset = tableParent.offsetWidth - tableRef.current!.offsetWidth;
+    const handleTableResize = () => {
+      const dynamicColumnSize =
+        window.innerWidth < 640 ? 120 : window.innerWidth < 1024 ? 200 : 300;
+
+      if (tableParent.offsetWidth > table.offsetWidth) {
+        const offset = tableParent.offsetWidth - table.offsetWidth;
 
         dynamicColumn.style.minWidth = `${
           dynamicColumn.offsetWidth + offset
         }px`;
-      } else {
-        dynamicColumn.style.removeProperty("min-width");
+      } else if (tableParent.offsetWidth < table.offsetWidth) {
+        if (dynamicColumn.offsetWidth <= dynamicColumnSize) {
+          dynamicColumn.style.removeProperty("min-width");
+        } else if (dynamicColumn.offsetWidth > dynamicColumnSize) {
+          const offset = table.offsetWidth - tableParent.offsetWidth;
+          dynamicColumn.style.minWidth = `${
+            dynamicColumn.offsetWidth - offset
+          }px`;
+        }
       }
     };
     handleTableResize();
@@ -66,7 +87,11 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     };
   }, [initialMetrics]);
 
-  const [showSnackBar, setShowSnackBar] = useState<boolean>(false);
+  const [snackBar, setSnackBar] = useState({ visible: false, message: "" });
+  const onClose = useCallback(
+    () => setSnackBar({ visible: false, message: "" }),
+    [snackBar]
+  );
 
   const handleFavoritesChange = <T,>(
     e: MouseEvent<T>,
@@ -77,11 +102,17 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     if (FAVORITES[key]) {
       delete FAVORITES[key];
       setFAVORITES({ ...FAVORITES });
-      setShowSnackBar(true);
+      setSnackBar({
+        visible: true,
+        message: `Removed ${value} from your watchlist`,
+      });
     } else {
       FAVORITES[key] = value;
       setFAVORITES({ ...FAVORITES });
-      setShowSnackBar(true);
+      setSnackBar({
+        visible: true,
+        message: `Added ${value} to your watchlist`,
+      });
     }
   };
 
@@ -103,6 +134,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   return (
     <>
       <div
+        aria-live="polite"
         onScroll={(e) => {
           if (e.currentTarget.scrollLeft > 0) {
             document
@@ -219,10 +251,16 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
             })}
           </tbody>
         </table>
-        {/* {showSnackBar && <SnackBar />} */}
+        {snackBar.visible && (
+          <Suspense fallback={<></>}>
+            <SnackBar onClose={onClose} message={snackBar.message} />
+          </Suspense>
+        )}
       </div>
     </>
   );
 });
+
+CryptoTable.displayName = "CryptoTable";
 
 export default CryptoTable;

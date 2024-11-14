@@ -3,9 +3,17 @@ import { useLayoutEffect, useState } from "react";
 const useWindowSize = (
   endSizeNINCL: number,
   startSizeINCL: number,
-  inistialState: boolean = true
+  inistialState: boolean | number = true
 ) => {
-  const [inRange, setInRange] = useState<boolean>(inistialState);
+  let initialValue!: boolean;
+  if (typeof inistialState === "number") {
+    if (inistialState >= startSizeINCL && inistialState < endSizeNINCL)
+      initialValue = true;
+    else initialValue = false;
+  } else {
+    initialValue = inistialState;
+  }
+  const [inRange, setInRange] = useState<boolean>(initialValue);
 
   const handleSizeChange = () => {
     if (

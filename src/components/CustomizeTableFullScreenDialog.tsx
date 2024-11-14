@@ -1,30 +1,38 @@
 import FullScreenDialog from "@/components/FullScreenDialog";
-import React, { Context, useContext } from "react";
-import Switch from "@/components/Switch";
+import React, { Context, useContext, useState } from "react";
+import Switch from "@/components/buttons/Switch";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
-import DropDown from "@/components/DropDown";
-import OutlineButton from "@/components/OutlineButton";
+import DropDown from "@/components/buttons/DropDown";
+import OutlineButton from "@/components/buttons/OutlineButton";
 import { MdRestartAlt } from "react-icons/md";
 import DraggableTableColumns from "./DraggableTableColumns";
-import {
-  DispatchCustomize,
-  InitContextState,
-} from "@/app/context/CryptoTableContext";
+import { InitContextState } from "@/app/context/CryptoTableContext";
 import TableLayouts from "./TableLayouts";
-import FilledButton from "./FilledButton";
+import FilledButton from "./buttons/FilledButton";
 
 type CustomizeTableFullScreenDialogProps = {
   heading: string;
   onClickClose: () => void;
-  context: Context<[InitContextState, DispatchCustomize]>;
+  context: Context<InitContextState>;
+  id: string;
 };
 
 const CustomizeTableFullScreenDialog = ({
   heading,
   onClickClose,
   context,
+  id,
 }: CustomizeTableFullScreenDialogProps) => {
-  const [state, dispatch] = useContext(context);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+  const menuId = "customize_crypto_table_menu";
+
+  const {
+    localStorage: [tableColumnState, setTableColumnState],
+    reducer: [state, dispatch],
+  } = useContext(context);
   const handleSwitchClick = (headingName: string, checked?: boolean) => {
     if (checked)
       dispatch({
@@ -37,16 +45,13 @@ const CustomizeTableFullScreenDialog = ({
         payload: {
           headingName,
           updateType: "ADD",
-          positionIndex: state.virtualState.selectedMetrics.length,
         },
       });
     }
   };
 
-  console.log(state);
-
   return (
-    <FullScreenDialog heading={heading} onClickClose={onClickClose}>
+    <FullScreenDialog id={id} heading={heading} onClickClose={onClickClose}>
       <div className="p-3">
         <div className="font-medium font-body-l mb-6">
           <span className="px-1 py-[2px] mr-1 rounded bg-surface-container-normal ">
@@ -56,14 +61,18 @@ const CustomizeTableFullScreenDialog = ({
         </div>
         <div className="flex justify-between mb-4">
           <DropDown
+            id={menuId}
+            toggleVisibility={toggleMenu}
+            isOpen={isOpen}
             style={{
+              zIndex: "30",
               width: "8rem",
               paddingLeft: "0.5rem",
               paddingRight: "0.25rem",
             }}
             label={state.virtualState.currentLayout}
           >
-            <TableLayouts onClickClose={() => {}} />
+            <TableLayouts id={menuId} onClickClose={toggleMenu} />
           </DropDown>
           <OutlineButton
             style={{
@@ -86,7 +95,6 @@ const CustomizeTableFullScreenDialog = ({
                 type: "UPDATE_VIRTUAL",
                 payload: {
                   updateType: "RESET",
-                  headingName: "",
                 },
               });
             }}
@@ -204,6 +212,7 @@ const CustomizeTableFullScreenDialog = ({
                     : state.virtualState.currentLayout === "Compact"
                     ? "COMPACT"
                     : "CUSTOM",
+                payload: { setTableColumnState },
               });
               onClickClose();
             }}
