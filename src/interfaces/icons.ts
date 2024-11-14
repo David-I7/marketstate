@@ -13,4 +13,5 @@ export type IconTarget = {
   icon: ReactNode;
   hover?: string;
   color?: string;
+  style?: React.CSSProperties;
 };

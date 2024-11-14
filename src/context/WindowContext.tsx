@@ -1,5 +1,5 @@
 "use client";
-import { useState, createContext, ReactNode } from "react";
+import { createContext, ReactNode } from "react";
 
 type InitContextVal = {
   size: 640 | 768 | 1024;
@@ -16,10 +16,10 @@ export const WindowContext = createContext<InitContextVal>(initialContextValue);
 const useWindowContext = (initSize: "mobile" | "tablet" | "pc") => {
   const size =
     initSize === "mobile"
-      ? (640 as 640)
+      ? (640 as const)
       : initSize === "tablet"
-      ? (768 as 768)
-      : (1024 as 1024);
+      ? (768 as const)
+      : (1024 as const);
 
   const deviceType = initSize;
 

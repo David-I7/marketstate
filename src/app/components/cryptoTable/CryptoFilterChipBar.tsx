@@ -1,7 +1,7 @@
 "use client";
 
-import FilterChip from "../../../components/FilterChip";
-import FilterChipLink from "@/components/FilterChipLink";
+import FilterChip from "../../../components/chips/FilterChipDD";
+import FilterChipLink from "@/components/chips/FilterChipLink";
 import ChevronDown from "@/components/icons/ChevronDown";
 import {
   MdChevronLeft,
@@ -11,11 +11,12 @@ import {
 import { CRYPTO_CATEGORIES } from "@/data/api";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import {
+  Suspense,
+  TransitionStartFunction,
   useContext,
   useLayoutEffect,
   useRef,
   useState,
-  useTransition,
 } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import {
@@ -25,18 +26,25 @@ import {
   handleNextWheel,
   handlePreviousWheel,
 } from "@/utils/events";
-import CustomizeTableFullScreenDialog from "@/components/CustomizeTableFullScreenDialog";
-import { useRouter } from "next/navigation";
 
-const FilterChipBar = () => {
+import { useRouter } from "next/navigation";
+import { lazy } from "react";
+
+const CustomizeTableFullScreenDialog = lazy(
+  () => import("@/components/CustomizeTableFullScreenDialog")
+);
+
+const FilterChipBar = ({
+  startTransition,
+}: {
+  startTransition: TransitionStartFunction;
+}) => {
   const { perPage, category } = useContext(HomeContext);
 
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>(category);
 
   //Only this component and its children re-render 2 times because of isPending
-
-  const [isPending, startTransition] = useTransition();
 
   const handleCategoryChange = (id: string) => {
     if (selectedCategory === id) {
@@ -69,6 +77,13 @@ const FilterChipBar = () => {
       window.removeEventListener("resize", handleCarouselResizeWrapper);
   }, []);
 
+  const id = "crypto_customize_filter_chip";
+
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const toggleState = () => {
+    setIsOpen(!isOpen);
+  };
+
   return (
     <section className="group mb-3 overflow-hidden relative ml-3 lg:ml-6">
       <div
@@ -92,18 +107,22 @@ const FilterChipBar = () => {
         className="swipeable inline-flex gap-2 items-center h-10"
       >
         <FilterChip
-          type="DROPDOWN"
+          hasTransform={true}
+          isOpen={isOpen}
+          toggleState={toggleState}
           leadingIcon={<MdOutlineDashboardCustomize size={18} />}
           label={"Customize"}
           trailingIcon={<ChevronDown />}
-          selectedId="customize"
-          id=""
+          id={id}
         >
-          <CustomizeTableFullScreenDialog
-            context={CryptoTableContext}
-            heading="Customize Table"
-            onClickClose={() => {}}
-          />
+          <Suspense fallback={<></>}>
+            <CustomizeTableFullScreenDialog
+              context={CryptoTableContext}
+              heading="Customize Table"
+              onClickClose={toggleState}
+              id={id}
+            />
+          </Suspense>
         </FilterChip>
 
         {Object.entries(CRYPTO_CATEGORIES).map(

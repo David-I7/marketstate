@@ -209,7 +209,7 @@ export const handleDragEnd = <T extends HTMLElement>(
   const container = e.currentTarget.parentElement!;
   const draggableList = container.querySelectorAll<HTMLLIElement>(".draggable");
 
-  let headingList: string[] = [];
+  const headingList: string[] = [];
   draggableList.forEach((li) => {
     headingList.push(li.dataset.heading!);
   });

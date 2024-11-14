@@ -3,13 +3,15 @@ import {
   createContext,
   Dispatch,
   ReactNode,
+  SetStateAction,
   useContext,
   useReducer,
 } from "react";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
 import { WindowContext } from "@/context/WindowContext";
+import useLocalStorage from "@/hooks/useLocalStorage";
 
-export type InitContextState = {
+export type ReducerState = {
   totalMetrics: number;
   initialMetrics: string[];
   initialLayout: string;
@@ -19,7 +21,14 @@ export type InitContextState = {
   };
 };
 
-const initState: InitContextState = {
+export type LocalStorageState = TableColumnState;
+
+const initLocalStoarageState: LocalStorageState = {
+  currentPreset: "ALL",
+  customOrder: [],
+};
+
+const initReducerState: ReducerState = {
   totalMetrics: Object.keys(CRYPTO_TABLE_HEADINGS).length - 4,
   initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(4),
   virtualState: {
@@ -29,25 +38,45 @@ const initState: InitContextState = {
   initialLayout: "All",
 };
 
-const dispatch: DispatchCustomize = () => {};
+export type InitContextState = {
+  localStorage: [
+    LocalStorageState,
+    Dispatch<SetStateAction<LocalStorageState>>
+  ];
+  reducer: [ReducerState, DispatchCustomize];
+};
+
+const dispatchReducer: DispatchCustomize = () => {};
+const dispatchLocalStorage: Dispatch<
+  SetStateAction<LocalStorageState>
+> = () => {};
 
 export type DispatchCustomize = Dispatch<ACTIONS>;
 
-const InitContext = [initState, dispatch] as [
-  InitContextState,
-  Dispatch<ACTIONS>
-];
+const InitContext = {
+  localStorage: [initLocalStoarageState, dispatchLocalStorage],
+  reducer: [initReducerState, dispatchReducer],
+} as InitContextState;
 
-export const CryptoTableContext =
-  createContext<[InitContextState, Dispatch<ACTIONS>]>(InitContext);
+export const CryptoTableContext = createContext(InitContext);
 
 type CryptoTableProviderProps = {
   children: ReactNode;
 };
 
-function getInitialState(actionName: ActionNames): InitContextState {
+function getInitialState(
+  actionName: ActionNames,
+  customOrder: string[]
+): ReducerState {
   const START = 4;
-  const initialLayout = actionName === "ALL" ? "All" : "Compact";
+
+  const initialLayout =
+    actionName === "ALL"
+      ? "All"
+      : actionName === "COMPACT"
+      ? "Compact"
+      : "Custom";
+
   const totalMetrics = Object.values(CRYPTO_TABLE_HEADINGS).length - 4;
 
   if (actionName === "COMPACT") {
@@ -71,23 +100,41 @@ function getInitialState(actionName: ActionNames): InitContextState {
     };
   }
 
+  if (actionName === "ALL") {
+    return {
+      virtualState: {
+        currentLayout: "All",
+        selectedMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+      },
+      initialLayout,
+      totalMetrics,
+      initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+    };
+  }
+
   return {
     virtualState: {
-      currentLayout: "All",
-      selectedMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+      currentLayout: "Custom",
+      selectedMetrics: customOrder,
     },
     initialLayout,
     totalMetrics,
-    initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+    initialMetrics: customOrder,
   };
 }
 function createNewState(
-  state: InitContextState,
-  actionName: ActionNames
-): InitContextState {
+  state: ReducerState,
+  actionName: ActionNames,
+  setTableColumnState: Dispatch<SetStateAction<TableColumnState>>
+): ReducerState {
   const START = 4;
 
   if (actionName === "COMPACT") {
+    setTableColumnState((prev) => ({
+      currentPreset: "COMPACT",
+      customOrder: prev.customOrder,
+    }));
+
     return {
       virtualState: {
         currentLayout: "Compact",
@@ -106,6 +153,11 @@ function createNewState(
       ],
     };
   } else if (actionName === "ALL") {
+    setTableColumnState((prev) => ({
+      currentPreset: "ALL",
+      customOrder: prev.customOrder,
+    }));
+
     return {
       virtualState: {
         currentLayout: "All",
@@ -116,6 +168,11 @@ function createNewState(
       initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
     };
   }
+
+  setTableColumnState((prev) => ({
+    currentPreset: "CUSTOM",
+    customOrder: state.virtualState.selectedMetrics,
+  }));
 
   return {
     virtualState: {
@@ -128,9 +185,10 @@ function createNewState(
   };
 }
 function getDefaultState(
-  state: InitContextState,
-  presetName: "All" | "Compact" | "Custom"
-): InitContextState {
+  state: ReducerState,
+  presetName: "All" | "Compact" | "Custom",
+  tableColumnState: TableColumnState
+): ReducerState {
   const START = 4;
 
   if (presetName === "All") {
@@ -162,7 +220,7 @@ function getDefaultState(
   return {
     virtualState: {
       currentLayout: "Custom",
-      selectedMetrics: state.initialMetrics,
+      selectedMetrics: tableColumnState.customOrder,
     },
     initialLayout: state.initialLayout,
     totalMetrics: state.totalMetrics,
@@ -177,44 +235,51 @@ type ACTIONS = {
 
 type Payload = {
   headingName?: string;
-  updateType: "ADD" | "DELETE" | "RESET" | "DEFAULTS" | "ORDER";
-  positionIndex?: number;
+  updateType?: "ADD" | "DELETE" | "RESET" | "DEFAULTS" | "ORDER";
   presetName?: "All" | "Compact" | "Custom";
   newHeadingOrder?: string[];
+  setTableColumnState?: Dispatch<SetStateAction<TableColumnState>>;
+  tableColumnState?: TableColumnState;
 };
 
 type ActionNames = "ALL" | "COMPACT" | "UPDATE_VIRTUAL" | "CUSTOM";
 
 export const ACTION_NAMES = {
-  COLUMNS_ALL: "ALL" as "ALL",
-  COLUMNS_COMPACT: "COMPACT" as "COMPACT",
-  COLUMNS_CUSTOM: "CUSTOM" as "CUSTOM",
-  UPDATE: "UPDATE_VIRTUAL" as "UPDATE_VIRTUAL",
+  COLUMNS_ALL: "ALL" as const,
+  COLUMNS_COMPACT: "COMPACT" as const,
+  COLUMNS_CUSTOM: "CUSTOM" as const,
+  UPDATE: "UPDATE_VIRTUAL" as const,
 };
 
-function reducer(state: InitContextState, action: ACTIONS) {
+function reducer(state: ReducerState, action: ACTIONS) {
   switch (action.type) {
     case ACTION_NAMES.COLUMNS_ALL: {
-      return createNewState(state, ACTION_NAMES.COLUMNS_ALL);
+      return createNewState(
+        state,
+        ACTION_NAMES.COLUMNS_ALL,
+        action.payload!.setTableColumnState!
+      );
     }
     case ACTION_NAMES.COLUMNS_COMPACT: {
-      return createNewState(state, ACTION_NAMES.COLUMNS_COMPACT);
+      return createNewState(
+        state,
+        ACTION_NAMES.COLUMNS_COMPACT,
+        action.payload!.setTableColumnState!
+      );
     }
     case ACTION_NAMES.COLUMNS_CUSTOM: {
-      return createNewState(state, ACTION_NAMES.COLUMNS_CUSTOM);
+      return createNewState(
+        state,
+        ACTION_NAMES.COLUMNS_CUSTOM,
+        action.payload!.setTableColumnState!
+      );
     }
     case ACTION_NAMES.UPDATE: {
       switch (action.payload?.updateType) {
         case "ADD": {
           const newSelectedColumns = [
-            ...state.virtualState.selectedMetrics.slice(
-              0,
-              action.payload.positionIndex
-            ),
+            ...state.virtualState.selectedMetrics,
             action.payload.headingName!,
-            ...state.virtualState.selectedMetrics.slice(
-              action.payload.positionIndex
-            ),
           ];
 
           return {
@@ -229,7 +294,7 @@ function reducer(state: InitContextState, action: ACTIONS) {
         }
         case "DELETE": {
           const newSelectedColumns = state.virtualState.selectedMetrics.filter(
-            (columnName) => columnName !== action.payload?.headingName!
+            (columnName) => columnName !== action.payload!.headingName!
           );
           return {
             initialMetrics: state.initialMetrics,
@@ -253,7 +318,11 @@ function reducer(state: InitContextState, action: ACTIONS) {
           };
         }
         case "DEFAULTS": {
-          return getDefaultState(state, action.payload.presetName!);
+          return getDefaultState(
+            state,
+            action.payload.presetName!,
+            action.payload.tableColumnState!
+          );
         }
         case "ORDER": {
           return {
@@ -273,17 +342,30 @@ function reducer(state: InitContextState, action: ACTIONS) {
   }
 }
 
+type TableColumnState = {
+  customOrder: string[];
+  currentPreset: "ALL" | "CUSTOM" | "COMPACT";
+};
+
 const useCryptoTableContext = () => {
   const { size } = useContext(WindowContext);
+  const initialDeviceSize =
+    size === 640 ? ACTION_NAMES.COLUMNS_COMPACT : ACTION_NAMES.COLUMNS_ALL;
+  const [tableColumnState, setTableColumnState] = useLocalStorage(
+    "custom_table",
+    { customOrder: [], currentPreset: initialDeviceSize } as TableColumnState
+  );
+  const initialPreset = tableColumnState.currentPreset;
 
   const [state, dispatch] = useReducer(
     reducer,
-    getInitialState(
-      size === 640 ? ACTION_NAMES.COLUMNS_COMPACT : ACTION_NAMES.COLUMNS_ALL
-    ) as InitContextState
+    getInitialState(initialPreset, tableColumnState.customOrder)
   );
 
-  return [state, dispatch] as [InitContextState, Dispatch<ACTIONS>];
+  return {
+    localStorage: [tableColumnState, setTableColumnState],
+    reducer: [state, dispatch],
+  } as InitContextState;
 };
 
 const CryptoTableProvider = ({ children }: CryptoTableProviderProps) => {

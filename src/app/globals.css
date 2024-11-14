@@ -62,6 +62,7 @@ img {
   --_shadow-level-2-p1: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
   --_shadow-level-2-p2: 0 1px 3px 0px rgba(0, 0, 0, 0.3);
   --shadow-level-2: var(--_shadow-level-2-p1), var(--_shadow-level-2-p2);
+  --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
 
   /* GRADIENT */
   --color-purple: #662dff;
@@ -253,6 +254,10 @@ table {
   th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 0px 16px;
   }
+
+  .skeleton-table td div::before {
+    height: 40px;
+  }
 }
 
 /* This  needs to be added via js */
@@ -279,6 +284,7 @@ td {
   font-family: inherit;
   font-size: inherit;
   vertical-align: middle;
+  height: 50px;
   padding: 0.5rem;
   box-sizing: border-box;
   border-bottom: 1px solid var(--color-outline-varient-lowest);
@@ -335,7 +341,29 @@ th:hover .sort-arrow {
 .skeleton-table td {
   max-width: 0;
   max-height: 0;
-  padding-inline: 0;
+  /* padding-inline: 0; */
+}
+
+.skeleton-table td div::before,
+.skeleton-table th div::before {
+  content: "";
+  display: inline-block;
+
+  border-radius: 8px;
+  background-color: var(--color-container-surface-low);
+}
+.skeleton-table th div::before {
+  height: 20px;
+  max-width: 100%;
+  width: 80px;
+}
+.skeleton-table th:nth-child(1) div::before {
+  height: 0px;
+  width: 0px;
+}
+.skeleton-table td div::before {
+  height: 28px;
+  width: 100%;
 }
 
 .skeleton-table th:first-child,
@@ -463,4 +491,32 @@ footer::before {
 .navDrawer.showNavDrawer {
   transform: translateX(0px);
   transition: transform 250ms ease-out;
+}
+
+.showSnackBar {
+  transform-origin: bottom center;
+  animation: showSnackBar 300ms forwards ease-out;
+}
+.hideSnackBar {
+  transform-origin: bottom center;
+  animation: hideSnackBar 150ms forwards ease-in;
+}
+
+@keyframes showSnackBar {
+  0% {
+    transform: scaleY(0);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hideSnackBar {
+  0% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(0);
+  }
 }

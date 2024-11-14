@@ -116,3 +116,5 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
 
   return { data, error };
 }
+
+type SearchResultsHome = (RelevantTrendingData | RelevantCoinListDataType)[];

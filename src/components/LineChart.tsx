@@ -11,6 +11,7 @@ import {
   CategoryScale,
   LinearScale,
   PointElement,
+  TooltipModel,
 } from "chart.js";
 import { useRef, useEffect } from "react";
 
@@ -66,9 +67,9 @@ export default function LineChart({
             position: "nearest",
             intersect: false,
             callbacks: {
-              label: function (context: any) {
+              label: function (context) {
                 console.log(context.dataset);
-                return `BTC Price: $${Math.round(context.raw)}`;
+                return `BTC Price: $${Math.round(context.raw as number)}`;
               },
             },
           },

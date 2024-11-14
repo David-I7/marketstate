@@ -1,5 +1,5 @@
 import { formatCurrency } from "@/utils/numbers";
-import AddToWatchlist from "@/components/AddToWatchlist";
+import AddToWatchlist from "@/components/buttons/AddToWatchlist";
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import { TableTDLookup } from "@/data/table";
 import { MouseEvent } from "react";
@@ -29,6 +29,7 @@ const CryptoTableRow = ({
         <AddToWatchlist
           handleFavoritesChange={handleFavoritesChange}
           coinId={coin.id}
+          coinName={coin.name}
           favorites={favorites}
         />
       </td>
@@ -36,7 +37,7 @@ const CryptoTableRow = ({
       <td className="">
         <div className="flex gap-2 items-center">
           <div className="overflow-hidden flex items-center justify-between rounded-full min-w-6 max-w-6 min-h-6 max-h-6">
-            <img src={coin.image} className="object-cover" />
+            <img src={coin.image} className="object-cover" alt="Logo" />
           </div>
           <div className="flex-1 break-words overflow-hidden lg:flex lg:items-center lg:gap-2">
             <div className="font-medium">{coin.name}</div>

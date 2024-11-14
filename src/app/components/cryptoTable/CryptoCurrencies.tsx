@@ -1,9 +1,7 @@
-import FilterChipBar from "./CryptoFilterChipBar";
 import { getCoinList } from "@/lib/coinGecko";
 import CryptoTableState from "./CryptoTableState";
 import getOrSetCache from "@/services/redisDataAccess";
 import { CACHE_KEYS } from "@/data/api";
-import CryptoTableProvider from "../../context/CryptoTableContext";
 
 const CryptoCurrencies = async ({
   page,
@@ -25,10 +23,8 @@ const CryptoCurrencies = async ({
   return (
     <section className="mt-6">
       <h2 className="off-screen">CryptoCurrencies</h2>
-      <CryptoTableProvider>
-        <FilterChipBar />
-        <CryptoTableState data={awaitedRes.data!} />
-      </CryptoTableProvider>
+
+      <CryptoTableState data={awaitedRes.data!} />
     </section>
   );
 };

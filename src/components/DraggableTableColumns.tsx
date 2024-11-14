@@ -6,7 +6,9 @@ import { useContext } from "react";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 
 const DraggableTableColumns = () => {
-  const [state, dispatch] = useContext(CryptoTableContext);
+  const {
+    reducer: [state, dispatch],
+  } = useContext(CryptoTableContext);
   const handleDelete = (headingName: string) => {
     dispatch({
       type: "UPDATE_VIRTUAL",

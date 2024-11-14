@@ -1,12 +1,26 @@
 "use client";
 
-import TrendingCoins from "./TrendingCoins";
-import TrendingNfts from "./TrendingNfts";
+import TrendingCoins from "./coins/TrendingCoins";
+import TrendingNfts from "./nfts/TrendingNfts";
 import { useEffect, useRef, useState } from "react";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import PageBubble from "./PageBubble";
 
-const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
+type TrendingCarouselProps = {
+  data: RelevantTrendingData;
+  nftIsOpen: boolean;
+  toggleNFTDialog: () => void;
+  coinIsOpen: boolean;
+  toggleCOINDialog: () => void;
+};
+
+const TrendingCarousel = ({
+  data,
+  nftIsOpen,
+  coinIsOpen,
+  toggleCOINDialog,
+  toggleNFTDialog,
+}: TrendingCarouselProps) => {
   const trendingRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<number>(0);
   useEffect(() => {
@@ -21,7 +35,7 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
       trendingRef.current!.style.transform = `translateX(0px)`;
       isTransitioning = true;
     } else {
-      const trendingWidth = trendingRef.current?.offsetWidth!;
+      const trendingWidth = trendingRef.current!.offsetWidth!;
 
       trendingRef.current!.style.transform = `translateX(${
         -trendingWidth + PARENT_PADDING
@@ -78,8 +92,16 @@ const TrendingCarousel = ({ data }: { data: RelevantTrendingData }) => {
   return (
     <>
       <div ref={trendingRef} className="flex gap-3">
-        <TrendingCoins data={data} />
-        <TrendingNfts data={data} />
+        <TrendingCoins
+          isOpen={coinIsOpen}
+          toggleDialog={toggleCOINDialog}
+          data={data}
+        />
+        <TrendingNfts
+          isOpen={nftIsOpen}
+          toggleDialog={toggleNFTDialog}
+          data={data}
+        />
       </div>
       <div className="flex gap-1 justify-center items-end h-4">
         <PageBubble index={0} selectedIndex={index} setIndex={setIndex} />
