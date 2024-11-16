@@ -3,6 +3,7 @@ import GlobalMetadata from "@/layout/GlobalMetadata";
 import TrendingHighlights from "./components/highlights/TrendingHighlights";
 import CryptoCurrencies from "./components/cryptoTable/CryptoCurrencies";
 import TestFeatures from "@/test/components/TestFeatures";
+import Header from "@/layout/Header";
 import { headers } from "next/headers";
 import WindowProvider from "@/context/WindowContext";
 import HomeProvider from "@/context/HomeContext";
@@ -32,8 +33,10 @@ export default async function Home({ searchParams }: Props) {
   console.log(deviceType, PAGE, PER_PAGE);
 
   return (
-    <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
-      <WindowProvider deviceType={deviceType}>
+    // <TestFeatures />
+    <WindowProvider deviceType={deviceType}>
+      <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
+        <Header perPage={PER_PAGE} page={PAGE} category={CATEGORY} />
         <NavRail selectedIndex={0} />
         <NavDrawer selectedIndex={0} />
         <div className="md:ml-20">
@@ -48,10 +51,9 @@ export default async function Home({ searchParams }: Props) {
               perPage={PER_PAGE}
               category={CATEGORY}
             />
-            {/* <TestFeatures /> */}
           </main>
         </div>
-      </WindowProvider>
-    </HomeProvider>
+      </HomeProvider>
+    </WindowProvider>
   );
 }

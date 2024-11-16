@@ -49,4 +49,6 @@ const TrendingNfts = React.memo(
   }
 );
 
+TrendingNfts.displayName = "TrendingNfts";
+
 export default TrendingNfts;

@@ -1,4 +1,5 @@
 "use client";
+
 import { createContext, ReactNode } from "react";
 
 type InitContextVal = {
@@ -15,6 +16,10 @@ const initialContextValue: InitContextVal = {
 
 export const HomeContext = createContext<InitContextVal>(initialContextValue);
 
+const useHomeContext = (page: number, perPage: number, category: string) => {
+  return { page, perPage, category };
+};
+
 type HomeProviderProps = {
   children: ReactNode;
   page: number;
@@ -29,7 +34,7 @@ const HomeProvider = ({
   category,
 }: HomeProviderProps) => {
   return (
-    <HomeContext.Provider value={{ page, perPage, category }}>
+    <HomeContext.Provider value={useHomeContext(page, perPage, category)}>
       {children}
     </HomeContext.Provider>
   );

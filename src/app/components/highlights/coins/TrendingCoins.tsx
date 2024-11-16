@@ -48,4 +48,6 @@ const TrendingCoins = React.memo(
   }
 );
 
+TrendingCoins.displayName = "TrendingCoins";
+
 export default TrendingCoins;
