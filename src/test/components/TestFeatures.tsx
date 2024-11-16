@@ -1,22 +1,29 @@
 "use client";
-import React, { ReactElement, ReactNode, useEffect, useState } from "react";
+import React, {
+  ReactElement,
+  ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 import CompOne from "./CompOne";
 import CompTwo from "./CompTwo";
+import { wait } from "@/utils/devUtlis";
 
 const TestFeatures = () => {
-  const [order, setOrder] = useState<number[]>([1, 2]);
+  const [order, setOrder] = useState<boolean>(false);
   console.log("comp re-render");
-  useEffect(() => {
-    console.log("effect running");
-  }, [order]);
+  useLayoutEffect(() => {
+    setOrder(true);
+    wait(10000);
+  }, []);
 
   return (
-    <>
-      <div></div>
-      <button onClick={() => setOrder([...order.reverse()])}>
-        Change State
-      </button>
-    </>
+    <div className="fixed top-14">
+      <h1>Hello world</h1>
+      <div>{order === false ? "false" : "true"}</div>
+      <button onClick={() => setOrder(!order)}>Change State</button>
+    </div>
   );
 };
 

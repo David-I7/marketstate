@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/layout/Header";
 import Footer from "@/layout/Footer";
 import FabSmall from "@/components/buttons/FabSmall";
 import { NavContextProvider } from "@/context/NavContext";
@@ -32,7 +31,6 @@ export default function RootLayout({
       </head>
       <body className="">
         <NavContextProvider>
-          <Header />
           {children}
           <FabSmall />
           <Footer />

@@ -52,8 +52,10 @@ export function useWindowSizeSsrFalse(
       window.innerWidth >= startSizeINCL &&
       window.innerWidth < endSizeNINCL
     ) {
+      if (inRange) return;
       setInRange(true);
     } else {
+      if (!inRange) return;
       setInRange(false);
     }
   };
@@ -62,7 +64,7 @@ export function useWindowSizeSsrFalse(
     window.addEventListener("resize", handleSizeChange);
 
     return () => window.removeEventListener("resize", handleSizeChange);
-  }, []);
+  }, [inRange]);
 
   return inRange;
 }
