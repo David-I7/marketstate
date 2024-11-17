@@ -1,4 +1,10 @@
-import { DragEvent, MouseEvent, RefObject, WheelEvent } from "react";
+import {
+  DragEvent,
+  MouseEvent,
+  RefObject,
+  TouchEvent,
+  WheelEvent,
+} from "react";
 import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
@@ -193,12 +199,6 @@ export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
 
 export const handleDragStart = <T extends HTMLElement>(e: DragEvent<T>) => {
   e.currentTarget.classList.add("dragging");
-  e.dataTransfer.setDragImage(
-    e.currentTarget,
-    window.outerWidth,
-    window.outerHeight
-  );
-  e.dataTransfer.effectAllowed = "move";
 };
 export const handleDragEnd = <T extends HTMLElement>(
   e: DragEvent<T>,
@@ -249,8 +249,6 @@ function getDragBeforeElement<T extends HTMLElement>(
 }
 
 export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
-  e.preventDefault();
-  e.dataTransfer.dropEffect = "move";
   const container = e.currentTarget!;
   const draggedElement = document.querySelector(".draggable.dragging")!;
   const dragBeforeElement = getDragBeforeElement(container, e.clientY);
@@ -286,4 +284,65 @@ export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
   //   insertingElement.classList.remove("inserting");
   //   dragBeforeElement.classList.add("inserting");
   // }
+};
+
+// Touch
+
+export const handleTouchMove = <T extends HTMLElement>(e: TouchEvent<T>) => {
+  e.preventDefault(); //prevents scrolling and click events and page refreshes
+
+  const container = e.currentTarget!;
+  const draggedElement = container.querySelector(
+    ".draggable.dragging"
+  ) as HTMLLIElement | null;
+
+  if (!draggedElement) return;
+
+  const dragBeforeElement = getDragBeforeElement(
+    container,
+    e.targetTouches[0].clientY
+  );
+
+  if (!dragBeforeElement) {
+    container.appendChild(draggedElement);
+    return;
+  } else {
+    container.insertBefore(draggedElement, dragBeforeElement);
+  }
+};
+
+export const handleTouchStart = <T extends HTMLElement>(e: TouchEvent<T>) => {
+  const draggedElement =
+    e.currentTarget.parentElement!.querySelector(".dragging");
+  // prevent multiple touches
+  if (draggedElement) return;
+  e.currentTarget.classList.add("dragging");
+};
+export const handleTouchEnd = <T extends HTMLElement>(
+  e: TouchEvent<T>,
+  dispatch: DispatchCustomize
+) => {
+  e.currentTarget.classList.remove("dragging");
+
+  const container = e.currentTarget.parentElement!;
+  const draggableList = container.querySelectorAll<HTMLLIElement>(".draggable");
+
+  const headingList: string[] = [];
+  draggableList.forEach((li) => {
+    headingList.push(li.dataset.heading!);
+  });
+
+  dispatch({
+    type: "UPDATE_VIRTUAL",
+    payload: {
+      updateType: "ORDER",
+      newHeadingOrder: headingList,
+    },
+  });
+};
+export const handleTouchCancel = <T extends HTMLElement>(
+  e: TouchEvent<T>,
+  dispatch: DispatchCustomize
+) => {
+  handleTouchEnd(e, dispatch);
 };

@@ -12,7 +12,7 @@ const SearchState = dynamic(() => import("./searchBar/SearchState"), {
 });
 
 const HomeSearchPopupServer = lazy(
-  () => import("./searchBar/HomeSearchPopupServer")
+  () => import("../app/components/HomeSearchPopupServer")
 );
 
 const Header = ({

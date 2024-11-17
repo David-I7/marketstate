@@ -12,12 +12,14 @@ type InitSearchContextType = {
   searchInput: string;
   deferredSearchInput: string;
   setSearchInput: Dispatch<SetStateAction<string>>;
+  popupId: string;
 };
 
 const InitSearchContext: InitSearchContextType = {
   searchInput: "",
   deferredSearchInput: "",
   setSearchInput: () => {},
+  popupId: "search_box_popup",
 };
 
 export const SearchContext =
@@ -26,8 +28,9 @@ export const SearchContext =
 const useSearchContext = () => {
   const [searchInput, setSearchInput] = useState<string>("");
   const deferredSearchInput = useDeferredValue(searchInput);
+  const popupId = "search_box_popup";
 
-  return { searchInput, deferredSearchInput, setSearchInput };
+  return { popupId, searchInput, deferredSearchInput, setSearchInput };
 };
 
 type SearchProviderProps = {

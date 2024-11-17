@@ -1,11 +1,12 @@
-import React, { useEffect, useRef } from "react";
-import { handleDragOver } from "@/utils/events";
+import React, { TouchEvent, useEffect, useRef } from "react";
+import { handleDragOver, handleTouchMove } from "@/utils/events";
 import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
 import DraggableItem from "./DraggableItem";
 import { useContext } from "react";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 
 const DraggableTableColumns = () => {
+  const touchContainer = useRef<HTMLOListElement>(null);
   const {
     reducer: [state, dispatch],
   } = useContext(CryptoTableContext);
@@ -16,6 +17,18 @@ const DraggableTableColumns = () => {
     });
   };
   const animatedContainer = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const touchContainerCurrent = touchContainer.current!;
+    const handleTouchRef = (e: Event) =>
+      handleTouchMove(e as unknown as TouchEvent<HTMLOListElement>);
+    touchContainerCurrent.addEventListener("touchmove", handleTouchRef, {
+      passive: false,
+    });
+    return () => {
+      touchContainerCurrent.removeEventListener("touchmove", handleTouchRef);
+    };
+  }, []);
 
   useEffect(() => {
     const offset = 64;
@@ -31,6 +44,7 @@ const DraggableTableColumns = () => {
     >
       Your table
       <ol
+        ref={touchContainer}
         onDragOver={(e) => handleDragOver(e)}
         className="content flex flex-col gap-2 font-body-s"
       >

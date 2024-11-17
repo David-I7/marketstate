@@ -1,5 +1,11 @@
 import { MdDragIndicator, MdDeleteOutline } from "react-icons/md";
-import { handleDragEnd, handleDragStart } from "@/utils/events";
+import {
+  handleDragEnd,
+  handleDragStart,
+  handleTouchCancel,
+  handleTouchEnd,
+  handleTouchStart,
+} from "@/utils/events";
 import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 type DraggableItemProps = {
@@ -19,6 +25,9 @@ const DraggableItem = ({
     <>
       {draggable && (
         <li
+          onTouchStart={(e) => handleTouchStart(e)}
+          onTouchEnd={(e) => handleTouchEnd(e, dispatch!)}
+          onTouchCancel={(e) => handleTouchCancel(e, dispatch!)}
           data-heading={headingName}
           onDragStart={handleDragStart}
           onDragEnd={(e) => handleDragEnd(e, dispatch!)}

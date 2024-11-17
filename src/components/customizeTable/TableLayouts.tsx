@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { CryptoTableContext } from "@/app/context/CryptoTableContext";
-import Scrim from "./Scrim";
+import Scrim from "../Scrim";
 
 const TableLayouts = ({
   onClickClose,

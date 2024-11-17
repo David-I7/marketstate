@@ -13,7 +13,7 @@ type SearchBarProps = {
 
 const SearchBar = React.memo(
   ({ searchIsFocused, toggleSearchBar, children }: SearchBarProps) => {
-    const { searchInput, setSearchInput } = useContext(SearchContext);
+    const { searchInput, setSearchInput, popupId } = useContext(SearchContext);
     const searchRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -36,7 +36,6 @@ const SearchBar = React.memo(
             onClick={() => {
               searchRef.current!.focus();
             }}
-            role="combobox"
             className={`pl-3 pr-1 cursor-text bg-surface-container-lowest items-center 
                 relative flex h-10 rounded-full shadow-search border border-outline-varient
                 focus-within:outline focus-within:outline-1 focus-within:outline-offset-[-1px]  focus-within:outline-primary
@@ -46,10 +45,15 @@ const SearchBar = React.memo(
               <div className="font-body-s text-on-surface-body-varient-low flex items-center gap-1">
                 <MdOutlineSearch size={18} />
                 <input
+                  role="combobox"
                   onFocus={() => toggleSearchBar("FOCUS_POPUP")}
                   onBlur={(e) => {
                     toggleSearchBar("BLUR_POPUP");
                   }}
+                  aria-expanded={searchIsFocused}
+                  aria-haspopup={"listbox"}
+                  aria-controls={popupId}
+                  aria-label="Search"
                   ref={searchRef}
                   autoComplete="off"
                   name="search"

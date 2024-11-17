@@ -16,7 +16,7 @@ type HomeSearchPopupProps = {
 };
 
 const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
-  const { deferredSearchInput } = useContext(SearchContext);
+  const { deferredSearchInput, popupId } = useContext(SearchContext);
 
   const filteredCoinList = useMemo(() => {
     if (!deferredSearchInput) return [];
@@ -33,6 +33,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
   return (
     <>
       <div
+        id={popupId}
         onMouseDown={(e) => e.preventDefault()}
         className="absolute -bottom-2 translate-y-full max-h-[500px] bg-surface-container-lowest shadow-level-2 z-30 rounded-xl p-3 overflow-y-auto w-full"
       >
