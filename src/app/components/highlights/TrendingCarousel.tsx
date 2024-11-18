@@ -62,15 +62,17 @@ const TrendingCarousel = ({
 
     const handleResize = (observedElements: ResizeObserverEntry[]) => {
       if (intervalId) clearInterval(intervalId);
+      if (observedElements.length <= 0) return;
+      if (!trendingRef.current) return;
 
-      trendingRef.current?.addEventListener("transitionend", () => {
+      trendingRef.current.addEventListener("transitionend", () => {
         trendingRef.current!.style.transition = "";
       });
 
       if (index === 0) {
         intervalId = createInterval();
       } else {
-        trendingRef.current!.style.transform = `translateX(${
+        trendingRef.current.style.transform = `translateX(${
           -observedElements[0].contentRect.width + PARENT_PADDING
         }px)`;
         intervalId = createInterval();

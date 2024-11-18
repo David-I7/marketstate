@@ -9,9 +9,9 @@ import { DispatchCustomize } from "@/app/context/CryptoTableContext";
 
 export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
   e: WheelEvent<T>,
-  scrollableRef: RefObject<T>,
-  nextRef: RefObject<U>,
-  prevRef: RefObject<U>
+  scrollableRef: RefObject<T | null>,
+  nextRef: RefObject<U | null>,
+  prevRef: RefObject<U | null>
 ) => {
   const parent = scrollableRef.current!.parentElement!;
   const parentSize = parent.offsetWidth;
@@ -41,9 +41,9 @@ export const handleWheel = <T extends HTMLElement, U extends HTMLElement>(
 };
 
 export const setArrowVisibilty = <T extends HTMLElement, U extends HTMLElement>(
-  scrollableRef: RefObject<T>,
-  nextRef: RefObject<U>,
-  prevRef: RefObject<U>,
+  scrollableRef: RefObject<T | null>,
+  nextRef: RefObject<U | null>,
+  prevRef: RefObject<U | null>,
   newScrollPosition: number
 ) => {
   const parent = scrollableRef.current!.parentElement!;
@@ -82,9 +82,9 @@ export const handleCarouselResize = <
   U extends HTMLElement
 >(
   e: Event,
-  scrollableRef: RefObject<T>,
-  nextRef: RefObject<U>,
-  prevRef: RefObject<U>
+  scrollableRef: RefObject<T | null>,
+  nextRef: RefObject<U | null>,
+  prevRef: RefObject<U | null>
 ) => {
   const parent = scrollableRef.current!.parentElement!;
   const parentSize = parent.offsetWidth;
@@ -126,9 +126,9 @@ export const handlePreviousWheel = <
   U extends HTMLElement
 >(
   e: MouseEvent<T>,
-  scrollableRef: RefObject<T>,
-  nextRef: RefObject<U>,
-  prevRef: RefObject<U>
+  scrollableRef: RefObject<T | null>,
+  nextRef: RefObject<U | null>,
+  prevRef: RefObject<U | null>
 ) => {
   const parent = scrollableRef.current!.parentElement!;
   const parentSize = parent.offsetWidth;
@@ -161,9 +161,9 @@ export const handlePreviousWheel = <
 };
 export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
   e: MouseEvent<T>,
-  scrollableRef: RefObject<T>,
-  nextRef: RefObject<U>,
-  prevRef: RefObject<U>
+  scrollableRef: RefObject<T | null>,
+  nextRef: RefObject<U | null>,
+  prevRef: RefObject<U | null>
 ) => {
   const parent = scrollableRef.current!.parentElement!;
   const parentSize = parent.offsetWidth;
@@ -290,7 +290,7 @@ export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
 
 export const handleTouchMove = <T extends HTMLElement>(e: TouchEvent<T>) => {
   e.preventDefault(); //prevents scrolling and click events and page refreshes
-
+  console.log("touching inside");
   const container = e.currentTarget!;
   const draggedElement = container.querySelector(
     ".draggable.dragging"

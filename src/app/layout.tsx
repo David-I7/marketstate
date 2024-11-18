@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Footer from "@/layout/Footer";
 import FabSmall from "@/components/buttons/FabSmall";
 import { NavContextProvider } from "@/context/NavContext";
+import NavRail from "@/layout/NavRail";
+import NavDrawer from "@/layout/NavDrawer";
 
 export const metadata: Metadata = {
   title: "MarketState",
   description:
     "MarketState: MarketState provides accurate cryptocurrency data and help distil its complexies",
 };
+
+const inter = Inter({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-regular",
+  subsets: ["latin"],
+});
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  subsets: ["latin"],
+});
 
 export default function RootLayout({
   children,
@@ -17,20 +31,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Poppins:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="">
+      <body className={`${inter.variable} ${poppins.variable} font-regular`}>
         <NavContextProvider>
+          <NavRail />
+          <NavDrawer />
           {children}
           <FabSmall />
           <Footer />

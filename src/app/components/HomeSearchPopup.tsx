@@ -5,8 +5,8 @@ import {
   RelevantTrendingData,
 } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";
-import React, { useContext, useMemo, useState } from "react";
-import { MdOutlineWatchLater, MdTrendingUp } from "react-icons/md";
+import React, { useContext, useMemo } from "react";
+import { MdTrendingUp } from "react-icons/md";
 import Link from "next/link";
 import { SearchContext } from "@/context/SearchContext";
 

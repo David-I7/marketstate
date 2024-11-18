@@ -12,8 +12,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        regular: ["Inter", "sans-serif"],
-        display: ["Poppins", "sans-serif"],
+        regular: ["var(--font-regular)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
       },
       brightness: {
         "85": "85%",

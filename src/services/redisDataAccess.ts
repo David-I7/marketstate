@@ -18,6 +18,11 @@ const getOrSetCache = async <T>(
       console.log("Cache miss");
       const { data, error } = await freshDataCb();
       if (data) {
+        // never expires
+        if (cacheExpiration === -1) {
+          redisClient.set(key, JSON.stringify(data));
+          return { data, error };
+        }
         redisClient.setEx(key, cacheExpiration, JSON.stringify(data));
         return { data, error };
       } else return { data, error };

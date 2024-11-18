@@ -13,7 +13,7 @@ type TablePaginationProps = {
   PER_PAGE: number;
   PAGE: number;
   deviceTypeWidth: 640 | 768 | 1024;
-  category: string;
+  category?: string;
 };
 
 export default function TablePagination({
@@ -21,7 +21,7 @@ export default function TablePagination({
   PAGE,
   PER_PAGE,
   deviceTypeWidth,
-  category,
+  category = "",
 }: TablePaginationProps) {
   const router = useRouter();
 

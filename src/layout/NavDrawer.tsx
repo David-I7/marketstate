@@ -16,13 +16,13 @@ import { MdMenu } from "react-icons/md";
 import Scrim from "@/components/Scrim";
 import { useContext, useEffect } from "react";
 import { NavContext } from "@/context/NavContext";
+import LINKS from "@/data/links";
+import { usePathname } from "next/navigation";
 
-type NavDrawerProps = {
-  selectedIndex: number;
-};
-
-const NavDrawer = ({ selectedIndex }: NavDrawerProps) => {
+const NavDrawer = () => {
   const { isVisible, toggleVisibility } = useContext(NavContext);
+  const currentPath = usePathname();
+  const selectedIndex = LINKS.get(currentPath);
 
   const visibleStyles = isVisible ? "showNavDrawer" : "hideNavDrawer";
 
@@ -66,6 +66,7 @@ const NavDrawer = ({ selectedIndex }: NavDrawerProps) => {
           </li>
           <li>
             <Link
+              onClick={toggleVisibility}
               href={"/exchanges"}
               className={`${
                 selectedIndex === 1
@@ -79,6 +80,7 @@ const NavDrawer = ({ selectedIndex }: NavDrawerProps) => {
           </li>
           <li>
             <Link
+              onClick={toggleVisibility}
               href={"/nfts"}
               className={`${
                 selectedIndex === 2
@@ -92,6 +94,7 @@ const NavDrawer = ({ selectedIndex }: NavDrawerProps) => {
           </li>
           <li>
             <Link
+              onClick={toggleVisibility}
               href={"/heatmap"}
               className={`${
                 selectedIndex === 3
@@ -105,6 +108,7 @@ const NavDrawer = ({ selectedIndex }: NavDrawerProps) => {
           </li>
           <li>
             <Link
+              onClick={toggleVisibility}
               href={"/watchlist"}
               className={`${
                 selectedIndex === 3

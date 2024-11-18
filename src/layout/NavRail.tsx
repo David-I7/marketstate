@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import {
   MdHomeFilled,
@@ -10,12 +11,13 @@ import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
 import Nfts from "@/components/icons/Nfts";
 import NFTsOutlined from "@/components/icons/NFTsOutlined";
+import { usePathname, useSearchParams } from "next/navigation";
+import LINKS from "@/data/links";
 
-type NavRailProps = {
-  selectedIndex: number;
-};
+const NavRail = () => {
+  const currentPath = usePathname();
+  const selectedIndex = LINKS.get(currentPath);
 
-const NavRail = ({ selectedIndex }: NavRailProps) => {
   return (
     <nav className="bg-surface fixed top-14 bottom-0 left-0 px-1 py-2 font-body-xs hidden md:block z-20">
       <ul>

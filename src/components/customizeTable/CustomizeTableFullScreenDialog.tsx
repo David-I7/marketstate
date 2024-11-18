@@ -46,7 +46,7 @@ const CustomizeTableFullScreenDialog = ({
   };
 
   return (
-    <div className="p-3 md:px-6 md:overflow-y-auto md:h-full w-full bg-surface-container-lowest ">
+    <div className="p-3 md:px-6 md:overflow-y-auto md:h-full">
       <div className="font-medium font-body-l mb-6">
         <span className="px-1 py-[2px] mr-1 rounded bg-surface-container-normal ">
           {state.virtualState.selectedMetrics.length}/{state.totalMetrics}

@@ -1,4 +1,4 @@
-import API_ENDPOINTS from "@/data/api";
+import API_ENDPOINTS, { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import ErrorBuilder from "@/utils/errorBuilder";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 
@@ -52,6 +52,115 @@ export const getGolbalMetadata = async (): Promise<
     })
     .then((res) => (data = res))
     .catch((err) => (error = err as Error));
+
+  return { data, error };
+};
+
+type RelevantExhangeIds = {
+  data: {
+    id: number;
+    name: string;
+    slug: string;
+    is_active: number;
+    is_listed: number;
+    is_redistributable: number;
+  }[];
+};
+
+export const getExchangeIDs = async (): Promise<
+  NetworkReqReturnType<RelevantExhangeIds>
+> => {
+  let data;
+  let error;
+
+  const queryParams = new URLSearchParams({
+    start: "1",
+    limit: `${DEFAULT_TOTAL_RESULTS}`,
+    sort: "volume_24h",
+    aux: "is_active",
+  }).toString();
+
+  await fetch(`${API_ENDPOINTS.exchangeIds}?${queryParams}`, {
+    headers: {
+      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
+    },
+  })
+    .then((res) => {
+      if (res.status >= 400)
+        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .then((res) => (data = res))
+    .catch((err) => (error = err as Error));
+
+  return { data, error };
+};
+
+export type RelevantExhangeData = {
+  data: {
+    [index: string]: {
+      id: number;
+      name: string;
+      slug: string;
+      description: string;
+      logo: string;
+      fiats: string[];
+      urls: {
+        twitter: string[];
+        blog: string[];
+        website: string[];
+        chat: string[];
+        actual: string[];
+        fee: string[];
+      };
+      date_launched: string;
+      maker_fee: number;
+      taker_fee: number;
+      spot_volume_usd: number;
+      spot_volume_last_updated: string;
+      weekly_visits: number;
+    };
+  }[];
+};
+
+export const getExchangeData = async (
+  exchangeIds: RelevantExhangeIds,
+  perPage: number,
+  page: number
+): Promise<NetworkReqReturnType<RelevantExhangeData>> => {
+  let data;
+  let error;
+
+  let Ids: number[] = [];
+  const start = page * perPage - perPage;
+  const end = page * perPage;
+  //assuming perPage and page are validated
+  for (let i = start; i < end; i++) {
+    Ids.push(exchangeIds.data[i].id);
+  }
+  console.log(Ids, start, end);
+
+  // const queryParams = new URLSearchParams({
+  //   id: Ids.join(),
+  //   aux: "urls,logo,description,date_launched",
+  // }).toString();
+
+  // await fetch(`${API_ENDPOINTS.exchangeData}?${queryParams}`, {
+  //   headers: {
+  //     "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
+  //   },
+  // })
+  //   .then((res) => {
+  //     if (res.status >= 400)
+  //       throw ErrorBuilder.createFetchError(res.status, res.statusText);
+  //     else {
+  //       return res.json();
+  //     }
+  //   })
+  //   .then((res) => (data = res))
+  //   .catch((err) => (error = err as Error));
 
   return { data, error };
 };
