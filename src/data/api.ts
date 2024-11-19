@@ -9,7 +9,6 @@ const API_ENDPOINTS = {
   coin: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/{id}`,
   nftIds: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/list`,
   nftData: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/{id}`,
-  search: `${process.env.NEXT_PUBLIC_CG_API_URL}/search`,
   categoryFilter: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
 };
 
@@ -17,8 +16,7 @@ export default API_ENDPOINTS;
 
 export const DEFAULT_REVALIDATION: number = 3600 * 24 * 7 * 4; //28 days;
 
-export const DEFAULT_TOTAL_RESULTS = 300;
-export const DEFAULT_OPTIMISTIC_CATEGORY_TOTAL_RESULTS = 300;
+export const DEFAULT_TOTAL_RESULTS = 250;
 
 export const CACHE_KEYS = {
   fearAndGreed: "ALTERNATIVE_ME",
@@ -30,6 +28,7 @@ export const CACHE_KEYS = {
   nfts: "NFTS",
   search: "SEARCH",
   trending: "TRENDING",
+  coinIds: "COIN_IDS",
 };
 
 export type Category = {

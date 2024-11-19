@@ -1,10 +1,10 @@
 "use client";
 import {
-  MdHomeFilled,
   MdOutlineHome,
   MdStar,
   MdOutlineCurrencyExchange,
   MdStarOutline,
+  MdHome,
 } from "react-icons/md";
 import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
@@ -57,7 +57,7 @@ const NavDrawer = () => {
               } hover:brightness-85 rounded-full h-14 w-full px-3 flex items-center gap-2`}
             >
               {selectedIndex === 0 ? (
-                <MdHomeFilled size={24} />
+                <MdHome size={24} />
               ) : (
                 <MdOutlineHome size={24} />
               )}

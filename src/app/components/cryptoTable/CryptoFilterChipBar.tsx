@@ -14,12 +14,10 @@ import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import {
   Suspense,
   TransitionStartFunction,
-  useContext,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
-import { HomeContext } from "@/context/HomeContext";
 import {
   handleWheel,
   setArrowVisibilty,
@@ -42,11 +40,13 @@ const CustomizeTableFullScreenDialog = lazy(
 
 const FilterChipBar = ({
   startTransition,
+  perPage,
+  category = "",
 }: {
   startTransition: TransitionStartFunction;
+  perPage: number;
+  category?: string;
 }) => {
-  const { perPage, category } = useContext(HomeContext);
-
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>(category);
 

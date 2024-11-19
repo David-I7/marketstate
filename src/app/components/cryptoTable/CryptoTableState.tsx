@@ -1,8 +1,6 @@
 "use client";
 
-import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import TablePagination from "@/components/pagination/TablePagination";
-import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { useContext, useEffect, useTransition } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
@@ -17,12 +15,15 @@ const CryptoTableProvider = dynamic(
   { ssr: false, loading: () => <ContextSkeleton perPage={100} /> }
 );
 
-type CryptoTableStateProps = {
-  data: RelevantCoinListDataType[];
-};
-
-const CryptoTableState = ({ data }: CryptoTableStateProps) => {
-  const { page, perPage, deviceTypeWidth, category } = useTableState();
+const CryptoTableState = () => {
+  const {
+    page,
+    perPage,
+    deviceTypeWidth,
+    category,
+    paginatedCoins,
+    totalResults,
+  } = useTableState();
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -40,18 +41,22 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 
   return (
     <CryptoTableProvider>
-      <FilterChipBar startTransition={startTransition} />
+      <FilterChipBar
+        perPage={perPage}
+        category={category}
+        startTransition={startTransition}
+      />
       {isPending ? (
         <TableSkeleton perPage={perPage} />
       ) : (
-        <CryptoTableMemoWrapper data={data} />
+        <CryptoTableMemoWrapper data={paginatedCoins} />
       )}
 
       <TablePagination
         PAGE={page}
         PER_PAGE={perPage}
         deviceTypeWidth={deviceTypeWidth}
-        totalResults={category ? data.length : DEFAULT_TOTAL_RESULTS}
+        totalResults={totalResults}
         category={category}
       />
     </CryptoTableProvider>
@@ -61,8 +66,16 @@ const CryptoTableState = ({ data }: CryptoTableStateProps) => {
 export default CryptoTableState;
 
 function useTableState() {
-  const { page, perPage, category } = useContext(HomeContext);
+  const { page, perPage, category, paginatedCoins, totalResults, coinIds } =
+    useContext(HomeContext);
   const { size } = useContext(WindowContext);
 
-  return { page, perPage, deviceTypeWidth: size, category };
+  return {
+    page,
+    perPage,
+    deviceTypeWidth: size,
+    category,
+    paginatedCoins,
+    totalResults,
+  };
 }

@@ -25,7 +25,7 @@ const ViewMoreDialogNFTsContent = ({
       <div className="flex flex-col overflow-hidden bg-surface-container-lowest  h-full rounded-[32px]">
         <div className="relative flex items-center justify-center text-on-surface-heading-varient font-body-l font-medium h-12 border-b border-b-outline-varient">
           <Trending />
-          <p>Top Trending NFTs</p>
+          <p>Top 7 Trending NFTs</p>
           <div className="absolute right-3">
             <IconTarget
               handleClick={toggleDialog}

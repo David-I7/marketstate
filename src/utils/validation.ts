@@ -3,21 +3,25 @@ import { UAParser } from "ua-parser-js";
 import { CRYPTO_CATEGORIES } from "@/data/api";
 
 function validatePage(
-  page: unknown,
+  page: number,
   perPage: number,
   totalResults: number = DEFAULT_TOTAL_RESULTS
 ) {
+  if (page * perPage >= totalResults + perPage) return -1;
+
+  return 1;
+}
+
+function validatePageSoft(page: unknown) {
   if (typeof page !== "string") return -1;
 
   const PAGE = Number(page);
 
   if (isNaN(PAGE)) return -1;
 
-  if (PAGE <= 0) return -1;
+  if (PAGE <= 0 || PAGE > 10) return -1;
 
-  if (PAGE * perPage >= totalResults + perPage) return -1;
-
-  return 1;
+  return PAGE;
 }
 
 function validatePerPage(perPage: unknown) {
@@ -53,13 +57,13 @@ function getDeviceType(UAHeader: string) {
   return deviceType;
 }
 
-export function validateTLNavRequest(
+export function validateExchangesRequest(
   page: unknown,
   perPage: unknown,
   UAHeader: string
 ): {
-  PAGE: number;
   PER_PAGE: number;
+  PAGE: number;
   deviceType: ReturnType<typeof getDeviceType>;
 } {
   const deviceType = getDeviceType(UAHeader);
@@ -69,8 +73,11 @@ export function validateTLNavRequest(
   PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
 
   // page will always be max 1 for any category
+
   let PAGE = 1;
-  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
+  PAGE = validatePageSoft(page) === -1 ? 1 : (Number(page) as number);
+
+  PAGE = validatePage(PAGE, PER_PAGE) === 1 ? PAGE : 1;
 
   return { PAGE, PER_PAGE, deviceType };
 }
@@ -94,53 +101,24 @@ export function validateHomeRequest(
     deviceType === "mobile" ? 25 : deviceType === "tablet" ? 50 : 100;
   PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
 
-  // page will always be max 1 for any category
-  let PAGE = 1;
-  if (!category) {
-    PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
-  }
+  // soft check, real check happens after I get total results
+  let PAGE = validatePageSoft(page);
+  PAGE = PAGE === -1 ? 1 : PAGE;
 
   return { PAGE, PER_PAGE, deviceType, CATEGORY };
 }
 
 export function validateCoinsRequest(
-  page: unknown,
-  perPage: unknown,
-  category: unknown
-): {
-  PAGE: number;
-  PER_PAGE: number;
-  CATEGORY: string;
-} {
-  const PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : null;
-
-  if (!PER_PAGE) throw new Error("Invalid query param: per_page");
-
-  let PAGE = 1;
-  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
-
-  const CATEGORY =
-    validateCategory(category) === 1 ? (category as string) : null;
-
-  if (!CATEGORY) throw new Error("Invalid query param: category");
-
-  return { PAGE, PER_PAGE, CATEGORY };
-}
-
-export function validatePageAndPerPage(
-  page: string,
-  perPage: string,
-  deviceType: 640 | 768 | 1024
+  page: number,
+  perPage: number,
+  totalResults: number
 ) {
-  let PER_PAGE = deviceType === 640 ? 25 : deviceType === 768 ? 50 : 100;
-  PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
-
-  // console.log(validatePerPage(perPage), perPage);
+  // page will always be 1 if invalid
 
   let PAGE = 1;
-  PAGE = validatePage(page, PER_PAGE) === 1 ? Number(page) : PAGE;
+  PAGE = validatePage(page, perPage, totalResults) === 1 ? page : PAGE;
 
-  return { PAGE, PER_PAGE };
+  return PAGE;
 }
 
 function validateCategory(category: unknown) {

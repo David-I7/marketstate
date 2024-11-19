@@ -1,25 +1,33 @@
-import { RelevantExhangeData } from "@/lib/coinMarketCap";
+import {
+  PaginatedExchangeData,
+  RelevantExhangeData,
+} from "@/lib/coinMarketCap";
 import React from "react";
 import ExchangesFilterChipBar from "./ExchangesFilterChipBar";
 import ExchangesTable from "./ExchangesTable";
 import TablePagination from "@/components/pagination/TablePagination";
-import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 
 type ExchangeTableStateProps = {
-  data: RelevantExhangeData;
+  data: PaginatedExchangeData[];
   perPage: number;
   page: number;
+  totalResults: number;
 };
 
-const ExchangeTableState = ({ data }: ExchangeTableStateProps) => {
+const ExchangeTableState = ({
+  data,
+  totalResults,
+  perPage,
+  page,
+}: ExchangeTableStateProps) => {
   return (
     <>
       <ExchangesFilterChipBar />
-      <ExchangesTable data={data} />
+      <ExchangesTable perPage={perPage} page={page} data={data} />
       <TablePagination
-        PER_PAGE={25}
-        PAGE={1}
-        totalResults={DEFAULT_TOTAL_RESULTS}
+        PER_PAGE={perPage}
+        PAGE={page}
+        totalResults={totalResults}
         deviceTypeWidth={640}
       />
     </>

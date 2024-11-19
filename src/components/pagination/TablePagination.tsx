@@ -1,11 +1,6 @@
 "use client";
 import PaginationOrder from "./PaginationOrder";
-import PerPageBottomSheet from "./PerPageBottomSheet";
-import DropDown from "../buttons/DropDown";
-import { useRouter } from "next/navigation";
-import SmallSizeWrapper from "../SmallSizeWrapper";
-import MediumSizeWrapper from "../MediumSizeWrapper";
-import PerPageList from "./PerPageList";
+import { usePathname, useRouter } from "next/navigation";
 import DynamicDropDown from "./DynamicDropDown";
 
 type TablePaginationProps = {
@@ -24,16 +19,20 @@ export default function TablePagination({
   category = "",
 }: TablePaginationProps) {
   const router = useRouter();
+  const pathName = usePathname();
 
   //If a category is selected do not do pagination
-  const totalPages = category ? 1 : Math.ceil(totalResults / PER_PAGE);
+  const totalPages = Math.ceil(totalResults / PER_PAGE);
+  console.log(totalPages, "hello");
 
   const handleConfirmedSelection = (perPage: number, category: string) => {
     if (PER_PAGE === perPage) return;
 
-    if (!category) router.push(`/?page=1&per_page=${perPage}`);
+    if (!category) router.push(`${pathName}?page=1&per_page=${perPage}`);
     else {
-      router.push(`/?page=1&per_page=${perPage}&category=${category}`);
+      router.push(
+        `${pathName}?page=1&per_page=${perPage}&category=${category}`
+      );
     }
   };
 
@@ -42,6 +41,8 @@ export default function TablePagination({
       <div className="min-w-full pb-2 flex justify-center lg:min-w-[auto] lg:pb-0">
         <ol className="inline-flex items-center gap-2">
           <PaginationOrder
+            pathName={pathName}
+            category={category}
             perPage={PER_PAGE}
             page={PAGE}
             totalPages={totalPages}

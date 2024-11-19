@@ -1,6 +1,11 @@
-import API_ENDPOINTS from "@/data/api";
+import API_ENDPOINTS, { CACHE_KEYS } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
+import redisClient from "@/services/redisClient";
+import getOrSetCache, {
+  DEFAULT_CACHE_EXPIRATION,
+} from "@/services/redisDataAccess";
 import errorBuilder from "@/utils/errorBuilder";
+import { validateCoinsRequest } from "@/utils/validation";
 
 export type RelevantCoinListDataType = {
   id: string;
@@ -29,21 +34,120 @@ export type NetworkReqCoinList = NetworkReqReturnType<
 >;
 
 export const getCoinList = async (
-  page: string = "1",
-  per_page: string = "100",
   category: string = ""
 ): Promise<NetworkReqCoinList> => {
-  let data;
+  const PAGE = "1";
+  const PER_PAGE = "250";
+  let data: RelevantCoinListDataType[] | undefined;
   let error;
 
   const queryString = new URLSearchParams({
     vs_currency: "usd",
-    per_page,
-    page,
+    per_page: PER_PAGE,
+    page: PAGE,
     sparkline: "true",
     precision: "full",
     price_change_percentage: "1h,7d",
-    category,
+  }).toString();
+
+  await fetch(
+    `${API_ENDPOINTS.coinList}?${queryString}${
+      category ? `&category=${category}` : ""
+    }`,
+    {
+      headers: {
+        x_cg_demo_api_key: process.env.CG_API_KEY!,
+      },
+    }
+  )
+    .then((res) => {
+      if (res.status >= 400)
+        throw errorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .then((res) => (data = res as RelevantCoinListDataType[]))
+    .catch((err) => (error = err as Error));
+
+  if (!data) return { data, error };
+
+  if (category === "") {
+    if (!(await redisClient.keys(CACHE_KEYS.coinIds)).length) {
+      const { err } = await setCoinIDs(data);
+      if (err) {
+        return { data: undefined, error: err };
+      }
+    }
+  }
+
+  return { data, error: undefined };
+};
+
+export type CoinIds = { [index: string]: string };
+
+export const getPaginatedCoinsList = async (
+  unverifiedPage: number = 1,
+  perPage: number = 100,
+  category: string = "",
+  includeCoinIds: boolean = false
+): Promise<{
+  data: RelevantCoinListDataType[];
+  totalResults: number;
+  validPage: number;
+  coinIds: CoinIds | undefined;
+}> => {
+  const allCoinsPomise = getOrSetCache(
+    `${CACHE_KEYS.coinList}category=${category}`,
+    () => getCoinList(category)
+  );
+
+  let coinIds: CoinIds | undefined;
+  let coinIdsPromise: Promise<NetworkReqReturnType<CoinIds>> | undefined;
+  if (includeCoinIds) {
+    coinIdsPromise = getOrSetCache(CACHE_KEYS.coinIds, () => getCoinIds());
+  }
+
+  const allCoins = await allCoinsPomise;
+
+  if (allCoins.error) throw allCoins.error;
+
+  const coinList = allCoins.data!;
+
+  const totalResults = coinList.length;
+  const validPage = validateCoinsRequest(unverifiedPage, perPage, totalResults);
+
+  const paginatedCoins: RelevantCoinListDataType[] = [];
+  const start = validPage * perPage - perPage;
+  const end = validPage * perPage;
+
+  for (let i = start; i < end; i++) {
+    paginatedCoins.push(coinList[i]);
+  }
+
+  if (coinIdsPromise) {
+    let res = await coinIdsPromise;
+    if (res.error) throw res.error;
+    coinIds = res.data!;
+  }
+
+  return { coinIds, data: paginatedCoins, totalResults, validPage };
+};
+
+async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
+  const PAGE = "1";
+  const PER_PAGE = "250";
+  let coinList: RelevantCoinListDataType[] | undefined;
+  let error: Error | undefined;
+  let data: CoinIds | undefined;
+
+  const queryString = new URLSearchParams({
+    vs_currency: "usd",
+    per_page: PER_PAGE,
+    page: PAGE,
+    sparkline: "true",
+    precision: "full",
+    price_change_percentage: "1h,7d",
   }).toString();
 
   await fetch(`${API_ENDPOINTS.coinList}?${queryString}`, {
@@ -58,11 +162,59 @@ export const getCoinList = async (
         return res.json();
       }
     })
-    .then((res) => (data = res))
+    .then((res) => (coinList = res as RelevantCoinListDataType[]))
     .catch((err) => (error = err as Error));
 
-  return { data, error };
-};
+  if (!coinList) return { data, error };
+
+  if (!(await redisClient.KEYS(`${CACHE_KEYS.coinList}category=`)).length) {
+    const { err } = await setCoinList(coinList);
+
+    if (err) {
+      return { data: undefined, error: err };
+    }
+  }
+
+  const coinIds: CoinIds = {};
+  coinList.map((coin) => {
+    coinIds[coin.id] = coin.id;
+  });
+
+  return { data: coinIds, error };
+}
+
+async function setCoinIDs(top250List: RelevantCoinListDataType[]) {
+  const coinIds: CoinIds = {};
+  let err: Error | undefined;
+  top250List.map((coin) => {
+    coinIds[coin.id] = coin.id;
+  });
+  try {
+    await redisClient.setEx(
+      CACHE_KEYS.coinIds,
+      DEFAULT_CACHE_EXPIRATION,
+      JSON.stringify(coinIds)
+    );
+  } catch (error) {
+    err = error as Error;
+  }
+
+  return { coinIds, err };
+}
+
+async function setCoinList(top250List: RelevantCoinListDataType[]) {
+  let err: Error | undefined;
+  try {
+    await redisClient.setEx(
+      `${CACHE_KEYS.coinList}category=`,
+      DEFAULT_CACHE_EXPIRATION,
+      JSON.stringify(top250List)
+    );
+  } catch (error) {
+    err = error as Error;
+  }
+  return { top250List, err };
+}
 
 export type RelevantTrendingData = {
   coins: {
@@ -116,8 +268,3 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
 
   return { data, error };
 }
-
-export type SearchResultsHome = (
-  | Pick<RelevantTrendingData, "coins">
-  | RelevantCoinListDataType
-)[];

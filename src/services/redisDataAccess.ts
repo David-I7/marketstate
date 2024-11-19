@@ -1,7 +1,7 @@
 import redisClient from "./redisClient";
 import type { NetworkReqReturnType } from "@/interfaces/networkReq";
 
-const DEFAULT_CACHE_EXPIRATION = 60 * 60 * 24 * 7 * 4; //28 days;
+export const DEFAULT_CACHE_EXPIRATION = 60 * 60 * 24 * 7 * 4; //28 days;
 
 const getOrSetCache = async <T>(
   key: string,
@@ -12,10 +12,10 @@ const getOrSetCache = async <T>(
     const cacheHit = await redisClient.get(key);
 
     if (cacheHit) {
-      console.log("Cache hit");
+      console.log("Cache hit for", key);
       return { data: JSON.parse(cacheHit), error: undefined };
     } else {
-      console.log("Cache miss");
+      console.log("Cache miss for", key);
       const { data, error } = await freshDataCb();
       if (data) {
         // never expires

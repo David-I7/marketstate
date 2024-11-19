@@ -245,19 +245,35 @@ table {
   overflow-x: auto;
 }
 
+/* CRYPTO TABLE SPECIFIC */
+
+.crypto-table td:nth-child(3),
+.crypto-table th:nth-child(3) {
+  position: sticky;
+  background-color: var(--color-container-surface-lowest);
+  left: 40px;
+  z-index: 10;
+  max-width: 0;
+}
+
+.crypto-table tr:not([data-invalid-coinId="true"]):hover td {
+  background-color: var(--color-state-hover-varient);
+  cursor: pointer;
+}
+
 @media (min-width: 640px) {
-  td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+  .crypto-table td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 8px 12px;
   }
-  th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+  .crypto-table th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 0px 12px;
   }
 }
 @media (min-width: 1024px) {
-  td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+  .crypto-table td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 8px 16px;
   }
-  th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
+  .crypto-table th:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 0px 16px;
   }
 
@@ -265,6 +281,36 @@ table {
     height: 40px;
   }
 }
+
+/* EXCHANGE TABLE SPECIFIC */
+
+.exchange-table td:nth-child(2),
+.exchange-table th:nth-child(2) {
+  position: sticky;
+  background-color: var(--color-container-surface-lowest);
+  left: 40px;
+  z-index: 10;
+  max-width: 0;
+}
+
+@media (min-width: 640px) {
+  .exchange-table td:not(:nth-child(1), :nth-child(2)) {
+    padding: 8px 12px;
+  }
+  .exchange-table th:not(:nth-child(1), :nth-child(2)) {
+    padding: 0px 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .exchange-table td:not(:nth-child(1), :nth-child(2)) {
+    padding: 8px 16px;
+  }
+  .exchange-table th:not(:nth-child(1), :nth-child(2)) {
+    padding: 0px 16px;
+  }
+}
+
+/* NON TABLE SPECIFIC */
 
 /* This  needs to be added via js */
 
@@ -309,20 +355,6 @@ th {
   border-block: 1px solid var(--color-outline-varient-lowest);
   padding: 0 0.5rem;
   background-color: var(--color-container-surface-lowest);
-}
-
-td:nth-child(3),
-th:nth-child(3) {
-  position: sticky;
-  background-color: var(--color-container-surface-lowest);
-  left: 40px;
-  z-index: 10;
-  max-width: 0;
-}
-
-tr:hover td {
-  background-color: var(--color-state-hover-varient);
-  cursor: pointer;
 }
 
 th:nth-child(1),

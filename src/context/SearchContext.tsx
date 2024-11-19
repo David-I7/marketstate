@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import {
   createContext,
   Dispatch,
@@ -34,13 +35,17 @@ const useSearchContext = () => {
 };
 
 type SearchProviderProps = {
-  children: ReactNode;
+  children: React.JSX.Element;
 };
+
+const SearchState = dynamic(() => import("../layout/searchBar/SearchState"), {
+  ssr: false,
+});
 
 export default function SearchProvider({ children }: SearchProviderProps) {
   return (
     <SearchContext.Provider value={useSearchContext()}>
-      {children}
+      <SearchState>{children}</SearchState>
     </SearchContext.Provider>
   );
 }

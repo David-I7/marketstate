@@ -8,6 +8,8 @@ type PaginationLinkProps = {
   nextPage?: TogglePages;
   backPage?: TogglePages;
   perPage: number;
+  category?: string;
+  pathName: string;
 };
 
 type TogglePages = {
@@ -22,6 +24,8 @@ const PaginationLink = ({
   nextPage,
   backPage,
   perPage,
+  category,
+  pathName,
 }: PaginationLinkProps) => {
   const selectedStyles = selected
     ? `bg-secondary text-on-secondary pointer-events-none `
@@ -40,7 +44,9 @@ const PaginationLink = ({
             prefetch={false}
             aria-label="Previous page"
             aria-disabled={backPage?.disabled}
-            href={`/?page=${backPage?.pageNumber}&per_page=${perPage}`}
+            href={`${pathName}?page=${
+              backPage?.pageNumber
+            }&per_page=${perPage}${category ? `&category=${category}` : ""}`}
             className={`${
               backPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}
@@ -55,7 +61,9 @@ const PaginationLink = ({
             prefetch={false}
             aria-label="Next page"
             aria-disabled={nextPage?.disabled}
-            href={`/?page=${nextPage?.pageNumber}&per_page=${perPage}`}
+            href={`${pathName}?page=${
+              nextPage?.pageNumber
+            }&per_page=${perPage}${category ? `&category=${category}` : ""}`}
             className={`${
               nextPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}
@@ -73,7 +81,9 @@ const PaginationLink = ({
               aria-disabled={selected}
               prefetch={false}
               role="button"
-              href={`/?page=${pageNumber}&per_page=${perPage}`}
+              href={`${pathName}?page=${pageNumber}&per_page=${perPage}${
+                category ? `&category=${category}` : ""
+              }`}
               className={`${selectedStyles} grid place-content-center min-w-8 px-2 max-h-8 min-h-8 rounded-lg hover:brightness-85`}
             >
               {pageNumber}

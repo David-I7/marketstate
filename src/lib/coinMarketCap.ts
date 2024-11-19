@@ -1,6 +1,9 @@
-import API_ENDPOINTS, { DEFAULT_TOTAL_RESULTS } from "@/data/api";
+import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import ErrorBuilder from "@/utils/errorBuilder";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
+import getOrSetCache from "@/services/redisDataAccess";
+import { validateExchangesRequest } from "@/utils/validation";
+import redisClient from "@/services/redisClient";
 
 type Status = {
   timestamp: Date;
@@ -68,9 +71,9 @@ type RelevantExhangeIds = {
 };
 
 export const getExchangeIDs = async (): Promise<
-  NetworkReqReturnType<RelevantExhangeIds>
+  NetworkReqReturnType<number[]>
 > => {
-  let data;
+  let exchangeIds: RelevantExhangeIds | undefined;
   let error;
 
   const queryParams = new URLSearchParams({
@@ -92,10 +95,16 @@ export const getExchangeIDs = async (): Promise<
         return res.json();
       }
     })
-    .then((res) => (data = res))
+    .then((res) => (exchangeIds = res))
     .catch((err) => (error = err as Error));
 
-  return { data, error };
+  if (!exchangeIds) return { data: undefined, error };
+
+  const idList: number[] = [];
+
+  exchangeIds.data.map((exchangeId) => idList.push(exchangeId.id));
+
+  return { data: idList, error };
 };
 
 export type RelevantExhangeData = {
@@ -122,45 +131,80 @@ export type RelevantExhangeData = {
       spot_volume_last_updated: string;
       weekly_visits: number;
     };
-  }[];
+  };
 };
 
 export const getExchangeData = async (
-  exchangeIds: RelevantExhangeIds,
-  perPage: number,
-  page: number
+  exchangeIds: number[]
 ): Promise<NetworkReqReturnType<RelevantExhangeData>> => {
-  let data;
+  let exchangeData: RelevantExhangeData | undefined;
   let error;
 
-  let Ids: number[] = [];
+  const queryParams = new URLSearchParams({
+    id: exchangeIds.join(),
+    aux: "urls,logo,description,date_launched",
+  }).toString();
+
+  await fetch(`${API_ENDPOINTS.exchangeData}?${queryParams}`, {
+    headers: {
+      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
+    },
+  })
+    .then((res) => {
+      if (res.status >= 400)
+        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .then((res) => (exchangeData = res))
+    .catch((err) => (error = err as Error));
+
+  if (!exchangeData) return { data: undefined, error };
+
+  return { data: undefined, error };
+};
+
+export async function getPaginatedExchangeData(
+  page: number,
+  perPage: number
+): Promise<{
+  paginatedExchangeData: PaginatedExchangeData[];
+  totalResults: number;
+}> {
+  const exchangeIdsPromise = getOrSetCache(
+    CACHE_KEYS.exchangeIds,
+    getExchangeIDs
+  );
+  const awaitedExchangeIds = await exchangeIdsPromise;
+  if (awaitedExchangeIds.error) throw awaitedExchangeIds.error;
+  const exchangeIds = awaitedExchangeIds.data!;
+
+  const exchangeDataPromise = getOrSetCache(`${CACHE_KEYS.exchangeData}`, () =>
+    getExchangeData(exchangeIds)
+  );
+
+  const awaitedExchangeData = await exchangeDataPromise;
+  if (awaitedExchangeData.error) throw awaitedExchangeData.error;
+  const exchangeData = awaitedExchangeData.data!;
+
+  let paginatedExchangeData: PaginatedExchangeData[] = [];
+  const totalResults = Object.keys(exchangeData.data).length;
   const start = page * perPage - perPage;
-  const end = page * perPage;
+  const end = totalResults;
   //assuming perPage and page are validated
   for (let i = start; i < end; i++) {
-    Ids.push(exchangeIds.data[i].id);
+    const exchange = exchangeData.data[exchangeIds[i]];
+    const mutatedExchange: PaginatedExchangeData = {
+      ...exchange,
+      exchangeRank: i + 1,
+    };
+    paginatedExchangeData.push(mutatedExchange);
   }
-  console.log(Ids, start, end);
 
-  // const queryParams = new URLSearchParams({
-  //   id: Ids.join(),
-  //   aux: "urls,logo,description,date_launched",
-  // }).toString();
+  return { paginatedExchangeData, totalResults };
+}
 
-  // await fetch(`${API_ENDPOINTS.exchangeData}?${queryParams}`, {
-  //   headers: {
-  //     "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
-  //   },
-  // })
-  //   .then((res) => {
-  //     if (res.status >= 400)
-  //       throw ErrorBuilder.createFetchError(res.status, res.statusText);
-  //     else {
-  //       return res.json();
-  //     }
-  //   })
-  //   .then((res) => (data = res))
-  //   .catch((err) => (error = err as Error));
-
-  return { data, error };
+export type PaginatedExchangeData = RelevantExhangeData["data"][string] & {
+  exchangeRank: number;
 };

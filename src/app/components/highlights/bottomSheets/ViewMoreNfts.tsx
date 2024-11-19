@@ -21,7 +21,7 @@ const ViewMoreNfts = ({ data, id, toggleDialog }: ViewMoreNftsProps) => {
       heading={
         <div className="flex items-center text-on-surface-varient font-medium">
           <Trending />
-          <p>Top Trending Nfts</p>
+          <p>Top 7 Trending Nfts</p>
         </div>
       }
       onClickClose={toggleDialog}

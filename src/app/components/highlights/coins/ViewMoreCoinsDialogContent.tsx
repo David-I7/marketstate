@@ -26,7 +26,7 @@ const ViewMoreCoinsDialogContent = ({
       <div className="flex flex-col overflow-hidden bg-surface-container-lowest  h-full rounded-[32px]">
         <div className="relative flex items-center justify-center text-on-surface-heading-varient font-body-l font-medium h-12 border-b border-b-outline-varient">
           <Trending />
-          <p>Top Trending Coins</p>
+          <p>Top 10 Trending Coins</p>
           <div className="absolute right-3">
             <IconTarget
               handleClick={toggleDialog}
@@ -44,7 +44,8 @@ const ViewMoreCoinsDialogContent = ({
             </div>
           </div>
           <ol>
-            {data.coins.map((coin) => {
+            {data.coins.map((coin, index) => {
+              if (index >= 10) return;
               return (
                 <li
                   className="border-b border-outline-varient last:border-b-0 hover:bg-hover-varient cursor-pointer"

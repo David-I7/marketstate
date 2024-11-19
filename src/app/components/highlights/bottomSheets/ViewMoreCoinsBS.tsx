@@ -21,7 +21,7 @@ const ViewMoreCoins = ({ data, id, toggleDialog }: ViewMoreCoinsProps) => {
       heading={
         <div className="flex items-center text-on-surface-varient font-medium">
           <Trending />
-          <p>Top Trending Coins</p>
+          <p>Top 10 Trending Coins</p>
         </div>
       }
       onClickClose={toggleDialog}
@@ -34,7 +34,8 @@ const ViewMoreCoins = ({ data, id, toggleDialog }: ViewMoreCoinsProps) => {
           </div>
         </div>
         <ol>
-          {data.coins.map((coin) => {
+          {data.coins.map((coin, index) => {
+            if (index >= 10) return;
             return (
               <li
                 className="border-b border-outline-varient last:border-b-0 hover:bg-hover-varient cursor-pointer"

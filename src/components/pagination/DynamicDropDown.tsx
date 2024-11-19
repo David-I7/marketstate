@@ -66,6 +66,7 @@ const DynamicDropDown = ({
         >
           <Suspense fallback={<></>}>
             <PerPageBottomSheet
+              category={category}
               id={id}
               size={deviceTypeWidth}
               onClickClose={onClickClose}

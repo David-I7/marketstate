@@ -6,6 +6,7 @@ import FabSmall from "@/components/buttons/FabSmall";
 import { NavContextProvider } from "@/context/NavContext";
 import NavRail from "@/layout/NavRail";
 import NavDrawer from "@/layout/NavDrawer";
+import Header from "@/layout/Header";
 
 export const metadata: Metadata = {
   title: "MarketState",
@@ -35,6 +36,7 @@ export default function RootLayout({
         <NavContextProvider>
           <NavRail />
           <NavDrawer />
+          <Header />
           {children}
           <FabSmall />
           <Footer />

@@ -5,13 +5,10 @@ import { MdOutlineNotifications } from "react-icons/md";
 import IconTarget from "../components/IconTarget";
 import DefaultAvatar from "../components/icons/DefaultAvatar";
 import MenuToggleClientWrapper from "./MenuToggleClientWrapper";
-import dynamic from "next/dynamic";
 import SearchProvider from "@/context/SearchContext";
-const SearchState = dynamic(() => import("./searchBar/SearchState"), {
-  ssr: false,
-});
+import HomeSearchPopupServer from "@/app/components/HomeSearchPopupServer";
 
-const Header = ({ searchPopup }: { searchPopup?: React.JSX.Element }) => {
+const Header = () => {
   return (
     <header className="fixed z-20 top-0 left-0 right-0 flex h-14 items-center justify-between pr-3 pl-[2px] lg:pr-6 md:pl-5 bg-surface">
       <div className="flex gap-2 items-center">
@@ -19,13 +16,10 @@ const Header = ({ searchPopup }: { searchPopup?: React.JSX.Element }) => {
         <FullLogo responsive={true} />
         <Logo responsive={true} />
       </div>
-      {searchPopup && (
-        <SearchProvider>
-          <SearchState>
-            <Suspense>{searchPopup}</Suspense>
-          </SearchState>
-        </SearchProvider>
-      )}
+
+      <SearchProvider>
+        <Suspense>{<HomeSearchPopupServer />}</Suspense>
+      </SearchProvider>
 
       <div className="flex items-center gap-1">
         <IconTarget icon={<MdOutlineNotifications size={24} />} />

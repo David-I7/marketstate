@@ -60,7 +60,7 @@ const SearchBar = React.memo(
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   type="search"
-                  placeholder="Search current page..."
+                  placeholder="Search coin..."
                   className="flex-1 bg-transparent outline-0 w-0"
                 />
               </div>

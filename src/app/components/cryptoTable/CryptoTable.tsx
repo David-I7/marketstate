@@ -10,12 +10,14 @@ import {
   useState,
   lazy,
   Suspense,
+  useContext,
 } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
 import { TableTHLookup } from "@/data/table";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
+import { HomeContext } from "@/context/HomeContext";
 
 const SnackBar = lazy(() => import("@/components/SnackBar"));
 
@@ -43,6 +45,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     "favorites",
     {} as Favorites
   );
+  const { coinIds } = useContext(HomeContext);
 
   const tableRef = useRef<HTMLTableElement>(null);
   const tableHeadRef = useRef<HTMLTableSectionElement>(null);
@@ -148,7 +151,10 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
         }}
         className="overflow-x-auto max-w-full mx-3 lg:mx-6"
       >
-        <table ref={tableRef} className={`tabular-font font-body-s`}>
+        <table
+          ref={tableRef}
+          className={`tabular-font font-body-s crypto-table`}
+        >
           <caption className="off-screen">Top Cryptocurrencies Today</caption>
           <colgroup>
             <col className="min-w-10" />
@@ -239,6 +245,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
             {data.map((coin) => {
               return (
                 <CryptoTableRow
+                  validCoinIds={coinIds}
                   handleNavClick={handleNavClick}
                   inRangeLarge={inRangeLarge}
                   initialMetrics={initialMetrics}

@@ -1,8 +1,9 @@
 import { formatCurrency } from "@/utils/numbers";
 import AddToWatchlist from "@/components/buttons/AddToWatchlist";
-import { RelevantCoinListDataType } from "@/lib/coinGecko";
+import { CoinIds, RelevantCoinListDataType } from "@/lib/coinGecko";
 import { TableTDLookup } from "@/data/table";
-import { MouseEvent } from "react";
+import { MouseEvent, useContext } from "react";
+import { HomeContext } from "@/context/HomeContext";
 
 const CryptoTableRow = ({
   coin,
@@ -11,6 +12,7 @@ const CryptoTableRow = ({
   initialMetrics,
   inRangeLarge,
   handleNavClick,
+  validCoinIds,
 }: {
   coin: RelevantCoinListDataType;
   favorites: Record<string, string>;
@@ -21,17 +23,27 @@ const CryptoTableRow = ({
   ) => void;
   initialMetrics: string[];
   inRangeLarge: boolean;
+  validCoinIds: CoinIds;
   handleNavClick: (coinID: string) => void;
 }) => {
+  const invalidCoinID = validCoinIds[coin.id] ? false : true;
+
   return (
-    <tr onClick={() => handleNavClick(coin.id)} className="">
+    <tr
+      onClick={() => {
+        if (!invalidCoinID) handleNavClick(coin.id);
+      }}
+      data-invalid-coinid={`${invalidCoinID}`}
+    >
       <td className="">
-        <AddToWatchlist
-          handleFavoritesChange={handleFavoritesChange}
-          coinId={coin.id}
-          coinName={coin.name}
-          favorites={favorites}
-        />
+        {!invalidCoinID && (
+          <AddToWatchlist
+            handleFavoritesChange={handleFavoritesChange}
+            coinId={coin.id}
+            coinName={coin.name}
+            favorites={favorites}
+          />
+        )}
       </td>
       <td className="">{coin.market_cap_rank}</td>
       <td className="">

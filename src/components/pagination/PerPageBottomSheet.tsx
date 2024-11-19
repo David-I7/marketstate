@@ -2,10 +2,9 @@ import BottomSheet from "./BottomSheet";
 import RadioButton from "../buttons/RadioButton";
 import FilledButton from "../buttons/FilledButton";
 import { useState } from "react";
-import { useContext } from "react";
-import { HomeContext } from "@/context/HomeContext";
 
 type PerPageBottomSheetProps = {
+  category: string;
   id: string;
   onClickClose: () => void;
   size: number;
@@ -13,6 +12,7 @@ type PerPageBottomSheetProps = {
 };
 
 const PerPageBottomSheet = ({
+  category,
   id,
   onClickClose,
   size,
@@ -20,7 +20,6 @@ const PerPageBottomSheet = ({
 }: PerPageBottomSheetProps) => {
   const initialCheckedIndex = size === 640 ? 1 : size === 768 ? 2 : 3;
   const [checkedIndex, setCheckedIndex] = useState<number>(initialCheckedIndex);
-  const { category } = useContext(HomeContext);
 
   const handleIndexChange = (index: number) => {
     if (index === checkedIndex) return;
