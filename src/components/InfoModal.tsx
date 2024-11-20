@@ -8,6 +8,7 @@ type InfoModalProps = {
   toggleVisibility: () => void;
   isOpen: boolean;
   id: string;
+  size?: number;
 };
 
 const InfoModal = ({
@@ -15,6 +16,7 @@ const InfoModal = ({
   isOpen,
   id,
   toggleVisibility,
+  size = 18,
 }: InfoModalProps) => {
   return (
     <div className="relative flex items-center justify-center">
@@ -25,7 +27,7 @@ const InfoModal = ({
         className="text-start"
       >
         <MdInfoOutline
-          size={18}
+          size={size}
           className="fill-on-surface-body-varient-lowest"
           fill="none"
         />

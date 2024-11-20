@@ -1,8 +1,6 @@
 import { TableTDLookup } from "@/data/table/exchangeTable";
 import { PaginatedExchangeData } from "@/lib/coinMarketCap";
-import { formatCompactNumber, toLocaleString } from "@/utils/numbers";
 import React from "react";
-import { MdOpenInNew } from "react-icons/md";
 
 type ExchangeTableRowProps = {
   exchange: PaginatedExchangeData;
@@ -17,7 +15,7 @@ const ExchangeTableRow = ({
     <tr key={`tr_exchange_${exchange.id}`}>
       <td className="text-start">{exchange.exchange_rank}</td>
       <td>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 break-all">
           <div className="rounded-full overflow-hidden grid place-content-center min-w-6 max-w-6 min-h-6 max-h-6">
             <img
               src={exchange.logo}
