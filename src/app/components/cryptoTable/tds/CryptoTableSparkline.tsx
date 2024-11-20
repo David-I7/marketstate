@@ -1,6 +1,6 @@
 import Sparkline from "@/components/Sparkline";
 import React from "react";
-import { DynamicTDProps } from "@/data/table";
+import { DynamicTDProps } from "@/data/table/cryptoTable";
 
 const CryptoTableSparkline = ({ coin, inRangeLarge }: DynamicTDProps) => {
   return (

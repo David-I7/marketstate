@@ -1,5 +1,5 @@
 import React from "react";
-import { DynamicTDProps } from "@/data/table";
+import { DynamicTDProps } from "@/data/table/cryptoTable";
 import { formatCompactNumber, toLocaleString } from "@/utils/numbers";
 
 const CryptoTableMarketCap = ({ coin, inRangeLarge }: DynamicTDProps) => {

@@ -119,7 +119,8 @@ export const getPaginatedCoinsList = async (
 
   const paginatedCoins: RelevantCoinListDataType[] = [];
   const start = validPage * perPage - perPage;
-  const end = validPage * perPage;
+  const end =
+    validPage * perPage < totalResults ? validPage * perPage : totalResults;
 
   for (let i = start; i < end; i++) {
     paginatedCoins.push(coinList[i]);

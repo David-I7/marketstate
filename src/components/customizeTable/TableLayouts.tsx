@@ -1,18 +1,24 @@
 import { useContext } from "react";
-import { CryptoTableContext } from "@/app/context/CryptoTableContext";
+import { InitContextState } from "@/app/context/CryptoTableContext";
 import Scrim from "../Scrim";
 
 const TableLayouts = ({
   onClickClose,
   id,
+  context,
+  tableHeadings,
+  customHeadingKeys,
 }: {
   id: string;
   onClickClose: () => void;
+  context: React.Context<InitContextState>;
+  tableHeadings: { [index: string]: string };
+  customHeadingKeys: string[];
 }) => {
   const {
     localStorage: [tableColumnState, setTableColumnState],
     reducer: [state, dispatch],
-  } = useContext(CryptoTableContext);
+  } = useContext(context);
 
   const selectedStyles = "bg-secondary text-on-secondary";
   const handleLayoutChange = (presetName: "All" | "Custom" | "Compact") => {
@@ -22,6 +28,8 @@ const TableLayouts = ({
         updateType: "DEFAULTS",
         presetName,
         tableColumnState,
+        customHeadingKeys,
+        tableHeadings,
       },
     });
   };

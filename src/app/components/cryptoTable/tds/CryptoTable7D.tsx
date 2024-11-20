@@ -1,5 +1,5 @@
 import Percentage from "@/components/Percentage";
-import { DynamicTDProps } from "@/data/table";
+import { DynamicTDProps } from "@/data/table/cryptoTable";
 
 const CryptoTable7D = ({ coin }: DynamicTDProps) => {
   return (

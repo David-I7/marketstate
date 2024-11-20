@@ -23,7 +23,6 @@ export default function TablePagination({
 
   //If a category is selected do not do pagination
   const totalPages = Math.ceil(totalResults / PER_PAGE);
-  console.log(totalPages, "hello");
 
   const handleConfirmedSelection = (perPage: number, category: string) => {
     if (PER_PAGE === perPage) return;

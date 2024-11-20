@@ -261,6 +261,11 @@ table {
   cursor: pointer;
 }
 
+.crypto-table th:nth-child(1),
+.crypto-table td:nth-child(1) {
+  padding: 0;
+}
+
 @media (min-width: 640px) {
   .crypto-table td:not(:nth-child(1), :nth-child(2), :nth-child(3)) {
     padding: 8px 12px;
@@ -364,7 +369,6 @@ td:nth-child(1) {
   left: 0;
   z-index: 10;
   max-width: 0;
-  padding: 0;
 }
 
 .shadow-right {

@@ -1,22 +1,24 @@
-import React, { Context, useContext, useState } from "react";
+import React, { Context, useCallback, useContext, useState } from "react";
 import Switch from "@/components/buttons/Switch";
-import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
+import { CRYPTO_TABLE_HEADINGS } from "@/data/table/cryptoTable";
 import DropDown from "@/components/buttons/DropDown";
 import OutlineButton from "@/components/buttons/OutlineButton";
 import { MdRestartAlt } from "react-icons/md";
 import DraggableTableColumns from "./DraggableTableColumns";
-import { InitContextState } from "@/app/context/CryptoTableContext";
+import {
+  CryptoCompactHeadingsKeys,
+  CryptoTableContext,
+  InitContextState,
+} from "@/app/context/CryptoTableContext";
 import TableLayouts from "./TableLayouts";
 import FilledButton from "../buttons/FilledButton";
 
 type CustomizeTableFullScreenDialogProps = {
   onClickClose: () => void;
-  context: Context<InitContextState>;
 };
 
 const CustomizeTableFullScreenDialog = ({
   onClickClose,
-  context,
 }: CustomizeTableFullScreenDialogProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleMenu = () => {
@@ -27,7 +29,7 @@ const CustomizeTableFullScreenDialog = ({
   const {
     localStorage: [tableColumnState, setTableColumnState],
     reducer: [state, dispatch],
-  } = useContext(context);
+  } = useContext(CryptoTableContext);
   const handleSwitchClick = (headingName: string, checked?: boolean) => {
     if (checked)
       dispatch({
@@ -44,6 +46,13 @@ const CustomizeTableFullScreenDialog = ({
       });
     }
   };
+
+  const handleDelete = useCallback((headingName: string) => {
+    dispatch({
+      type: "UPDATE_VIRTUAL",
+      payload: { updateType: "DELETE", headingName },
+    });
+  }, []);
 
   return (
     <div className="p-3 md:px-6 md:overflow-y-auto md:h-full">
@@ -66,7 +75,13 @@ const CustomizeTableFullScreenDialog = ({
           }}
           label={state.virtualState.currentLayout}
         >
-          <TableLayouts id={menuId} onClickClose={toggleMenu} />
+          <TableLayouts
+            customHeadingKeys={CryptoCompactHeadingsKeys}
+            tableHeadings={CRYPTO_TABLE_HEADINGS}
+            context={CryptoTableContext}
+            id={menuId}
+            onClickClose={toggleMenu}
+          />
         </DropDown>
         <OutlineButton
           style={{
@@ -94,7 +109,12 @@ const CustomizeTableFullScreenDialog = ({
           }}
         />
       </div>
-      <DraggableTableColumns />
+      <DraggableTableColumns
+        FixedColKeys={Object.keys(CRYPTO_TABLE_HEADINGS).slice(2, 4)}
+        tableHeadings={CRYPTO_TABLE_HEADINGS}
+        context={CryptoTableContext}
+        handleDelete={handleDelete}
+      />
       <div className=" flex flex-col sm:flex-row mt-6">
         <div className="flex flex-col gap-3 border-b border-b-outline-varient pb-3 sm:pb-0 sm:pr-3 sm:border-r sm:border-b-0 sm:border-r-outline-varient sm:flex-1">
           <span className="font-body-s text-on-surface-body-varient-low">
@@ -206,7 +226,11 @@ const CustomizeTableFullScreenDialog = ({
                   : state.virtualState.currentLayout === "Compact"
                   ? "COMPACT"
                   : "CUSTOM",
-              payload: { setTableColumnState },
+              payload: {
+                setTableColumnState,
+                tableHeadings: CRYPTO_TABLE_HEADINGS,
+                customHeadingKeys: CryptoCompactHeadingsKeys,
+              },
             });
             onClickClose();
           }}

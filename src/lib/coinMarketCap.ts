@@ -191,13 +191,13 @@ export async function getPaginatedExchangeData(
   let paginatedExchangeData: PaginatedExchangeData[] = [];
   const totalResults = Object.keys(exchangeData.data).length;
   const start = page * perPage - perPage;
-  const end = totalResults;
+  const end = page * perPage < totalResults ? page * perPage : totalResults;
   //assuming perPage and page are validated
   for (let i = start; i < end; i++) {
     const exchange = exchangeData.data[exchangeIds[i]];
     const mutatedExchange: PaginatedExchangeData = {
       ...exchange,
-      exchangeRank: i + 1,
+      exchange_rank: i + 1,
     };
     paginatedExchangeData.push(mutatedExchange);
   }
@@ -206,5 +206,5 @@ export async function getPaginatedExchangeData(
 }
 
 export type PaginatedExchangeData = RelevantExhangeData["data"][string] & {
-  exchangeRank: number;
+  exchange_rank: number;
 };

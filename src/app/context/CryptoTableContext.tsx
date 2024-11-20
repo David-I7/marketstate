@@ -7,7 +7,7 @@ import {
   useContext,
   useReducer,
 } from "react";
-import { CRYPTO_TABLE_HEADINGS } from "@/data/table";
+import { CRYPTO_TABLE_HEADINGS } from "@/data/table/cryptoTable";
 import { WindowContext } from "@/context/WindowContext";
 import useLocalStorage from "@/hooks/useLocalStorage";
 
@@ -23,12 +23,12 @@ export type ReducerState = {
 
 export type LocalStorageState = TableColumnState;
 
-const initLocalStoarageState: LocalStorageState = {
+export const initLocalStoarageState: LocalStorageState = {
   currentPreset: "ALL",
   customOrder: [],
 };
 
-const initReducerState: ReducerState = {
+export const initReducerState: ReducerState = {
   totalMetrics: Object.keys(CRYPTO_TABLE_HEADINGS).length - 4,
   initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(4),
   virtualState: {
@@ -46,14 +46,14 @@ export type InitContextState = {
   reducer: [ReducerState, DispatchCustomize];
 };
 
-const dispatchReducer: DispatchCustomize = () => {};
-const dispatchLocalStorage: Dispatch<
+export const dispatchReducer: DispatchCustomize = () => {};
+export const dispatchLocalStorage: Dispatch<
   SetStateAction<LocalStorageState>
 > = () => {};
 
 export type DispatchCustomize = Dispatch<ACTIONS>;
 
-const InitContext = {
+export const InitContext = {
   localStorage: [initLocalStoarageState, dispatchLocalStorage],
   reducer: [initReducerState, dispatchReducer],
 } as InitContextState;
@@ -64,9 +64,11 @@ type CryptoTableProviderProps = {
   children: ReactNode;
 };
 
-function getInitialState(
+export function getInitialState(
   actionName: ActionNames,
-  customOrder: string[]
+  customOrder: string[],
+  customHeadingKeys: string[],
+  tableHeadings: { [index: string]: string }
 ): ReducerState {
   const START = 4;
 
@@ -83,20 +85,12 @@ function getInitialState(
     return {
       virtualState: {
         currentLayout: "Compact",
-        selectedMetrics: [
-          CRYPTO_TABLE_HEADINGS["24H%"],
-          CRYPTO_TABLE_HEADINGS.MARKETCAP,
-          CRYPTO_TABLE_HEADINGS.LAST_7_DAYS,
-        ],
+        selectedMetrics: customHeadingKeys.map((key) => tableHeadings[key]),
       },
       initialLayout,
       totalMetrics,
 
-      initialMetrics: [
-        CRYPTO_TABLE_HEADINGS["24H%"],
-        CRYPTO_TABLE_HEADINGS.MARKETCAP,
-        CRYPTO_TABLE_HEADINGS.LAST_7_DAYS,
-      ],
+      initialMetrics: customHeadingKeys.map((key) => tableHeadings[key]),
     };
   }
 
@@ -104,11 +98,11 @@ function getInitialState(
     return {
       virtualState: {
         currentLayout: "All",
-        selectedMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+        selectedMetrics: Object.values(tableHeadings).slice(START),
       },
       initialLayout,
       totalMetrics,
-      initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+      initialMetrics: Object.values(tableHeadings).slice(START),
     };
   }
 
@@ -122,10 +116,12 @@ function getInitialState(
     initialMetrics: customOrder,
   };
 }
-function createNewState(
+export function createNewState(
   state: ReducerState,
   actionName: ActionNames,
-  setTableColumnState: Dispatch<SetStateAction<TableColumnState>>
+  setTableColumnState: Dispatch<SetStateAction<TableColumnState>>,
+  customHeadingKeys: string[],
+  tableHeadings: { [index: string]: string }
 ): ReducerState {
   const START = 4;
 
@@ -138,19 +134,11 @@ function createNewState(
     return {
       virtualState: {
         currentLayout: "Compact",
-        selectedMetrics: [
-          CRYPTO_TABLE_HEADINGS["24H%"],
-          CRYPTO_TABLE_HEADINGS.MARKETCAP,
-          CRYPTO_TABLE_HEADINGS.LAST_7_DAYS,
-        ],
+        selectedMetrics: customHeadingKeys.map((key) => tableHeadings[key]),
       },
       initialLayout: "Compact",
       totalMetrics: state.totalMetrics,
-      initialMetrics: [
-        CRYPTO_TABLE_HEADINGS["24H%"],
-        CRYPTO_TABLE_HEADINGS.MARKETCAP,
-        CRYPTO_TABLE_HEADINGS.LAST_7_DAYS,
-      ],
+      initialMetrics: customHeadingKeys.map((key) => tableHeadings[key]),
     };
   } else if (actionName === "ALL") {
     setTableColumnState((prev) => ({
@@ -161,11 +149,11 @@ function createNewState(
     return {
       virtualState: {
         currentLayout: "All",
-        selectedMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+        selectedMetrics: Object.values(tableHeadings).slice(START),
       },
       initialLayout: "All",
       totalMetrics: state.totalMetrics,
-      initialMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+      initialMetrics: Object.values(tableHeadings).slice(START),
     };
   }
 
@@ -184,10 +172,12 @@ function createNewState(
     initialMetrics: state.virtualState.selectedMetrics,
   };
 }
-function getDefaultState(
+export function getDefaultState(
   state: ReducerState,
   presetName: "All" | "Compact" | "Custom",
-  tableColumnState: TableColumnState
+  tableColumnState: TableColumnState,
+  customHeadingKeys: string[],
+  tableHeadings: { [index: string]: string }
 ): ReducerState {
   const START = 4;
 
@@ -195,7 +185,7 @@ function getDefaultState(
     return {
       virtualState: {
         currentLayout: "All",
-        selectedMetrics: Object.values(CRYPTO_TABLE_HEADINGS).slice(START),
+        selectedMetrics: Object.values(tableHeadings).slice(START),
       },
       initialLayout: state.initialLayout,
       totalMetrics: state.totalMetrics,
@@ -205,11 +195,7 @@ function getDefaultState(
     return {
       virtualState: {
         currentLayout: "Compact",
-        selectedMetrics: [
-          CRYPTO_TABLE_HEADINGS["24H%"],
-          CRYPTO_TABLE_HEADINGS.MARKETCAP,
-          CRYPTO_TABLE_HEADINGS.LAST_7_DAYS,
-        ],
+        selectedMetrics: customHeadingKeys.map((key) => tableHeadings[key]),
       },
       initialLayout: state.initialLayout,
       totalMetrics: state.totalMetrics,
@@ -228,21 +214,23 @@ function getDefaultState(
   };
 }
 
-type ACTIONS = {
+export type ACTIONS = {
   type: ActionNames;
   payload?: Payload;
 };
 
-type Payload = {
+export type Payload = {
   headingName?: string;
   updateType?: "ADD" | "DELETE" | "RESET" | "DEFAULTS" | "ORDER";
   presetName?: "All" | "Compact" | "Custom";
   newHeadingOrder?: string[];
   setTableColumnState?: Dispatch<SetStateAction<TableColumnState>>;
   tableColumnState?: TableColumnState;
+  customHeadingKeys?: string[];
+  tableHeadings?: { [index: string]: string };
 };
 
-type ActionNames = "ALL" | "COMPACT" | "UPDATE_VIRTUAL" | "CUSTOM";
+export type ActionNames = "ALL" | "COMPACT" | "UPDATE_VIRTUAL" | "CUSTOM";
 
 export const ACTION_NAMES = {
   COLUMNS_ALL: "ALL" as const,
@@ -251,27 +239,39 @@ export const ACTION_NAMES = {
   UPDATE: "UPDATE_VIRTUAL" as const,
 };
 
-function reducer(state: ReducerState, action: ACTIONS) {
+export const CryptoCompactHeadingsKeys: string[] = [
+  "24H%",
+  "MARKETCAP",
+  "LAST_7_DAYS",
+];
+
+export function reducer(state: ReducerState, action: ACTIONS) {
   switch (action.type) {
     case ACTION_NAMES.COLUMNS_ALL: {
       return createNewState(
         state,
         ACTION_NAMES.COLUMNS_ALL,
-        action.payload!.setTableColumnState!
+        action.payload!.setTableColumnState!,
+        action.payload?.customHeadingKeys!,
+        action.payload?.tableHeadings!
       );
     }
     case ACTION_NAMES.COLUMNS_COMPACT: {
       return createNewState(
         state,
         ACTION_NAMES.COLUMNS_COMPACT,
-        action.payload!.setTableColumnState!
+        action.payload!.setTableColumnState!,
+        action.payload?.customHeadingKeys!,
+        action.payload?.tableHeadings!
       );
     }
     case ACTION_NAMES.COLUMNS_CUSTOM: {
       return createNewState(
         state,
         ACTION_NAMES.COLUMNS_CUSTOM,
-        action.payload!.setTableColumnState!
+        action.payload!.setTableColumnState!,
+        action.payload?.customHeadingKeys!,
+        action.payload?.tableHeadings!
       );
     }
     case ACTION_NAMES.UPDATE: {
@@ -321,7 +321,9 @@ function reducer(state: ReducerState, action: ACTIONS) {
           return getDefaultState(
             state,
             action.payload.presetName!,
-            action.payload.tableColumnState!
+            action.payload.tableColumnState!,
+            action.payload?.customHeadingKeys!,
+            action.payload?.tableHeadings!
           );
         }
         case "ORDER": {
@@ -342,7 +344,7 @@ function reducer(state: ReducerState, action: ACTIONS) {
   }
 }
 
-type TableColumnState = {
+export type TableColumnState = {
   customOrder: string[];
   currentPreset: "ALL" | "CUSTOM" | "COMPACT";
 };
@@ -352,14 +354,19 @@ const useCryptoTableContext = () => {
   const initialDeviceSize =
     size === 640 ? ACTION_NAMES.COLUMNS_COMPACT : ACTION_NAMES.COLUMNS_ALL;
   const [tableColumnState, setTableColumnState] = useLocalStorage(
-    "custom_table",
+    "custom_crypto_table",
     { customOrder: [], currentPreset: initialDeviceSize } as TableColumnState
   );
   const initialPreset = tableColumnState.currentPreset;
 
   const [state, dispatch] = useReducer(
     reducer,
-    getInitialState(initialPreset, tableColumnState.customOrder)
+    getInitialState(
+      initialPreset,
+      tableColumnState.customOrder,
+      CryptoCompactHeadingsKeys,
+      CRYPTO_TABLE_HEADINGS
+    )
   );
 
   return {

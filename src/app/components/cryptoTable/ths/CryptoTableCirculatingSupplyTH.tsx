@@ -1,4 +1,4 @@
-import { DynamicTHProps } from "@/data/table";
+import { DynamicTHProps } from "@/data/table/cryptoTable";
 import React from "react";
 
 const CryptoTableCirculatingSupplyTH = ({

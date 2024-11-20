@@ -23,7 +23,6 @@ const PaginationOrder = ({
 
   const backIndex = page - 1;
   const nextIndex = page + 1;
-  console.log(page, NEXT_PAGE, page + 1, totalPages, totalPages);
 
   const PaginationOrder: React.ReactNode[] = [];
 

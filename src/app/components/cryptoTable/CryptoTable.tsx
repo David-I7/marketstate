@@ -11,10 +11,11 @@ import {
   lazy,
   Suspense,
   useContext,
+  useEffect,
 } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
-import { TableTHLookup } from "@/data/table";
+import { TableTHLookup } from "@/data/table/cryptoTable";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
 import { HomeContext } from "@/context/HomeContext";
@@ -34,7 +35,6 @@ type SortOrder = {
 };
 
 const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
-  const [coins, setCoins] = useState(data);
   const [sortOrder, setSortOrder] = useState<SortOrder>({
     field: "market_cap_rank",
     order: "asc",
@@ -48,12 +48,19 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   const { coinIds } = useContext(HomeContext);
 
   const tableRef = useRef<HTMLTableElement>(null);
-  const tableHeadRef = useRef<HTMLTableSectionElement>(null);
+  //const tableHeadRef = useRef<HTMLTableSectionElement>(null);
 
   const router = useRouter();
   const handleNavClick = (coinID: string) => {
     router.push(`/currencies/${coinID}`);
   };
+
+  useEffect(() => {
+    setSortOrder({
+      field: "market_cap_rank",
+      order: "asc" as const,
+    });
+  }, [data]);
 
   useLayoutEffect(() => {
     const tableParent = tableRef.current!.parentElement!;
@@ -119,17 +126,17 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     }
   };
 
-  const handleClick = (field: keyof (typeof coins)[0]) => {
+  const handleClick = (field: keyof (typeof data)[0]) => {
     if (sortOrder.field === field) {
       if (sortOrder.order === "asc") {
-        setCoins([...shellSort(data, field, "desc")]);
+        shellSort(data, field, "desc");
         setSortOrder({ field: field, order: "desc" });
       } else {
-        setCoins([...shellSort(data, field, "asc")]);
+        shellSort(data, field, "asc");
         setSortOrder({ field: field, order: "asc" });
       }
     } else if (sortOrder.field !== field) {
-      setCoins([...shellSort(data, field, "desc")]);
+      shellSort(data, field, "desc");
       setSortOrder({ field: field, order: "desc" });
     }
   };
@@ -165,10 +172,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
               <col key={`dynamic_col_${metric}`} />
             ))}
           </colgroup>
-          <thead
-            ref={tableHeadRef}
-            className="top-0 bg-surface-container-lowest z-[11]"
-          >
+          <thead className="top-0 bg-surface-container-lowest z-[11]">
             <tr className="">
               <th className=""></th>
               <th

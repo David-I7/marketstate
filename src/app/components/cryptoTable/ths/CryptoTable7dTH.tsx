@@ -1,5 +1,5 @@
 import SortArrow from "@/components/SortArrow";
-import { DynamicTHProps } from "@/data/table";
+import { DynamicTHProps } from "@/data/table/cryptoTable";
 import React from "react";
 
 const CryptoTable7dTH = ({ handleClick, sortOrder }: DynamicTHProps) => {

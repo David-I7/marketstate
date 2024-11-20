@@ -1,6 +1,6 @@
 import ProgressBar from "@/components/ProgressBar";
 import React from "react";
-import { DynamicTDProps } from "@/data/table";
+import { DynamicTDProps } from "@/data/table/cryptoTable";
 
 const CryptoTableCirculatingSupply = ({
   coin,

@@ -4,7 +4,7 @@ import {
   toNativeCurrencyCompact,
 } from "@/utils/numbers";
 import React from "react";
-import { DynamicTDProps } from "@/data/table";
+import { DynamicTDProps } from "@/data/table/cryptoTable";
 
 const CryptoTableVolume = ({ coin, inRangeLarge }: DynamicTDProps) => {
   return (

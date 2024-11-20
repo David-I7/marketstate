@@ -1,7 +1,7 @@
 import { formatCurrency } from "@/utils/numbers";
 import AddToWatchlist from "@/components/buttons/AddToWatchlist";
 import { CoinIds, RelevantCoinListDataType } from "@/lib/coinGecko";
-import { TableTDLookup } from "@/data/table";
+import { TableTDLookup } from "@/data/table/cryptoTable";
 import { MouseEvent, useContext } from "react";
 import { HomeContext } from "@/context/HomeContext";
 
