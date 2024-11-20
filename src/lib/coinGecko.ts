@@ -269,3 +269,11 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
 
   return { data, error };
 }
+<<<<<<< HEAD
+=======
+
+export type SearchResultsHome = (
+  | Pick<RelevantTrendingData, "coins">
+  | RelevantCoinListDataType
+)[];
+>>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
