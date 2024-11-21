@@ -129,10 +129,7 @@ const FilterChipBar = ({
                   heading={"Customize Table"}
                   onClickClose={toggleState}
                 >
-                  <CustomizeTableFullScreenDialog
-                    context={CryptoTableContext}
-                    onClickClose={toggleState}
-                  />
+                  <CustomizeTableFullScreenDialog onClickClose={toggleState} />
                 </FullScreenDialog>
               </SmallSizeWrapper>
             </Suspense>
@@ -150,8 +147,8 @@ const FilterChipBar = ({
                     height: "100%",
                   }}
                 >
-                  {/* Margin causes blurry text for some reason */}
-                  <div className="h-full overflow-hidden rounded-[32px] p-6">
+                  {/* Multiple border-radius causes blurry text for some reason */}
+                  <div className="h-full overflow-hidden p-6">
                     <div className="flex bg-surface-container-lowest h-full flex-col overflow-hidden rounded-[32px]">
                       <header className="relative font-semibold font-display text-on-surface-heading text-xl flex justify-center items-center h-12 border-b border-b-outline-varient bg-surface-container-lowest">
                         <div className="absolute right-3">
@@ -166,7 +163,6 @@ const FilterChipBar = ({
                       </header>
 
                       <CustomizeTableFullScreenDialog
-                        context={CryptoTableContext}
                         onClickClose={toggleState}
                       />
                     </div>

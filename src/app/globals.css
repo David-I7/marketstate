@@ -562,3 +562,9 @@ footer::before {
     transform: scaleY(0);
   }
 }
+
+.legible-text {
+  backface-visibility: hidden;
+  /* text-rendering: optimizeLegibility; */
+  /* -webkit-font-smoothing: antialiased; */
+}
