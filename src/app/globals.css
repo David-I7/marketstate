@@ -80,6 +80,9 @@ img {
   --color-text-secondary: #333;
   --color-text-price-increasing: #328016;
   --color-text-price-decresing: #bf2246;
+  --color-gold: #ffd700;
+  --color-silver: #c0c0c0;
+  --color-bronze: #ce8946;
 
   /* STATES */
   --color-state-hover: rgba(0, 0, 0, 0.15);
@@ -567,4 +570,44 @@ footer::before {
   backface-visibility: hidden;
   /* text-rendering: optimizeLegibility; */
   /* -webkit-font-smoothing: antialiased; */
+}
+
+.darken-image {
+  position: relative;
+}
+
+.darken-image::after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0),
+    80%,
+    rgba(0, 0, 0, 0.38)
+  );
+}
+
+.main-container {
+  container-type: inline-size;
+  container-name: main;
+}
+
+@container main (min-width:1280px) {
+  .main-max {
+    padding: 0px;
+    background-color: red;
+  }
+}
+@container main (min-width:1024px) {
+  .main-max {
+    padding-inline: 24px;
+  }
+}
+@container main (min-width:0px) {
+  .main-max {
+    padding-inline: 12px;
+  }
 }

@@ -8,7 +8,7 @@ export default function TopLevelNavigationLayout({
 }) {
   return (
     <div className="md:ml-20">
-      <main className="mt-32 mx-auto max-w-[1280px]">
+      <main className="main-container mt-32 mx-auto max-w-[1280px]">
         <Suspense fallback={"Loading..."}>
           <GlobalMetadata />
         </Suspense>

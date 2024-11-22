@@ -91,6 +91,13 @@ const currencyToCountryMap: { [key: string]: string } = {
   TOP: "TO", // Tongan Paʻanga
   SBD: "SB", // Solomon Islands Dollar
   KMF: "KM", // Comorian Franc
+  KZT: "KZ",
+  PEN: "PE",
+  UYU: "UY",
+  CRC: "CR",
+  DOP: "DO",
+  NAD: "NA",
+  UZS: "UZ",
 };
 
 export default currencyToCountryMap;

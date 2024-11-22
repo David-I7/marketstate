@@ -145,6 +145,7 @@ const FilterChipBar = ({
                     maxHeight: "600px",
                     width: "100%",
                     height: "100%",
+                    padding: 0,
                   }}
                 >
                   {/* Multiple border-radius causes blurry text for some reason */}

@@ -50,7 +50,7 @@ const FiatsInfo = ({
               key={`${fiat}_${index}`}
             >
               <div className="h-6 w-6 bg-surface-container-low rounded-full">
-                {currencyToCountryMap[fiat.replace(/\s/, "")] ? (
+                {currencyToCountryMap[fiat.replace(/\s*/, "")] ? (
                   <ReactCountryFlag
                     style={{ minHeight: "100%", minWidth: "100%" }}
                     className="rounded-full object-cover"

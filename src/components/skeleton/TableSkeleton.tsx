@@ -1,17 +1,26 @@
 import { ReactNode } from "react";
 
-const TableSkeleton = ({ perPage }: { perPage: number }) => {
+const TableSkeleton = ({
+  perPage,
+  favorites = true,
+}: {
+  perPage: number;
+  favorites?: boolean;
+}) => {
   const TableSkeletonRows: ReactNode[] = [];
 
   for (let i = 0; i < perPage; i++) {
-    TableSkeletonRows.push(<TableSkeletonRow key={`skeleton_row_${i}`} />);
+    TableSkeletonRows.push(
+      <TableSkeletonRow favorites={favorites} key={`skeleton_row_${i}`} />
+    );
   }
 
   return (
     <div className="overflow-x-auto max-w-full mx-3 lg:mx-6">
       <table className={`skeleton-table`}>
         <colgroup>
-          <col className="min-w-10 min-h-10" />
+          {favorites && <col className="min-w-10 min-h-10" />}
+
           <col className="min-w-10 min-h-10" />
           <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px] min-h-10" />
           <col className="min-w-28 min-h-10" />
@@ -25,9 +34,12 @@ const TableSkeleton = ({ perPage }: { perPage: number }) => {
         </colgroup>
         <thead>
           <tr className="">
-            <th>
-              <div className="h-8  flex items-center"></div>
-            </th>
+            {favorites && (
+              <th>
+                <div className="h-8  flex items-center"></div>
+              </th>
+            )}
+
             <th>
               <div className="h-8  flex items-center"></div>
             </th>
@@ -65,12 +77,15 @@ const TableSkeleton = ({ perPage }: { perPage: number }) => {
 
 export default TableSkeleton;
 
-function TableSkeletonRow() {
+function TableSkeletonRow({ favorites }: { favorites: boolean }) {
   return (
     <tr>
-      <td>
-        <div className="flex items-center h-10 lg:h-[72px]"></div>
-      </td>
+      {favorites && (
+        <td>
+          <div className="flex items-center h-10 lg:h-[72px]"></div>
+        </td>
+      )}
+
       <td>
         <div className="h-10 lg:h-[72px]  flex items-center "></div>
       </td>

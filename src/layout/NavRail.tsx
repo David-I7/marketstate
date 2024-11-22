@@ -1,11 +1,10 @@
 "use client";
 import Link from "next/link";
 import {
-  MdOutlineHome,
   MdStar,
   MdOutlineCurrencyExchange,
   MdStarOutline,
-  MdHome,
+  MdHomeFilled,
 } from "react-icons/md";
 import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
@@ -13,6 +12,7 @@ import Nfts from "@/components/icons/Nfts";
 import NFTsOutlined from "@/components/icons/NFTsOutlined";
 import { usePathname } from "next/navigation";
 import LINKS from "@/data/links";
+import OutlineHome from "@/components/icons/OutlineHome";
 
 const NavRail = () => {
   const currentPath = usePathname();
@@ -31,11 +31,7 @@ const NavRail = () => {
             }
              cursor-pointer hover:brightness-85 w-[72px] h-[72px] flex flex-col justify-center rounded-xl items-center gap-1`}
           >
-            {selectedIndex === 0 ? (
-              <MdHome size={24} />
-            ) : (
-              <MdOutlineHome size={24} />
-            )}
+            {selectedIndex === 0 ? <MdHomeFilled size={24} /> : <OutlineHome />}
             Home
           </Link>
         </li>

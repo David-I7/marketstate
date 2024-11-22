@@ -32,6 +32,7 @@ const FiatsInfoDialog = ({
         height: "100%",
         maxHeight: "700px",
         maxWidth: "500px",
+        padding: "24px",
       }}
       id={id}
       toggleDialog={onClickClose}
@@ -67,7 +68,7 @@ const FiatsInfoDialog = ({
                 key={`${fiat}_${index}`}
               >
                 <div className="h-6 w-6 bg-surface-container-low rounded-full">
-                  {currencyToCountryMap[fiat.replace(/\s/, "")] ? (
+                  {currencyToCountryMap[fiat.replace(/\s*/, "")] ? (
                     <ReactCountryFlag
                       style={{ minHeight: "100%", minWidth: "100%" }}
                       className="rounded-full object-cover"

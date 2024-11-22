@@ -1,18 +1,24 @@
 "use client";
 import { PaginatedExchangeData } from "@/lib/coinMarketCap";
-import React from "react";
+import React, { useContext } from "react";
 import ExchangesFilterChipBar from "./ExchangesFilterChipBar";
 import TablePagination from "@/components/pagination/TablePagination";
 import ExchangeTableMemoWrapper from "./ExchangeTableMemoWrapper";
 import dynamic from "next/dynamic";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
+import { WindowContext } from "@/context/WindowContext";
 
 const ExchangeContextProvider = dynamic(
   () =>
     import("../../context/ExchangeTableContext").then(
       (mod) => mod.ExchangeContextProvider
     ),
-  { ssr: false, loading: () => <ContextSkeleton perPage={100} /> }
+  {
+    ssr: false,
+    loading: () => (
+      <ContextSkeleton favorites={false} chipAmount={1} perPage={100} />
+    ),
+  }
 );
 
 type ExchangeTableStateProps = {
@@ -28,6 +34,7 @@ const ExchangeTableState = ({
   perPage,
   page,
 }: ExchangeTableStateProps) => {
+  const { size } = useContext(WindowContext);
   return (
     <ExchangeContextProvider>
       <ExchangesFilterChipBar />
@@ -36,7 +43,7 @@ const ExchangeTableState = ({
         PER_PAGE={perPage}
         PAGE={page}
         totalResults={totalResults}
-        deviceTypeWidth={640}
+        deviceTypeWidth={size}
       />
     </ExchangeContextProvider>
   );
