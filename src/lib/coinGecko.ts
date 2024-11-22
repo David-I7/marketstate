@@ -1,9 +1,12 @@
+// IMPORTANT, HANDLE 429 RESPONSE. TELL USER TO WAIT OR RATE LIMIT THE USER YOURSELF
+
 import API_ENDPOINTS, { CACHE_KEYS } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import redisClient from "@/services/redisClient";
 import getOrSetCache, {
   DEFAULT_CACHE_EXPIRATION,
 } from "@/services/redisDataAccess";
+import { wait } from "@/utils/devUtlis";
 import errorBuilder from "@/utils/errorBuilder";
 import { validateCoinsRequest } from "@/utils/validation";
 
@@ -269,11 +272,136 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
 
   return { data, error };
 }
-<<<<<<< HEAD
-=======
 
-export type SearchResultsHome = (
-  | Pick<RelevantTrendingData, "coins">
-  | RelevantCoinListDataType
-)[];
->>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
+type RelevantNftIds = {
+  id: string;
+}[];
+
+export const getNFTIDs = async (): Promise<NetworkReqReturnType<string[]>> => {
+  const PAGE = "1";
+  const PER_PAGE = "7";
+  let NFTIds: RelevantNftIds | undefined;
+  let error;
+
+  const queryParams = new URLSearchParams({
+    page: PAGE,
+    per_page: PER_PAGE,
+    order: "market_cap_usd_desc",
+  }).toString();
+
+  await fetch(`${API_ENDPOINTS.nftIds}?${queryParams}`, {
+    headers: {
+      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
+    },
+  })
+    .then((res) => {
+      if (res.status >= 400)
+        throw errorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .then((res) => (NFTIds = res))
+    .catch((err) => (error = err as Error));
+
+  if (!NFTIds) return { data: undefined, error };
+
+  const idList: string[] = [];
+
+  NFTIds.map((nft) => idList.push(nft.id));
+
+  return { data: idList, error };
+};
+
+export type RelevantNFTData = {
+  id: string;
+  asset_platform_id: string;
+  name: string;
+  symbol: string;
+  image: {
+    small: string;
+  };
+  banner_image: string;
+  native_currency_symbol: string;
+  floor_price_in_usd_24h_percentage_change: number;
+  floor_price: {
+    native_currency: number;
+  };
+  market_cap: {
+    usd: number;
+  };
+  market_cap_24h_percentage_change: {
+    usd: number;
+  };
+  one_day_sales: number;
+  total_supply: number;
+  one_day_sales_24h_percentage_change: number;
+  number_of_unique_addresses: number;
+};
+
+export const getNFTData = async (
+  nftIds: string[]
+): Promise<NetworkReqReturnType<RelevantNFTData[]>> => {
+  let nftData: RelevantNFTData[] | undefined;
+  let error;
+
+  let nftPromises: Promise<RelevantNFTData>[] = [];
+
+  nftIds.map(async (id) => {
+    nftPromises.push(getNFT(id));
+    // need to wait or else will get a 429 response (Probably prevents against DDOS)
+    await wait(100);
+  });
+
+  //these are ordered already by market_cap_desc
+  try {
+    nftData = await Promise.all(nftPromises);
+  } catch (err) {
+    error = err as Error;
+  }
+
+  return { data: nftData, error };
+};
+export const getNFT = async (nftId: string): Promise<RelevantNFTData> => {
+  let nftData!: RelevantNFTData;
+  let error;
+
+  await fetch(`${API_ENDPOINTS.nftData}/${nftId}`, {
+    headers: {
+      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
+    },
+  })
+    .then((res) => {
+      if (res.status >= 400)
+        throw errorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .then((res) => (nftData = res))
+    .catch((err) => (error = err as Error));
+
+  if (!nftData) throw error; // rejects the promise
+
+  return nftData;
+};
+
+export async function getNFTDataFacade(): Promise<
+  NetworkReqReturnType<RelevantNFTData[]>
+> {
+  const { data: nftIds, error: nftIdError } = await getOrSetCache(
+    CACHE_KEYS.nftIds,
+    getNFTIDs
+  );
+
+  if (nftIdError) return { data: undefined, error: nftIdError };
+
+  const { data: nftData, error: nftDataError } = await getOrSetCache(
+    CACHE_KEYS.nftData,
+    () => getNFTData(nftIds!)
+  );
+
+  if (nftDataError) return { data: undefined, error: nftDataError };
+
+  return { data: nftData, error: undefined };
+}

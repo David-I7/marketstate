@@ -1,16 +1,7 @@
-"use client";
 import { DynamicTDProps } from "@/data/table/exchangeTable";
-import InfoModal from "@/components/InfoModal";
-import { useState } from "react";
-import FiatsInfo from "../FiatsInfo";
+import FiatsInfoState from "../FiatsInfo/FiatsInfoState";
 
 const ExchangeTableSupportedFiats = ({ exchange }: DynamicTDProps) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const toggleVisibility = () => {
-    setIsOpen(!isOpen);
-  };
-  const id = `fiats_supported_by_${exchange.name}`;
-
   return (
     <td>
       <div className="flex items-center justify-start">
@@ -21,19 +12,7 @@ const ExchangeTableSupportedFiats = ({ exchange }: DynamicTDProps) => {
             </div>
             <div className="font-body-xs text-on-surface-body-varient-lowest mt-1 flex items-center gap-1">
               + {exchange.fiats.length - 3} more{" "}
-              <InfoModal
-                size={16}
-                id={id}
-                isOpen={isOpen}
-                toggleVisibility={toggleVisibility}
-              >
-                <FiatsInfo
-                  supportedFiats={exchange.fiats}
-                  id={id}
-                  onClickClose={toggleVisibility}
-                  heading={`${exchange.name} Supported Fiats`}
-                />
-              </InfoModal>
+              <FiatsInfoState exchange={exchange} />
             </div>
           </div>
         )}

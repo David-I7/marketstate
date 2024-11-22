@@ -6,9 +6,9 @@ const API_ENDPOINTS = {
   heatmap: `${process.env.NEXT_PUBLIC_CG_API_URL}/v1/exchange/global`,
   trending: `${process.env.NEXT_PUBLIC_CG_API_URL}/search/trending`,
   coinList: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
-  coin: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/{id}`,
+  coin: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins`,
   nftIds: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/list`,
-  nftData: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/{id}`,
+  nftData: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts`,
   categoryFilter: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
 };
 
@@ -25,7 +25,8 @@ export const CACHE_KEYS = {
   exchangeData: "EXCHANGE_DATA",
   heatmap: "HEATMAP",
   coinList: "COINLIST",
-  nfts: "NFTS",
+  nftData: "NFT_DATA",
+  nftIds: "NFT_IDS",
   search: "SEARCH",
   trending: "TRENDING",
   coinIds: "COIN_IDS",
@@ -44,4 +45,11 @@ export const CRYPTO_CATEGORIES = {
   } as Category,
   "Proof of Stake": { id: "proof-of-stake-pos" } as Category,
   "Proof of Work": { id: "proof-of-work-pow" } as Category,
+};
+
+export const nftChainsMap = {
+  ethereum: "",
+  bitcoin: "",
+  solana: "",
+  matic: "",
 };

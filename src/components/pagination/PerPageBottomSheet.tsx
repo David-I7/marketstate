@@ -18,6 +18,7 @@ const PerPageBottomSheet = ({
   size,
   handleConfirmedSelection,
 }: PerPageBottomSheetProps) => {
+  console.log(size);
   const initialCheckedIndex = size === 640 ? 1 : size === 768 ? 2 : 3;
   const [checkedIndex, setCheckedIndex] = useState<number>(initialCheckedIndex);
 

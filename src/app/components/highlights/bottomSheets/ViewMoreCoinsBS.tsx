@@ -44,9 +44,9 @@ const ViewMoreCoins = ({ data, id, toggleDialog }: ViewMoreCoinsProps) => {
                 <Link
                   prefetch={false}
                   href={`/currencies/${coin.item.id}`}
-                  className="flex items-center justify-between gap-2  min-h-14"
+                  className="flex items-center justify-between gap-2  min-h-14 py-2"
                 >
-                  <div className="flex items-center gap-2 font-medium">
+                  <div className="flex items-center gap-2 font-medium break-all">
                     <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-full overflow-hidden flex items-center justify-center">
                       <img
                         loading="lazy"

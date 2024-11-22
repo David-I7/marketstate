@@ -57,7 +57,7 @@ function getDeviceType(UAHeader: string) {
   return deviceType;
 }
 
-export function validateExchangesRequest(
+export function validateTLNavRequest(
   page: unknown,
   perPage: unknown,
   UAHeader: string

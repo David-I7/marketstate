@@ -4,11 +4,19 @@ import TableSkeleton from "./TableSkeleton";
 
 import React from "react";
 
-const ContextSkeleton = ({ perPage }: { perPage: number }) => {
+const ContextSkeleton = ({
+  perPage,
+  chipAmount = 6,
+  favorites = true,
+}: {
+  perPage: number;
+  chipAmount?: number;
+  favorites?: boolean;
+}) => {
   return (
     <section className="mt-6">
-      <ChipSkeleton />
-      <TableSkeleton perPage={perPage} />
+      <ChipSkeleton amount={chipAmount} />
+      <TableSkeleton favorites={favorites} perPage={perPage} />
       <PaginationSkeleton />
     </section>
   );

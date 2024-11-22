@@ -2,8 +2,6 @@ import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import ErrorBuilder from "@/utils/errorBuilder";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import getOrSetCache from "@/services/redisDataAccess";
-import { validateExchangesRequest } from "@/utils/validation";
-import redisClient from "@/services/redisClient";
 
 type Status = {
   timestamp: Date;
@@ -142,7 +140,7 @@ export const getExchangeData = async (
 
   const queryParams = new URLSearchParams({
     id: exchangeIds.join(),
-    aux: "urls,logo,description,date_launched",
+    aux: "urls,logo",
   }).toString();
 
   await fetch(`${API_ENDPOINTS.exchangeData}?${queryParams}`, {

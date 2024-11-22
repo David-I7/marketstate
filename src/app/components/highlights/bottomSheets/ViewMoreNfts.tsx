@@ -40,7 +40,7 @@ const ViewMoreNfts = ({ data, id, toggleDialog }: ViewMoreNftsProps) => {
                 key={`view_more_${NFT.id}`}
                 className="flex items-center justify-between gap-2 border-b border-outline-varient py-2 last:border-b-0  min-h-14"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 font-medium break-word">
                   <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-lg overflow-hidden flex items-center justify-center">
                     <img
                       loading="lazy"
@@ -55,8 +55,9 @@ const ViewMoreNfts = ({ data, id, toggleDialog }: ViewMoreNftsProps) => {
                 <div className="flex items-center gap-2">
                   {formatCurrency(
                     NFT.floor_price_in_native_currency,
-                    NFT.symbol
+                    NFT.native_currency_symbol.toUpperCase()
                   )}
+
                   <div className="w-[66px] flex justify-end">
                     {NFT.floor_price_24h_percentage_change >= 100 ? (
                       <Percentage

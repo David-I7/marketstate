@@ -79,7 +79,7 @@ export function getInitialState(
       ? "Compact"
       : "Custom";
 
-  const totalMetrics = Object.values(CRYPTO_TABLE_HEADINGS).length - 4;
+  const totalMetrics = Object.values(tableHeadings).length - 4;
 
   if (actionName === "COMPACT") {
     return {
