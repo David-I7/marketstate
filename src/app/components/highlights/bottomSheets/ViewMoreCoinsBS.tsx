@@ -46,7 +46,7 @@ const ViewMoreCoins = ({ data, id, toggleDialog }: ViewMoreCoinsProps) => {
                   href={`/currencies/${coin.item.id}`}
                   className="flex items-center justify-between gap-2  min-h-14 py-2"
                 >
-                  <div className="flex items-center gap-2 font-medium break-all">
+                  <div className="flex items-center gap-2 break-all">
                     <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-full overflow-hidden flex items-center justify-center">
                       <img
                         loading="lazy"
@@ -56,7 +56,12 @@ const ViewMoreCoins = ({ data, id, toggleDialog }: ViewMoreCoinsProps) => {
                         alt="Logo"
                       />
                     </div>
-                    {coin.item.name}
+                    <div className="flex flex-col md:flex-row md:gap-2 leading-5 font-medium">
+                      {coin.item.name}
+                      <div className="font-body-xs font-normal text-on-surface-body-varient-lowest">
+                        {coin.item.symbol}
+                      </div>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2">
                     {formatCurrency(coin.item.data.price)}

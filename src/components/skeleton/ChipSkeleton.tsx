@@ -13,7 +13,7 @@ const ChipSkeleton = ({ amount = 6 }: { amount?: number }) => {
   }
 
   return (
-    <div className="flex gap-2 overflow-hidden mb-3 relative ml-3 lg:ml-6">
+    <div className="flex gap-2 overflow-hidden mb-3 relative ml-3 md:ml-6 [@media(min-width:1416px)]:ml-0">
       {chips}
     </div>
   );

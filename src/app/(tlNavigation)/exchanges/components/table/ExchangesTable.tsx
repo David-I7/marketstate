@@ -102,7 +102,7 @@ const ExchangesTable = React.memo(
               .forEach((element) => element.classList.add("hidden"));
           }
         }}
-        className="overflow-x-auto max-w-full mx-3 lg:mx-6"
+        className="overflow-x-auto max-w-full mx-3 md:mx-6 [@media(min-width:1416px)]:mx-0"
       >
         <table
           ref={tableRef}
