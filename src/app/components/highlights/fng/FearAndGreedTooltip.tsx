@@ -22,7 +22,6 @@ const FearAndGreedTooltip = ({ id }: FearAndGreedTooltipProps) => {
         window.innerWidth,
         window.innerHeight
       );
-      console.log(inset, toolTipPostion);
 
       tooltipRefCurrent.style.inset = inset;
     };
@@ -91,7 +90,7 @@ function getTooltipPostion(
 
   if (toolTipOverflow <= 0) convertToInset(defaultPosition);
 
-  const CURRENT_OFFSET = windowInnerWidth < 1024 ? SMALL_OFFSET : LARGE_OFFSET;
+  const CURRENT_OFFSET = windowInnerWidth < 768 ? SMALL_OFFSET : LARGE_OFFSET;
 
   const rightOverflow = getRightOverflow(
     parentPostion,

@@ -18,7 +18,7 @@ const GlobalMetadata = async () => {
 
   return (
     <section className="overflow-y-auto flex items-center h-12 md:ml-20 [@media_(min-width:980px)]:border-b [@media_(min-width:980px)]:justify-center [@media_(min-width:980px)]:h-10  border-outline-varient absolute top-14 left-0 right-0">
-      <div className="flex font-body-s gap-4 items-center flex-1 max-w-[1280px] px-3 lg:px-6 ">
+      <div className="flex font-body-s gap-4 items-center flex-1 max-w-[1280px] main-max ">
         <p>
           <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
             Coins:

@@ -17,7 +17,7 @@ const CryptoTableVolumeTH = ({ handleClick, sortOrder }: DynamicTHProps) => {
             visible={sortOrder.field === "total_volume" ? true : false}
           />
         </span>
-        Volume{`(24h)`}
+        Volume {`(24h)`}
       </div>
     </th>
   );

@@ -91,7 +91,7 @@ const FilterChipBar = ({
   };
 
   return (
-    <section className="group mb-3 overflow-hidden relative ml-3 lg:ml-6">
+    <section className="group mb-3 overflow-hidden relative ml-3 md:ml-6 [@media(min-width:1416px)]:ml-0">
       <div
         ref={prevRef}
         onClick={(e) => handlePreviousWheel(e, scrollableRef, nextRef, prevRef)}

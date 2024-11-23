@@ -15,7 +15,7 @@ const TrendingHighlights = async () => {
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
 
   return (
-    <section className="px-3 lg:px-6">
+    <section className="main-max">
       <h1 className="mb-4">Highlights</h1>
       <div className="flex flex-col gap-2 sm:flex-row">
         <DynamicHighlights res={trendingData} />

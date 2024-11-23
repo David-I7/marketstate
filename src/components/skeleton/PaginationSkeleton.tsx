@@ -3,7 +3,7 @@ import { MdChevronLeft } from "react-icons/md";
 import { MdChevronRight } from "react-icons/md";
 const PaginationSkeleton = () => {
   return (
-    <div className="flex flex-wrap [@media(min-width:340px)]:justify-between [@media(min-width:340px)]:gap-0 gap-2 justify-center lg:flex-nowrap mt-4 mx-3 lg:mx-6">
+    <div className="flex flex-wrap [@media(min-width:340px)]:justify-between [@media(min-width:340px)]:gap-0 gap-2 justify-center lg:flex-nowrap mt-4 mx-3 md:mx-6 [@media(min-width:1416px)]:mx-0">
       <div className="min-w-full pb-2 flex justify-center lg:min-w-[auto] lg:pb-0">
         <div className="inline-flex items-center gap-2">
           <div className=" min-w-8 max-h-8 min-h-8 grid place-content-center ">

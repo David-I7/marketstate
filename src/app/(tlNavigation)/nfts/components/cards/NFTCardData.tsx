@@ -14,7 +14,7 @@ const NFTCardData = async () => {
   if (error) throw error;
 
   return (
-    <section className="main-max">
+    <section className="">
       <ol className="flex justify-center gap-x-4 gap-y-8 flex-wrap">
         {data?.map((nft, index) => (
           <li key={`nft_card_${nft.id}`}>

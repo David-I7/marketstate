@@ -234,6 +234,7 @@ export type RelevantTrendingData = {
         price_change_percentage_24h: {
           usd: number;
         };
+        sparkline: string;
       };
     };
   }[];
@@ -246,6 +247,11 @@ export type RelevantTrendingData = {
     native_currency_symbol: string;
     floor_price_in_native_currency: number;
     floor_price_24h_percentage_change: number;
+    data: {
+      h24_volume: string;
+      h24_average_sale_price: string;
+      sparkline: string;
+    };
   }[];
 };
 

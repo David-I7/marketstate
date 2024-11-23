@@ -39,8 +39,9 @@ const ViewMoreCoinsDialogContent = ({
         <section className="font-body-s flex-1 px-6 py-3 overflow-y-auto">
           <div className="flex font-medium justify-between">
             Coin{" "}
-            <div className="flex gap-2">
+            <div className="flex gap-4">
               Price <div className="w-[66px]  flex justify-end">24h%</div>
+              <div className="w-[130px] text-end">Last 7 days</div>
             </div>
           </div>
           <ol>
@@ -54,9 +55,9 @@ const ViewMoreCoinsDialogContent = ({
                   <Link
                     prefetch={false}
                     href={`/currencies/${coin.item.id}`}
-                    className="flex items-center justify-between gap-2  min-h-14"
+                    className="flex items-center justify-between gap-2 min-h-14"
                   >
-                    <div className="flex items-center gap-2 font-medium">
+                    <div className="flex items-center gap-2 break-all">
                       <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-full overflow-hidden flex items-center justify-center">
                         <img
                           loading="lazy"
@@ -66,9 +67,14 @@ const ViewMoreCoinsDialogContent = ({
                           alt="Logo"
                         />
                       </div>
-                      {coin.item.name}
+                      <div className="flex flex-col md:flex-row md:gap-2 leading-5 font-medium">
+                        {coin.item.name}
+                        <div className="font-body-xs font-normal text-on-surface-body-varient-lowest">
+                          {coin.item.symbol}
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-4">
                       {formatCurrency(coin.item.data.price)}
                       <div className="max-w-[66px] w-[66px] flex justify-end overflow-hidden">
                         {coin.item.data.price_change_percentage_24h.usd >=
@@ -86,6 +92,13 @@ const ViewMoreCoinsDialogContent = ({
                             }
                           />
                         )}
+                      </div>
+                      <div>
+                        <img
+                          alt=""
+                          className="w-[130px] h-8"
+                          src={coin.item.data.sparkline}
+                        />
                       </div>
                     </div>
                   </Link>

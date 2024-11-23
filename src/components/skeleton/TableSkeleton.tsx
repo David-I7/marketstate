@@ -16,7 +16,7 @@ const TableSkeleton = ({
   }
 
   return (
-    <div className="overflow-x-auto max-w-full mx-3 lg:mx-6">
+    <div className="overflow-x-auto max-w-full mx-3 md:mx-6 [@media(min-width:1416px)]:mx-0">
       <table className={`skeleton-table`}>
         <colgroup>
           {favorites && <col className="min-w-10 min-h-10" />}

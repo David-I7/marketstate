@@ -3,8 +3,8 @@ import FullLogo from "@/components/logo/FullLogo";
 
 const Footer = () => {
   return (
-    <footer className="md:ml-20 bg-inverse-surface text-inverse-on-surface-varient flex flex-col px-3 mt-48 relative">
-      <div className="mx-auto py-3 lg:px-6 max-w-[1280px]">
+    <footer className="md:ml-20 bg-inverse-surface text-inverse-on-surface-varient flex flex-col px-3 md:px-0 mt-48 relative">
+      <div className="mx-auto py-3 md:px-6 [@media(min-width:1416px)]:px-0 max-w-[1280px]">
         <div className="mb-6 [@media(min-width:340px)]:flex-row [@media(min-width:340px)]:items-center [@media(min-width:340px)]:gap-2 flex-col flex">
           <FullLogo nameColor="text-inverse-on-surface" />
           <p className="font-body-s text-inverse-on-surface-varient">

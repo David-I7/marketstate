@@ -26,7 +26,7 @@ export default async function Exchanges({ searchParams }: Props) {
 
   return (
     <WindowProvider deviceType={deviceType}>
-      <h1 className="px-3 lg:px-6 mb-6">Spot Exchanges</h1>
+      <h1 className="main-max mb-6">Spot Exchanges</h1>
       <Suspense
         fallback={
           <ContextSkeleton
