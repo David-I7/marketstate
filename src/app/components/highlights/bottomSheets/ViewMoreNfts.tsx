@@ -40,8 +40,8 @@ const ViewMoreNfts = ({ data, id, toggleDialog }: ViewMoreNftsProps) => {
                 key={`view_more_${NFT.id}`}
                 className="flex items-center justify-between gap-2 border-b border-outline-varient py-2 last:border-b-0  min-h-14"
               >
-                <div className="flex items-center gap-2 font-medium break-word">
-                  <div className="min-h-6 max-h-6 min-w-6 max-w-6 rounded-lg overflow-hidden flex items-center justify-center">
+                <div className="flex items-center gap-2 break-all">
+                  <div className="min-h-8 max-h-8 min-w-8 max-w-8 rounded-lg overflow-hidden flex items-center justify-center">
                     <img
                       loading="lazy"
                       src={NFT.thumb}
@@ -50,7 +50,12 @@ const ViewMoreNfts = ({ data, id, toggleDialog }: ViewMoreNftsProps) => {
                       alt="Logo"
                     />
                   </div>
-                  {NFT.name}
+                  <div className="flex flex-col md:flex-row md:gap-2 leading-5 font-medium">
+                    {NFT.name}
+                    <div className="font-body-xs font-normal text-on-surface-body-varient-lowest">
+                      {NFT.symbol}
+                    </div>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   {formatCurrency(

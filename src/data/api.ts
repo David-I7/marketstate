@@ -47,9 +47,19 @@ export const CRYPTO_CATEGORIES = {
   "Proof of Work": { id: "proof-of-work-pow" } as Category,
 };
 
-export const nftChainsMap = {
-  ethereum: "",
-  bitcoin: "",
-  solana: "",
-  matic: "",
+export const nativeCurrencySymbolImageMap = {
+  ETH: "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
+  BTC: "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+  SOL: "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
+  BNB: "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
+  AVAX: "https://coin-images.coingecko.com/coins/images/12559/large/Avalanche_Circle_RedWhite_Trans.png?1696512369",
+  DOGE: "https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409",
+  SHIB: "https://coin-images.coingecko.com/coins/images/11939/large/shiba.png?1696511800",
+  ADA: "https://coin-images.coingecko.com/coins/images/975/large/cardano.png?1696502090",
+  TRX: "https://coin-images.coingecko.com/coins/images/1094/large/tron-logo.png?1696502193",
+  SUI: "https://coin-images.coingecko.com/coins/images/26375/large/sui-ocean-square.png?1727791290",
+  PEPE: "https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg?1696528776",
+  DOT: "https://coin-images.coingecko.com/coins/images/12171/large/polkadot.png?1696512008",
+  STX: "https://coin-images.coingecko.com/coins/images/2069/large/Stacks_Logo_png.png?1709979332",
+  POL: "https://coin-images.coingecko.com/coins/images/32440/large/polygon.png?1698233684",
 };

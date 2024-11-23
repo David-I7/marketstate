@@ -590,24 +590,18 @@ footer::before {
   );
 }
 
-.main-container {
-  container-type: inline-size;
-  container-name: main;
+.main-max {
+  padding-inline: 12px;
 }
 
-@container main (min-width:1280px) {
-  .main-max {
-    padding: 0px;
-    background-color: red;
-  }
-}
-@container main (min-width:1024px) {
+@media (min-width: 768px) {
   .main-max {
     padding-inline: 24px;
   }
 }
-@container main (min-width:0px) {
+
+@media (min-width: 1416px) {
   .main-max {
-    padding-inline: 12px;
+    padding: 0px;
   }
 }

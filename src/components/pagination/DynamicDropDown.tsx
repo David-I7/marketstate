@@ -41,7 +41,7 @@ const DynamicDropDown = ({
             paddingRight: "4px",
             paddingLeft: "8px",
             gap: "4px",
-            zIndex: 30,
+            zIndex: 19,
           }}
           label={perPage.toString()}
         >

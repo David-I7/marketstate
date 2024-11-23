@@ -17,18 +17,18 @@ const SnackBar = ({ message, onClose }: SnackBarProps) => {
       const windowSize = window.innerWidth;
       // 40=FAB width, 12 is its distance from the edge on sm screen, 16 is margin from it
       const FABOffset =
-        windowSize >= 1024 ? 40 + LARGEOFFSET + 16 : 40 + SMALLOFFSET + 16;
+        windowSize >= 768 ? 40 + LARGEOFFSET + 16 : 40 + SMALLOFFSET + 16;
 
       //
       const snackBarWidthTotal =
-        windowSize < 1024
+        windowSize < 768
           ? snackBarWidth + SMALLOFFSET
           : snackBarWidth + LARGEOFFSET;
       if (snackBarWidthTotal - (windowSize - FABOffset) >= 0) {
         snackBarRef.current!.style.bottom = `${FABOffset}px`;
       } else {
         snackBarRef.current!.style.bottom = `${
-          windowSize < 1024 ? SMALLOFFSET : LARGEOFFSET
+          windowSize < 768 ? SMALLOFFSET : LARGEOFFSET
         }px`;
       }
     };

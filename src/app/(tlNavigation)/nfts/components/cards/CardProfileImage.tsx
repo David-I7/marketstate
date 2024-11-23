@@ -7,7 +7,7 @@ type CardProfileImage = {
 const CardProfileImage = ({ imgSrc, alt }: CardProfileImage) => {
   return (
     <div className="bottom-0 left-2 bg-surface-container-lowest translate-y-2/4 absolute rounded-full p-[2px] grid place-content-center">
-      <div className="">
+      <div className={imgSrc ? "" : "bg-surface-container-low"}>
         <img src={imgSrc} alt={alt} className="w-16 h-16 rounded-full" />
       </div>
     </div>
