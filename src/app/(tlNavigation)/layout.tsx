@@ -1,3 +1,4 @@
+import GlobalMetadataSkeleton from "@/components/skeleton/GlobalMetadataSkeleton";
 import GlobalMetadata from "@/layout/GlobalMetadata";
 import { ReactNode, Suspense } from "react";
 
@@ -9,7 +10,7 @@ export default function TopLevelNavigationLayout({
   return (
     <div className="md:ml-20">
       <main className="main-container mt-32 mx-auto max-w-[1280px]">
-        <Suspense fallback={"Loading..."}>
+        <Suspense fallback={<GlobalMetadataSkeleton />}>
           <GlobalMetadata />
         </Suspense>
         {children}
