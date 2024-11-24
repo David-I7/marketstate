@@ -1,5 +1,4 @@
 import { getNFTDataFacade } from "@/lib/coinGecko";
-import { promiseAll } from "@/utils/devUtlis";
 import React from "react";
 import Card from "./Card";
 import CardBanner from "./CardBanner";
@@ -21,6 +20,7 @@ const NFTCardData = async () => {
             <Card>
               <CardBanner imgSrc={nft.banner_image}>
                 <CardProfileImage
+                  homePage={nft.links.homepage}
                   imgSrc={nft.image.small}
                   alt={`${nft.name} logo`}
                 />

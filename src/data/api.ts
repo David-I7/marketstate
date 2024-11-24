@@ -3,13 +3,12 @@ const API_ENDPOINTS = {
   fearAndGreed: `${process.env.NEXT_PUBLIC_ALTERNATIVE_ME_API_URL}`,
   exchangeIds: `${process.env.NEXT_PUBLIC_CMC_API_URL}/v1/exchange/map`,
   exchangeData: `${process.env.NEXT_PUBLIC_CMC_API_URL}/v1/exchange/info`,
-  heatmap: `${process.env.NEXT_PUBLIC_CG_API_URL}/v1/exchange/global`,
+  heatmap: `${process.env.NEXT_PUBLIC_CG_API_URL}/v3/global`,
   trending: `${process.env.NEXT_PUBLIC_CG_API_URL}/search/trending`,
   coinList: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
   coin: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins`,
   nftIds: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts/list`,
   nftData: `${process.env.NEXT_PUBLIC_CG_API_URL}/nfts`,
-  categoryFilter: `${process.env.NEXT_PUBLIC_CG_API_URL}/coins/markets`,
 };
 
 export default API_ENDPOINTS;

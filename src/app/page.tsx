@@ -1,12 +1,8 @@
 import { Suspense } from "react";
 import GlobalMetadata from "@/layout/GlobalMetadata";
 import TrendingHighlights from "./components/highlights/TrendingHighlights";
-import CryptoCurrencies from "./components/cryptoTable/CryptoCurrencies";
 import { headers } from "next/headers";
-import WindowProvider from "@/context/WindowContext";
-import HomeProvider from "@/context/HomeContext";
 import { validateHomeRequest } from "@/utils/validation";
-import TableSkeleton from "@/components/skeleton/TableSkeleton";
 import DynamicHomeSegment from "./components/DynamicHomeSegment";
 import GlobalMetadataSkeleton from "@/components/skeleton/GlobalMetadataSkeleton";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";

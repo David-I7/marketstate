@@ -9,6 +9,7 @@ import getOrSetCache, {
 import { wait } from "@/utils/devUtlis";
 import errorBuilder from "@/utils/errorBuilder";
 import { validateCoinsRequest } from "@/utils/validation";
+import { getGolbalMetadata } from "./coinMarketCap";
 
 export type RelevantCoinListDataType = {
   id: string;
@@ -343,6 +344,9 @@ export type RelevantNFTData = {
   total_supply: number;
   one_day_sales_24h_percentage_change: number;
   number_of_unique_addresses: number;
+  links: {
+    homepage: string;
+  };
 };
 
 export const getNFTData = async (
@@ -410,4 +414,61 @@ export async function getNFTDataFacade(): Promise<
   if (nftDataError) return { data: undefined, error: nftDataError };
 
   return { data: nftData, error: undefined };
+}
+
+export type RelevantHeatmapData = {
+  symbol: string;
+  dominance: number;
+  currentPrice?: number;
+  change_percentage_24h?: number;
+};
+
+export async function getHeatmapData(): Promise<
+  NetworkReqReturnType<RelevantHeatmapData[]>
+> {
+  const TOTAL_COINS_IN_HEATMAP = 9;
+
+  const globalMetadataPromise = getOrSetCache(
+    CACHE_KEYS.globalMetadata,
+    getGolbalMetadata
+  );
+  const coinListPromise = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
+
+  const { data: globalMetadata, error: globalMetadataError } =
+    await globalMetadataPromise;
+  if (globalMetadataError)
+    return { data: undefined, error: globalMetadataError };
+  const { data: coinList, error: coinListError } = await coinListPromise;
+  if (globalMetadataError) return { data: undefined, error: coinListError };
+
+  const heatMapData: RelevantHeatmapData[] = [];
+  const totalMarketCap = globalMetadata!.data.quote.USD.total_market_cap;
+  //Prevent unsynchronized data from globalMetadata and coinList fetch
+  const btcDominance = globalMetadata!.data.btc_dominance;
+  const ethDominance = globalMetadata!.data.eth_dominance;
+  let topNineDominance: number = 0;
+  for (let i = 0; i < TOTAL_COINS_IN_HEATMAP; i++) {
+    const dominance =
+      coinList![i].symbol === "btc"
+        ? btcDominance
+        : coinList![i].symbol === "eth"
+        ? ethDominance
+        : (coinList![i].market_cap * 100) / totalMarketCap;
+
+    topNineDominance += dominance;
+
+    heatMapData.push({
+      symbol: coinList![i].symbol,
+      dominance,
+      currentPrice: coinList![i].current_price,
+      change_percentage_24h: coinList![i].price_change_percentage_24h,
+    });
+  }
+
+  heatMapData.push({
+    symbol: "others",
+    dominance: 100 - topNineDominance,
+  });
+
+  return { data: heatMapData, error: undefined };
 }
