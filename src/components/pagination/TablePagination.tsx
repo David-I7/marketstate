@@ -20,7 +20,7 @@ export default function TablePagination({
 }: TablePaginationProps) {
   const router = useRouter();
   const pathName = usePathname();
-  console.log(PER_PAGE);
+
   //If a category is selected do not do pagination
   const totalPages = Math.ceil(totalResults / PER_PAGE);
 
