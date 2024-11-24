@@ -1,18 +1,11 @@
 import { Suspense } from "react";
 import GlobalMetadata from "@/layout/GlobalMetadata";
 import TrendingHighlights from "./components/highlights/TrendingHighlights";
-import CryptoCurrencies from "./components/cryptoTable/CryptoCurrencies";
-<<<<<<< HEAD
-=======
-import TestFeatures from "@/test/components/TestFeatures";
-import Header from "@/layout/Header";
->>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
 import { headers } from "next/headers";
-import WindowProvider from "@/context/WindowContext";
-import HomeProvider from "@/context/HomeContext";
 import { validateHomeRequest } from "@/utils/validation";
-import TableSkeleton from "@/components/skeleton/TableSkeleton";
 import DynamicHomeSegment from "./components/DynamicHomeSegment";
+import GlobalMetadataSkeleton from "@/components/skeleton/GlobalMetadataSkeleton";
+import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -38,11 +31,11 @@ export default async function Home({ searchParams }: Props) {
     <>
       <div className="md:ml-20">
         <main className="mt-32 mx-auto max-w-[1280px]">
-          <Suspense fallback={"Loading..."}>
+          <Suspense fallback={<GlobalMetadataSkeleton />}>
             <GlobalMetadata />
           </Suspense>
           <TrendingHighlights />
-          <Suspense fallback={<TableSkeleton perPage={100} />}>
+          <Suspense fallback={<ContextSkeleton perPage={100} />}>
             <DynamicHomeSegment
               deviceType={deviceType}
               unverifiedPage={unverfiedPage}

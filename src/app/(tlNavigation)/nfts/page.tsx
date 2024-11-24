@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import NFTCardData from "./components/cards/NFTCardData";
 import TrendingNfts from "./components/TrendingNfts";
 import NftCardsSkeleton from "./components/cards/NftCardsSkeleton";
+import TrendingNftsSkeleton from "@/components/skeleton/TrendingNftsSkeleton";
 
 export default async function NFTs() {
   return (
@@ -14,7 +15,9 @@ export default async function NFTs() {
       </section>
       <section className="main-max">
         <h2 className="mt-12 mb-6">Top Trending NFTs</h2>
-        <TrendingNfts />
+        <Suspense fallback={<TrendingNftsSkeleton />}>
+          <TrendingNfts />
+        </Suspense>
       </section>
     </>
   );

@@ -80,6 +80,9 @@ img {
   --color-text-secondary: #333;
   --color-text-price-increasing: #328016;
   --color-text-price-decresing: #bf2246;
+  --color-text-price-increasing-large: #387920;
+  --color-text-price-decresing-large: #ad1f3f;
+  --color-text-neutral-change: #777;
   --color-gold: #ffd700;
   --color-silver: #c0c0c0;
   --color-bronze: #ce8946;
@@ -603,5 +606,53 @@ footer::before {
 @media (min-width: 1416px) {
   .main-max {
     padding: 0px;
+  }
+}
+
+/* HEATMAP */
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  background-color: white;
+  place-content: center;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.heatmap-item {
+  background-color: #80162e20;
+  color: white;
+}
+
+.heatmap-item:nth-child(2) {
+  grid-area: 2 / 1 / -1 / 2;
+  background-color: white;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  gap: 2px;
+}
+
+.heatmap-item:nth-child(1) {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  place-items: center;
+  grid-area: 1 / 1 / 2 / -1;
+}
+
+@media (min-width: 768px) {
+  .heatmap-item:nth-child(1) {
+    grid-area: 1 / 1 / -1 / 2;
+  }
+  .heatmap-item:nth-child(2) {
+    grid-area: 1 / 2 / 2 / -1;
   }
 }
