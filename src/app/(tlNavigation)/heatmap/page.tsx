@@ -1,6 +1,7 @@
 import HeatmapData from "./components/heatmap/HeatmapData";
 import FaqAccordions from "./components/FaqAccordions.tsx";
 
+
 export default async function NFTs() {
   return (
     <>
