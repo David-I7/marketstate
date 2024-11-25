@@ -3,6 +3,7 @@ import FaqAccordions from "./components/FaqAccordions.tsx";
 import { Suspense } from "react";
 import HeatmapSkeleton from "@/components/skeleton/HeatmapSkeleton";
 
+
 export default async function NFTs() {
   return (
     <>
