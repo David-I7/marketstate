@@ -22,7 +22,7 @@ import { HomeContext } from "@/context/HomeContext";
 
 const SnackBar = lazy(() => import("@/components/SnackBar"));
 
-type Favorites = Record<string, string>;
+export type Favorites = Record<string, string>;
 
 type CryptoTableProps = {
   data: RelevantCoinListDataType[];
@@ -45,6 +45,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     "favorites",
     {} as Favorites
   );
+
   const { coinIds } = useContext(HomeContext);
 
   const tableRef = useRef<HTMLTableElement>(null);
@@ -56,6 +57,8 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   };
 
   useEffect(() => {
+    if (sortOrder.order === "asc" && sortOrder.field === "market_cap_rank")
+      return;
     setSortOrder({
       field: "market_cap_rank",
       order: "asc" as const,
@@ -106,7 +109,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   const handleFavoritesChange = <T,>(
     e: MouseEvent<T>,
     key: string,
-    value: string
+    coinName: string
   ) => {
     e.stopPropagation();
     if (FAVORITES[key]) {
@@ -114,14 +117,14 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
       setFAVORITES({ ...FAVORITES });
       setSnackBar({
         visible: true,
-        message: `Removed ${value} from your watchlist`,
+        message: `Removed ${coinName} from your watchlist`,
       });
     } else {
-      FAVORITES[key] = value;
+      FAVORITES[key] = coinName;
       setFAVORITES({ ...FAVORITES });
       setSnackBar({
         visible: true,
-        message: `Added ${value} to your watchlist`,
+        message: `Added ${coinName} to your watchlist`,
       });
     }
   };

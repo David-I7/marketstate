@@ -112,12 +112,12 @@ const NavDrawer = () => {
               onClick={toggleVisibility}
               href={"/watchlist"}
               className={`${
-                selectedIndex === 3
+                selectedIndex === 4
                   ? "bg-secondary text-on-secondary font-medium"
                   : "bg-surface"
               } hover:brightness-85 rounded-full h-14 w-full px-3 flex items-center gap-2`}
             >
-              {selectedIndex === 3 ? (
+              {selectedIndex === 4 ? (
                 <MdStar size={24} />
               ) : (
                 <MdStarOutline size={24} />

@@ -116,9 +116,27 @@ export function validateCoinsRequest(
   // page will always be 1 if invalid
 
   let PAGE = 1;
+
   PAGE = validatePage(page, perPage, totalResults) === 1 ? page : PAGE;
 
   return PAGE;
+}
+export function validateWatchlistRequest(
+  page: unknown,
+  perPage: unknown,
+  deviceType: "mobile" | "tablet" | "pc",
+  totalResults: number
+) {
+  // page will always be 1 if invalid
+  let PER_PAGE =
+    deviceType === "mobile" ? 25 : deviceType === "tablet" ? 50 : 100;
+  PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
+
+  let PAGE = validatePageSoft(page);
+  PAGE = PAGE === -1 ? 1 : PAGE;
+  PAGE = validatePage(PAGE, PER_PAGE, totalResults) === 1 ? PAGE : 1;
+
+  return { PAGE, PER_PAGE };
 }
 
 function validateCategory(category: unknown) {
