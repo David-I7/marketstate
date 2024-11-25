@@ -1,23 +1,23 @@
+import { Favorites } from "@/app/components/cryptoTable/CryptoTable";
+import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import { MouseEvent, useState, useTransition } from "react";
 import { MdStarOutline, MdStar } from "react-icons/md";
 
 const AddToWatchlist = ({
   favorites,
-  coinId,
   handleFavoritesChange,
-  coinName,
+  coin,
 }: {
-  favorites: Record<string, string>;
-  coinId: string;
-  coinName: string;
+  favorites: Favorites;
+  coin: RelevantCoinListDataType;
   handleFavoritesChange: <T>(
     e: MouseEvent<T>,
     key: string,
-    value: string
+    coinName: string
   ) => void;
 }) => {
   const [isFavorited, setIsFavorited] = useState<boolean>(
-    Boolean(favorites[coinId])
+    Boolean(favorites[coin.id])
   );
   const [isPending, startTransition] = useTransition();
 
@@ -26,7 +26,7 @@ const AddToWatchlist = ({
       onClick={(e) => {
         setIsFavorited(!isFavorited);
         startTransition(() => {
-          handleFavoritesChange(e, coinId, coinName);
+          handleFavoritesChange(e, coin.id, coin.name);
         });
       }}
       title="Add to watchlist"

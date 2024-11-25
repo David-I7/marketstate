@@ -62,7 +62,7 @@ const SnackBar = ({ message, onClose }: SnackBarProps) => {
   return (
     <div
       ref={snackBarRef}
-      className="fixed mx-3 md:ml-[92px] lg:mr-6 lg:ml-[104px] bottom-3 left-0  shadow-level-2 rounded-lg min-h-12 w-fit flex items-center px-3 py-1 bg-inverse-surface text-inverse-on-surface z-20"
+      className="font-body-s fixed mx-3 md:ml-[92px] lg:mr-6 lg:ml-[104px] bottom-3 left-0  shadow-level-2 rounded-lg min-h-12 w-fit flex items-center px-3 py-1 bg-inverse-surface text-inverse-on-surface z-20"
     >
       {message}
     </div>

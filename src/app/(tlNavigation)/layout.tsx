@@ -8,7 +8,7 @@ export default function TopLevelNavigationLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="md:ml-20">
+    <div className="md:ml-20 h-full">
       <main className="main-container mt-32 mx-auto max-w-[1280px]">
         <Suspense fallback={<GlobalMetadataSkeleton />}>
           <GlobalMetadata />
