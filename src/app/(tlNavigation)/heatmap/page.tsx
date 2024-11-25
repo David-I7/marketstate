@@ -1,6 +1,5 @@
-import DropDown from "@/components/buttons/DropDown";
 import HeatmapData from "./components/heatmap/HeatmapData";
-import FaqDropDowns from "./components/FaqDropDowns";
+import FaqAccordions from "./components/FaqAccordions.tsx";
 
 export default async function NFTs() {
   return (
@@ -21,7 +20,7 @@ export default async function NFTs() {
       </div>
       <section className="main-max">
         <h2>Frequently asked questions(FAQ)</h2>
-        <FaqDropDowns />
+        <FaqAccordions />
       </section>
     </>
   );

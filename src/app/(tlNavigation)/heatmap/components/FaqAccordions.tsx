@@ -1,8 +1,8 @@
 "use client";
-import DropDown from "@/components/buttons/DropDown";
+import Accordion from "@/components/Accordion";
 import React, { useState } from "react";
 
-const FaqDropDowns = () => {
+const FaqAccordions = () => {
   const [insightsDropDownVisibility, setInsightsDropDownVisibility] =
     useState<boolean>(false);
   const [importanceDropDownVisibility, setImportanceDropDownVisibility] =
@@ -19,18 +19,13 @@ const FaqDropDowns = () => {
   };
   return (
     <div className="flex flex-col gap-2 mt-6">
-      <DropDown
-        id={insightsId}
-        toggleVisibility={toggleInsightsVisibility}
-        isOpen={insightsDropDownVisibility}
+      <Accordion
+        ariaControlsId={insightsId}
+        toogleExpanded={toggleInsightsVisibility}
+        isExpanded={insightsDropDownVisibility}
         label="What Insights Can a Crypto Heatmap Provide?"
-        style={{
-          width: "100%",
-          height: "3.375rem",
-          paddingInline: "0.75rem",
-        }}
       >
-        <div className="bg-surface-container-normal flex flex-col gap-[21px] px-3 font-body-s">
+        <div className="flex flex-col gap-[21px] font-body-s pb-3">
           <p>
             A live crypto heatmap provides real-time updates on the performance
             of various cryptocurrencies. It's a dynamic tool that changes as
@@ -54,15 +49,14 @@ const FaqDropDowns = () => {
             tools.
           </p>
         </div>
-      </DropDown>
-      <DropDown
-        id={importnaceId}
-        toggleVisibility={toggleImportanceVisibility}
-        isOpen={importanceDropDownVisibility}
+      </Accordion>
+      <Accordion
+        ariaControlsId={importnaceId}
+        toogleExpanded={toggleImportanceVisibility}
+        isExpanded={importanceDropDownVisibility}
         label="What is the importance of a Crypto Heatmap?"
-        style={{ width: "100%", height: "3.375rem", paddingInline: "0.75rem" }}
       >
-        <div className="bg-surface-container-normal flex flex-col gap-[21px]  px-3 font-body-s">
+        <div className="flex flex-col gap-[21px] font-body-s pb-3">
           <p>
             A crypto heatmap is a visual representation of the performance of
             various cryptocurrencies.It uses different colors to indicate the
@@ -100,9 +94,9 @@ const FaqDropDowns = () => {
             tools.
           </p>
         </div>
-      </DropDown>
+      </Accordion>
     </div>
   );
 };
 
-export default FaqDropDowns;
+export default FaqAccordions;
