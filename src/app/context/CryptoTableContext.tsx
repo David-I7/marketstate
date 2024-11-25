@@ -62,6 +62,7 @@ export const CryptoTableContext = createContext(InitContext);
 
 type CryptoTableProviderProps = {
   children: ReactNode;
+  localStorageKey?: string;
 };
 
 export function getInitialState(
@@ -349,12 +350,12 @@ export type TableColumnState = {
   currentPreset: "ALL" | "CUSTOM" | "COMPACT";
 };
 
-const useCryptoTableContext = () => {
+const useCryptoTableContext = (localStorageKey?: string) => {
   const { size } = useContext(WindowContext);
   const initialDeviceSize =
     size === 640 ? ACTION_NAMES.COLUMNS_COMPACT : ACTION_NAMES.COLUMNS_ALL;
   const [tableColumnState, setTableColumnState] = useLocalStorage(
-    "custom_crypto_table",
+    localStorageKey ? localStorageKey : "custom_crypto_table",
     { customOrder: [], currentPreset: initialDeviceSize } as TableColumnState
   );
   const initialPreset = tableColumnState.currentPreset;
@@ -375,9 +376,12 @@ const useCryptoTableContext = () => {
   } as InitContextState;
 };
 
-const CryptoTableProvider = ({ children }: CryptoTableProviderProps) => {
+const CryptoTableProvider = ({
+  children,
+  localStorageKey,
+}: CryptoTableProviderProps) => {
   return (
-    <CryptoTableContext.Provider value={useCryptoTableContext()}>
+    <CryptoTableContext.Provider value={useCryptoTableContext(localStorageKey)}>
       {children}
     </CryptoTableContext.Provider>
   );

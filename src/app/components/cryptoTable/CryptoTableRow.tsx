@@ -2,8 +2,8 @@ import { formatCurrency } from "@/utils/numbers";
 import AddToWatchlist from "@/components/buttons/AddToWatchlist";
 import { CoinIds, RelevantCoinListDataType } from "@/lib/coinGecko";
 import { TableTDLookup } from "@/data/table/cryptoTable";
-import { MouseEvent, useContext } from "react";
-import { HomeContext } from "@/context/HomeContext";
+import { MouseEvent } from "react";
+import { Favorites } from "./CryptoTable";
 
 const CryptoTableRow = ({
   coin,
@@ -15,11 +15,11 @@ const CryptoTableRow = ({
   validCoinIds,
 }: {
   coin: RelevantCoinListDataType;
-  favorites: Record<string, string>;
+  favorites: Favorites;
   handleFavoritesChange: <T>(
     e: MouseEvent<T>,
     key: string,
-    value: string
+    coinName: string
   ) => void;
   initialMetrics: string[];
   inRangeLarge: boolean;
@@ -39,8 +39,7 @@ const CryptoTableRow = ({
         {!invalidCoinID && (
           <AddToWatchlist
             handleFavoritesChange={handleFavoritesChange}
-            coinId={coin.id}
-            coinName={coin.name}
+            coin={coin}
             favorites={favorites}
           />
         )}

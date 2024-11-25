@@ -164,7 +164,6 @@ body {
   font-weight: var(--fw-regular);
   line-height: var(--fs-lineheight-body);
   color: var(--color-on-surface-body);
-  min-height: 100vh;
 }
 
 a.disabled {
