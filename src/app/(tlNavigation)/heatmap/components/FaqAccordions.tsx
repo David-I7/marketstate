@@ -85,14 +85,6 @@ const FaqAccordions = () => {
             long-term investors monitor the performance of their portfolio and
             make adjustments as needed.
           </p>
-          <p>
-            Additionally, a live crypto heatmap can provide a sense of the
-            overall market sentiment. If the heatmap is predominantly warm, it
-            could indicate a bullish market, while a predominantly cool heatmap
-            could suggest a bearish market. However, as always, these insights
-            should be used in conjunction with other research and analysis
-            tools.
-          </p>
         </div>
       </Accordion>
     </div>

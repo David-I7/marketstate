@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactElement } from "react";
+import React, { MouseEvent, ReactElement } from "react";
 
 type TooltipContainerProps = {
   children: ReactElement;
@@ -9,6 +9,7 @@ type TooltipContainerProps = {
   toolTip: ReactElement;
   isOpen: boolean;
   toggleVisibility: (value?: boolean) => void;
+  onMouseMove?: (e: MouseEvent) => void;
 };
 
 const TooltipContainer = ({
@@ -18,11 +19,13 @@ const TooltipContainer = ({
   toolTip,
   toggleVisibility,
   isOpen,
+  onMouseMove,
 }: TooltipContainerProps) => {
   // aria-describedBy points to the id of the tooltip when it becomes visible
 
   return (
     <div
+      onMouseMove={onMouseMove}
       onMouseEnter={() => {
         toggleVisibility(true);
       }}
