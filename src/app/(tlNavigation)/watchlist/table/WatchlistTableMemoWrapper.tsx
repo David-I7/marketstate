@@ -15,7 +15,6 @@ const WatchlistTableMemoWrapper = ({
   const {
     reducer: [state, dispatch],
   } = useContext(CryptoTableContext);
-
   return (
     <Watchlist
       favorites={favorites}
