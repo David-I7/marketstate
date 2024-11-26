@@ -23,7 +23,7 @@ const DynamicDropDown = ({
   handleConfirmedSelection,
 }: DynamicDropDownProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const id = useMemo(() => crypto.randomUUID(), []);
+  const id = "dynamic_dropdown";
 
   const onClickClose = () => {
     setIsExpanded(!isExpanded);

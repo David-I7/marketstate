@@ -8,6 +8,7 @@ type PercentageProps = {
   percentage: number;
   MIN_MAX_PRECISION?: number;
   currentColor?: boolean;
+  style?: React.CSSProperties;
 };
 
 const Percentage = ({
@@ -16,6 +17,7 @@ const Percentage = ({
   width = "8px",
   height = "5px",
   size = "14px",
+  style,
   MIN_MAX_PRECISION = 2,
 }: PercentageProps & Icon) => {
   const CurrentColorStyles = `tabular-font flex items-center gap-1`;
@@ -24,7 +26,8 @@ const Percentage = ({
   const type = percentage < 0 ? "Negative" : "Positive";
 
   return (
-    <span
+    <div
+      style={style}
       className={
         currentColor
           ? CurrentColorStyles
@@ -48,7 +51,7 @@ const Percentage = ({
         />
       )}
       {formatPercentage(Math.abs(percentage), MIN_MAX_PRECISION)}%
-    </span>
+    </div>
   );
 };
 

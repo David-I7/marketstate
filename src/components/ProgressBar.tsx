@@ -15,6 +15,7 @@ export default function ProgressBar({
 }: ProgressBarProps) {
   const fillPercentage = circulatingSupply / maxSupply;
   const widthPercentage = fillPercentage * 100;
+
   return (
     <>
       {fillPercentage < 1 ? (

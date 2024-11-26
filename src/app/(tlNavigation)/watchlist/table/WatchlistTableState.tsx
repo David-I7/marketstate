@@ -29,9 +29,6 @@ const WatchlistTableState = ({
     return watchlist;
   }, [FAVORITES]);
 
-  if (watchlistData.length < 1)
-    return <div className="main-max">Watchlist is empty.</div>;
-
   const searchParams = useSearchParams();
   const { deviceType, size } = useContext(WindowContext);
   const { PAGE, PER_PAGE } = validateWatchlistRequest(
@@ -40,6 +37,9 @@ const WatchlistTableState = ({
     deviceType,
     watchlistData.length
   );
+
+  if (watchlistData.length < 1)
+    return <div className="main-max">Watchlist is empty.</div>;
 
   return (
     <CryptoTableProvider localStorageKey={"custom_watchlist_table"}>
