@@ -60,7 +60,7 @@ const ViewMoreDialogNFTsContent = ({
                         alt="Logo"
                       />
                     </div>
-                    <div className="flex flex-col md:flex-row md:gap-2 leading-5 font-medium">
+                    <div className="flex flex-col md:flex-row md:gap-2 leading-5 font-medium md:items-center items-start">
                       {NFT.name}
                       <div className="font-body-xs font-normal text-on-surface-body-varient-lowest">
                         {NFT.symbol}

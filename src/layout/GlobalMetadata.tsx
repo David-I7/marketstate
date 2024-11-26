@@ -19,19 +19,19 @@ const GlobalMetadata = async () => {
   return (
     <section className="overflow-y-auto flex items-center h-12 md:ml-20 [@media_(min-width:980px)]:border-b [@media_(min-width:980px)]:justify-center [@media_(min-width:980px)]:h-10  border-outline-varient absolute top-14 left-0 right-0">
       <div className="flex font-body-s gap-4 items-center flex-1 max-w-[1280px] main-max ">
-        <p>
+        <div>
           <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
             Coins:
           </span>
           {formatCompactNumber(data.total_cryptocurrencies)}
-        </p>
-        <p>
+        </div>
+        <div>
           <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
             Exchanges:
           </span>
           {data?.active_exchanges}
-        </p>
-        <p className="flex gap-1 items-center">
+        </div>
+        <div className="flex gap-1 items-center">
           <span className="text-on-surface-body-varient-lowest text-nowrap">
             Market Cap:
           </span>
@@ -41,8 +41,8 @@ const GlobalMetadata = async () => {
               data.quote.USD.total_market_cap_yesterday_percentage_change
             }
           />
-        </p>
-        <p className="flex gap-1 items-center">
+        </div>
+        <div className="flex gap-1 items-center">
           <span className="text-on-surface-body-varient-lowest text-nowrap">
             24h Vol:
           </span>
@@ -52,8 +52,8 @@ const GlobalMetadata = async () => {
               data.quote.USD.total_volume_24h_yesterday_percentage_change
             }
           />
-        </p>
-        <p className="flex gap-1">
+        </div>
+        <div className="flex gap-1">
           <span className="text-on-surface-body-varient-lowest">
             Dominance:
           </span>
@@ -63,7 +63,7 @@ const GlobalMetadata = async () => {
           <span className="text-nowrap">
             ETH {formatPercentage(data.eth_dominance)}%
           </span>
-        </p>
+        </div>
       </div>
     </section>
   );

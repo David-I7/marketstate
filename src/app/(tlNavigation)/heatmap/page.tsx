@@ -1,5 +1,7 @@
 import HeatmapData from "./components/heatmap/HeatmapData";
-import FaqAccordions from "./components/FaqAccordions.tsx";
+
+import FaqAccordions from "./components/FaqAccordions";
+
 import { Suspense } from "react";
 import HeatmapSkeleton from "@/components/skeleton/HeatmapSkeleton";
 

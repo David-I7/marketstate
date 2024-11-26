@@ -8,7 +8,7 @@ const HeatmapData = async () => {
 
 
   return (
-    <section className="p-6 bg-surface rounded-2xl h-[90vh]">
+    <section className="p-6 bg-surface rounded-2xl h-[90vh] heatmap-container">
       <Heatmap data={data!} index={0} />
     </section>
   );

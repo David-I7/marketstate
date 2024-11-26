@@ -10,6 +10,7 @@ import { wait } from "@/utils/devUtlis";
 import errorBuilder from "@/utils/errorBuilder";
 import { validateCoinsRequest } from "@/utils/validation";
 import { getGolbalMetadata } from "./coinMarketCap";
+import HeatmapData from "@/app/(tlNavigation)/heatmap/components/heatmap/HeatmapData";
 
 export type RelevantCoinListDataType = {
   id: string;
@@ -421,12 +422,17 @@ export type RelevantHeatmapData = {
   dominance: number;
   currentPrice?: number;
   change_percentage_24h?: number;
+  id?: string;
+  market_cap?: number;
+  total_volume?: number;
+  image?: string;
+  name?: string;
 };
 
 export async function getHeatmapData(): Promise<
   NetworkReqReturnType<RelevantHeatmapData[]>
 > {
-  const TOTAL_COINS_IN_HEATMAP = 9;
+  const TOTAL_COINS_IN_HEATMAP = 10;
 
   const globalMetadataPromise = getOrSetCache(
     CACHE_KEYS.globalMetadata,
@@ -446,7 +452,7 @@ export async function getHeatmapData(): Promise<
   //Prevent unsynchronized data from globalMetadata and coinList fetch
   const btcDominance = globalMetadata!.data.btc_dominance;
   const ethDominance = globalMetadata!.data.eth_dominance;
-  let topNineDominance: number = 0;
+  let topTenDominance: number = 0;
   for (let i = 0; i < TOTAL_COINS_IN_HEATMAP; i++) {
     const dominance =
       coinList![i].symbol === "btc"
@@ -455,20 +461,32 @@ export async function getHeatmapData(): Promise<
         ? ethDominance
         : (coinList![i].market_cap * 100) / totalMarketCap;
 
-    topNineDominance += dominance;
+    topTenDominance += dominance;
 
     heatMapData.push({
+      id: coinList![i].id,
+      market_cap: coinList![i].market_cap,
+      total_volume: coinList![i].total_volume,
       symbol: coinList![i].symbol,
       dominance,
       currentPrice: coinList![i].current_price,
       change_percentage_24h: coinList![i].price_change_percentage_24h,
+      image: coinList![i].image,
+      name: coinList![i].name,
     });
   }
 
-  heatMapData.push({
-    symbol: "others",
-    dominance: 100 - topNineDominance,
-  });
+  const othersDominance = 100 - topTenDominance;
+
+  for (let i = 0; i < heatMapData.length; i++) {
+    if (heatMapData[i].dominance < othersDominance) {
+      heatMapData.splice(i, 0, {
+        symbol: "others",
+        dominance: othersDominance,
+      });
+      break;
+    }
+  }
 
   return { data: heatMapData, error: undefined };
 }
