@@ -3,7 +3,7 @@ import FaqAccordions from "./components/FaqAccordions";
 import { Suspense } from "react";
 import HeatmapSkeleton from "@/components/skeleton/HeatmapSkeleton";
 
-export default async function NFTs() {
+export default async function Heatmap() {
   return (
     <>
       <section className="main-max">
@@ -11,7 +11,7 @@ export default async function NFTs() {
         <Suspense
           fallback={
             <section className="p-6 bg-surface rounded-2xl h-[90vh]">
-              <HeatmapSkeleton gridCellCount={10} index={0} />
+              <HeatmapSkeleton gridCellCount={11} index={0} />
             </section>
           }
         >

@@ -6,6 +6,7 @@ import Link from "next/link";
 import React from "react";
 import HeatmapItemOne from "./HeatmapItemOne";
 import HeatmapItemTwo from "./HeatmapItemTwo";
+import NonHeatmapItem from "./NonHeatmapItem";
 
 type HeatMapProps = {
   index: number;
@@ -72,71 +73,8 @@ const Heatmap = ({ index, data, depth }: HeatMapProps) => {
         }}
         className="grid grid-cols-1 grid-rows-2 gap-[2px]"
       >
-        <Link
-          style={{ pointerEvents: data[index].id ? "auto" : "none" }}
-          href={`/currencies/${data[index].id}`}
-          className={`${getCellColor(
-            data[index].change_percentage_24h!
-          )} text-[0.5em] leading-[1em] flex flex-col items-center max-w-full w-full max-h-full h-full justify-center overflow-hidden p-2`}
-        >
-          <div className="text-center text-[1.8em] leading-[1em] font-bold">
-            {data[index].symbol.toUpperCase()}
-          </div>
-
-          {data[index].currentPrice && (
-            <div className="text-center text-[1.2em] leading-[1em] mt-[0.5em] mb-[0.25em]">
-              {formatCurrency(data[index + 1].currentPrice!)}
-            </div>
-          )}
-          {data[index].change_percentage_24h && (
-            <div className="text-center text-[1em] leading-[1em] mt-[0.2em]">
-              <Percentage
-                style={{ gap: "0.5em", height: "max-content" }}
-                currentColor={true}
-                percentage={data[index].change_percentage_24h!}
-                width={`0.8em`}
-                height={`0.8em`}
-              />
-            </div>
-          )}
-
-          <div className="text-center text-[1.2em] leading-[1em] mt-[1em]">
-            Dominance: {formatPercentage(data[index].dominance)}%
-          </div>
-        </Link>
-
-        <Link
-          style={{ pointerEvents: data[index + 1].id ? "auto" : "none" }}
-          href={`/currencies/${data[index + 1].id}`}
-          className={`${getCellColor(
-            data[index + 1].change_percentage_24h!
-          )} text-[0.5em] leading-[1em] flex flex-col items-center max-w-full w-full max-h-full h-full justify-center overflow-hidden p-2`}
-        >
-          <div className="text-center text-[1.8em] leading-[1em] font-bold">
-            {data[index + 1].symbol.toUpperCase()}
-          </div>
-
-          {data[index + 1].currentPrice && (
-            <div className="text-center text-[1.2em] leading-[1em] mt-[0.5em] mb-[0.25em]">
-              {formatCurrency(data[index + 1].currentPrice!)}
-            </div>
-          )}
-          {data[index + 1].change_percentage_24h && (
-            <div className="text-center text-[1em] leading-[1em] mt-[0.2em]">
-              <Percentage
-                style={{ gap: "0.5em", height: "max-content" }}
-                currentColor={true}
-                percentage={data[index + 1].change_percentage_24h!}
-                width={`0.8em`}
-                height={`0.8em`}
-              />
-            </div>
-          )}
-
-          <div className="text-center text-[1.2em] leading-[1em] mt-[1em]">
-            Dominance: {formatPercentage(data[index + 1].dominance)}%
-          </div>
-        </Link>
+        <NonHeatmapItem data={data[index]} />
+        <NonHeatmapItem data={data[index + 1]} />
       </div>
     );
 

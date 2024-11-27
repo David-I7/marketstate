@@ -10,7 +10,6 @@ import {
   MdOutlineDashboardCustomize,
 } from "react-icons/md";
 import { CRYPTO_CATEGORIES } from "@/data/api";
-import { CryptoTableContext } from "@/app/context/CryptoTableContext";
 import {
   Suspense,
   TransitionStartFunction,
@@ -41,11 +40,13 @@ const CustomizeTableFullScreenDialog = lazy(
 const FilterChipBar = ({
   startTransition,
   perPage,
+  deviceType,
   category = "",
 }: {
   startTransition: TransitionStartFunction;
   perPage: number;
   category?: string;
+  deviceType: "mobile" | "tablet" | "pc";
 }) => {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>(category);
@@ -69,14 +70,17 @@ const FilterChipBar = ({
   };
 
   const scrollableRef = useRef<HTMLDivElement>(null);
-  const prevRef = useRef<HTMLDivElement>(null);
-  const nextRef = useRef<HTMLDivElement>(null);
+  const prevRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
+    if (deviceType !== "pc") return;
+
     setArrowVisibilty(scrollableRef, nextRef, prevRef, 0);
 
-    const handleCarouselResizeWrapper = (e: Event) =>
+    const handleCarouselResizeWrapper = (e: Event) => {
       handleCarouselResize(e, scrollableRef, nextRef, prevRef);
+    };
     window.addEventListener("resize", handleCarouselResizeWrapper);
 
     return () =>
@@ -91,24 +95,37 @@ const FilterChipBar = ({
   };
 
   return (
-    <section className="group mb-3 overflow-hidden relative ml-3 md:ml-6 [@media(min-width:1416px)]:ml-0">
-      <div
-        ref={prevRef}
-        onClick={(e) => handlePreviousWheel(e, scrollableRef, nextRef, prevRef)}
-        className="z-10 cursor-pointer left-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
-      >
-        <MdChevronLeft size={24} className="fill-on-secondary" />
-      </div>
-      <div
-        ref={nextRef}
-        onClick={(e) => handleNextWheel(e, scrollableRef, nextRef, prevRef)}
-        className="z-10 cursor-pointer right-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
-      >
-        <MdChevronRight size={24} className="fill-on-secondary" />
-      </div>
+    <section
+      className={`group mb-3 overflow-hidden relative ml-3 md:ml-6 [@media(min-width:1416px)]:ml-0 ${
+        deviceType === "pc" ? "" : "overflow-x-auto scrollbar-hidden"
+      }`}
+    >
+      {deviceType === "pc" && (
+        <>
+          <button
+            ref={prevRef}
+            onClick={(e) =>
+              handlePreviousWheel(e, scrollableRef, nextRef, prevRef)
+            }
+            className="z-10 cursor-pointer left-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
+          >
+            <MdChevronLeft size={24} className="fill-on-secondary" />
+          </button>
+          <button
+            ref={nextRef}
+            onClick={(e) => handleNextWheel(e, scrollableRef, nextRef, prevRef)}
+            className="z-10 cursor-pointer right-3 absolute-vertical-center rounded-full bg-opacity-50 bg-secondary invisible transition-all group-hover:visible"
+          >
+            <MdChevronRight size={24} className="fill-on-secondary" />
+          </button>
+        </>
+      )}
       <div
         data-scroll-position="0"
-        onWheel={(e) => handleWheel(e, scrollableRef, nextRef, prevRef)}
+        onWheel={(e) => {
+          if (deviceType !== "pc") return;
+          handleWheel(e, scrollableRef, nextRef, prevRef);
+        }}
         ref={scrollableRef}
         className="swipeable inline-flex gap-2 items-center h-10"
       >

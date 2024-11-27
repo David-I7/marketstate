@@ -439,6 +439,15 @@ th:hover .sort-arrow {
   border-radius: 0.5rem;
 }
 
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
 @supports (scrollbar-width: 1rem) {
   * {
     scrollbar-width: thin;

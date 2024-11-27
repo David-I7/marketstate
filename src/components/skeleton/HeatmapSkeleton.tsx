@@ -7,10 +7,16 @@ type HeatMapProps = {
 };
 
 const HeatmapSkeleton = ({ index, gridCellCount, depth }: HeatMapProps) => {
-  const dif = gridCellCount - 2 - index;
-  if (dif < 0)
+  if (depth === 3)
     return (
-      <div className="grid grid-cols-1 grid-rows-1 bg-surface-container-low"></div>
+      <div className="grid grid-cols-1 grid-rows-2 gap-[2px]">
+        <div
+          className={`bg-surface-container-low flex flex-col items-center max-w-full w-full max-h-full h-full justify-center overflow-hidden p-2`}
+        ></div>
+        <div
+          className={`bg-surface-container-low flex flex-col items-center max-w-full w-full max-h-full h-full justify-center overflow-hidden p-2`}
+        ></div>
+      </div>
     );
 
   const currentDepth = depth ? depth : 0;

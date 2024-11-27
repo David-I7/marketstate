@@ -101,6 +101,7 @@ export const handleCarouselResize = <
   const currentScrollPosition = Number(
     scrollableRef.current!.dataset.scrollPosition
   );
+  console.log(currentScrollPosition, scrollableRef);
 
   //align to end of carousel if end carousel item is visible within carousel
 
@@ -116,7 +117,7 @@ export const handleCarouselResize = <
     setArrowVisibilty(scrollableRef, nextRef, prevRef, newScrollPosition);
   }
 
-  // in between if I got from large to small set the arrows
+  // in between if I go from large to small set the arrows
 
   setArrowVisibilty(scrollableRef, nextRef, prevRef, currentScrollPosition);
 };
@@ -125,7 +126,7 @@ export const handlePreviousWheel = <
   T extends HTMLElement,
   U extends HTMLElement
 >(
-  e: MouseEvent<T>,
+  e: MouseEvent<U>,
   scrollableRef: RefObject<T | null>,
   nextRef: RefObject<U | null>,
   prevRef: RefObject<U | null>
@@ -148,7 +149,7 @@ export const handlePreviousWheel = <
 
   let newScrollPosition: number | undefined;
 
-  if (currentScroll - previousScrollAmount > maxScroll) {
+  if (currentScroll - previousScrollAmount >= maxScroll) {
     newScrollPosition = maxScroll;
   } else if (currentScroll - previousScrollAmount < maxScroll) {
     newScrollPosition = currentScroll - previousScrollAmount;
@@ -160,7 +161,7 @@ export const handlePreviousWheel = <
   scrollableRef.current!.dataset.scrollPosition = `${newScrollPosition}`;
 };
 export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
-  e: MouseEvent<T>,
+  e: MouseEvent<U>,
   scrollableRef: RefObject<T | null>,
   nextRef: RefObject<U | null>,
   prevRef: RefObject<U | null>
@@ -183,7 +184,7 @@ export const handleNextWheel = <T extends HTMLElement, U extends HTMLElement>(
 
   let newScrollPosition: number | undefined;
 
-  if (currentScroll - nextScrollAmount < minScroll) {
+  if (currentScroll - nextScrollAmount <= minScroll) {
     newScrollPosition = minScroll;
   } else if (currentScroll - nextScrollAmount > minScroll) {
     newScrollPosition = currentScroll - nextScrollAmount;
