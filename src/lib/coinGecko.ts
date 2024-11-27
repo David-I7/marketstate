@@ -11,6 +11,7 @@ import errorBuilder from "@/utils/errorBuilder";
 import { validateCoinsRequest } from "@/utils/validation";
 import { getGolbalMetadata } from "./coinMarketCap";
 import HeatmapData from "@/app/(tlNavigation)/heatmap/components/heatmap/HeatmapData";
+import { error } from "console";
 
 export type RelevantCoinListDataType = {
   id: string;
@@ -220,6 +221,200 @@ async function setCoinList(top250List: RelevantCoinListDataType[]) {
     err = error as Error;
   }
   return { top250List, err };
+}
+
+export type RelevantCoinData = {
+  id: string;
+  symbol: string;
+  name: string;
+  categories: string[];
+  description: {
+    en: string;
+  };
+  links: {
+    homepage: string[];
+    whitepaper: string;
+    blockchain_site: string[];
+    subreddit_url: string;
+    repos_url: {
+      github: string[];
+    };
+  };
+  image: {
+    small: string;
+  };
+  market_cap_rank: number;
+  market_data: {
+    current_price: {
+      aed: number;
+      ars: number;
+      aud: number;
+      bch: number;
+      bdt: number;
+      bhd: number;
+      bmd: number;
+      bnb: number;
+      brl: number;
+      btc: number;
+      cad: number;
+      chf: number;
+      clp: number;
+      cny: number;
+      czk: number;
+      dkk: 662118;
+      dot: number;
+      eos: number;
+      eth: number;
+      eur: number;
+      gbp: number;
+      gel: number;
+      hkd: number;
+      huf: number;
+      idr: number;
+      ils: number;
+      inr: number;
+      jpy: number;
+      krw: number;
+      kwd: number;
+      lkr: number;
+      ltc: number;
+      mmk: number;
+      mxn: number;
+      myr: number;
+      ngn: number;
+      nok: number;
+      nzd: number;
+      php: number;
+      pkr: number;
+      pln: number;
+      rub: number;
+      sar: number;
+      sek: number;
+      sgd: number;
+      thb: number;
+      try: number;
+      twd: number;
+      uah: number;
+      usd: number;
+      vef: number;
+      vnd: number;
+      xag: number;
+      xau: number;
+      xdr: number;
+      xlm: number;
+      xrp: number;
+      yfi: number;
+      zar: number;
+      bits: number;
+      link: number;
+      sats: number;
+    };
+    ath: {
+      usd: number;
+    };
+    ath_change_percentage: {
+      usd: number;
+    };
+    ath_date: {
+      usd: string;
+    };
+    atl: {
+      usd: number;
+    };
+    atl_change_percentage: {
+      usd: number;
+    };
+    atl_date: {
+      usd: string;
+    };
+    market_cap: {
+      usd: number;
+    };
+    fully_diluted_valuation: {
+      usd: number;
+    };
+    total_volume: {
+      usd: number;
+    };
+    price_change_percentage_24h: number;
+    max_supply: 21000000.0;
+    max_supply_infinite: false;
+    circulating_supply: 19788031.0;
+    sparkline_7d: {
+      price: number[];
+    };
+  };
+
+  tickers: {
+    base: string;
+    target: string;
+
+    market: {
+      name: string;
+      identifier: string;
+    };
+    last: number;
+    converted_volume: {
+      btc: number;
+      usd: number;
+    };
+    trust_score: string;
+    bid_ask_spread_percentage: number;
+    trade_url: string;
+  };
+};
+
+export async function getCoinData(
+  coinId: string
+): Promise<NetworkReqReturnType<RelevantCoinData>> {
+  let error;
+
+  const queryString = new URLSearchParams({
+    localization: "false",
+    community_data: "false",
+    developer_data: "false",
+    sparkline: "true",
+  }).toString();
+
+  const coinData = await fetch(
+    `${API_ENDPOINTS.coin}/${coinId}?${queryString}`,
+    {
+      headers: {
+        x_cg_demo_api_key: process.env.CG_API_KEY!,
+      },
+    }
+  )
+    .then((res) => {
+      if (res.status >= 400)
+        throw errorBuilder.createFetchError(res.status, res.statusText);
+      else {
+        return res.json();
+      }
+    })
+    .catch((err) => (error = err as Error));
+
+  return { data: coinData, error };
+}
+
+export async function getCoinDataFacade(
+  coinId: string
+): Promise<NetworkReqReturnType<RelevantCoinData>> {
+  const { data: coinIds, error: coinIdsError } = await getOrSetCache(
+    CACHE_KEYS.coinIds,
+    getCoinIds
+  );
+
+  if (coinIdsError) return { data: undefined, error: coinIdsError };
+
+  if (!coinIds![coinId])
+    return { data: undefined, error: new Error("Not Found") };
+
+  const { data: coinData, error: coinDataError } = await getOrSetCache(
+    coinId,
+    () => getCoinData(coinId)
+  );
+
+  return { data: coinData, error: coinDataError };
 }
 
 export type RelevantTrendingData = {

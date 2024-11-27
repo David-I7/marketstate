@@ -28,7 +28,7 @@ export function getStepSize(sparklineData: number[]): number {
 
   const dif = max - min;
 
-  return Math.round(dif / 2);
+  return Math.round(dif / 4);
 }
 
 export function getMarketCapSparkline(

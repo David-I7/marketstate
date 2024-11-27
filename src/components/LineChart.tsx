@@ -32,7 +32,6 @@ export default function LineChart({
   sparklineData: number[];
 }) {
   const chartContainer = useRef<HTMLCanvasElement>(null);
-  console.log(sparklineData.length);
   useEffect(() => {
     const chart = new ChartJS(chartContainer.current!, {
       type: "line",
@@ -68,7 +67,7 @@ export default function LineChart({
             intersect: false,
             callbacks: {
               label: function (context) {
-                console.log(context.dataset);
+                console.log(context);
                 return `BTC Price: $${Math.round(context.raw as number)}`;
               },
             },
@@ -81,9 +80,7 @@ export default function LineChart({
               display: false,
             },
             ticks: {
-              autoSkip: true,
               maxTicksLimit: 7,
-              sampleSize: 7,
             },
           },
 
@@ -93,6 +90,7 @@ export default function LineChart({
               color: "rgba(0,0,0,0.05)",
             },
             ticks: {
+              autoSkip: true,
               stepSize: getStepSize(sparklineData),
               align: "inner",
               callback: function (value, index, values) {

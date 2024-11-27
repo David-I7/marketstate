@@ -24,6 +24,10 @@ const initialContextValue: InitContextVal = {
 
 export const HomeContext = createContext<InitContextVal>(initialContextValue);
 
+const useHomeContext = (page: number, perPage: number, category: string) => {
+  return { page, perPage, category };
+};
+
 type HomeProviderProps = {
   children: ReactNode;
   page: number;

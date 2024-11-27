@@ -27,23 +27,21 @@ export default async function Home({ searchParams }: Props) {
   } = validateHomeRequest(page, perPage, UAHeader, category);
 
   return (
-    <>
-      <div className="md:ml-20">
-        <main className="mt-32 mx-auto max-w-[1280px]">
-          <Suspense fallback={<GlobalMetadataSkeleton />}>
-            <GlobalMetadata />
-          </Suspense>
-          <TrendingHighlights />
-          <Suspense fallback={<ContextSkeleton perPage={100} />}>
-            <DynamicHomeSegment
-              deviceType={deviceType}
-              unverifiedPage={unverfiedPage}
-              category={CATEGORY}
-              perPage={PER_PAGE}
-            />
-          </Suspense>
-        </main>
-      </div>
-    </>
+    <div className="md:ml-20">
+      <main className="mt-32 mx-auto max-w-[1280px]">
+        <Suspense fallback={<GlobalMetadataSkeleton />}>
+          <GlobalMetadata />
+        </Suspense>
+        <TrendingHighlights />
+        <Suspense fallback={<ContextSkeleton perPage={100} />}>
+          <DynamicHomeSegment
+            deviceType={deviceType}
+            unverifiedPage={unverfiedPage}
+            category={CATEGORY}
+            perPage={PER_PAGE}
+          />
+        </Suspense>
+      </main>
+    </div>
   );
 }
