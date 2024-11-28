@@ -52,6 +52,30 @@ export function formatCurrency(
   }
 }
 
+export function formatCurrencyPlain(
+  currency: number,
+  MINPRECISION = 2,
+  MAXPRECISION = 2
+) {
+  if (currency >= 1) {
+    return toLocaleString(currency, MINPRECISION, MAXPRECISION);
+  } else if (currency > 0.000009999) {
+    // return toLocaleString(currency, MINPRECISION, MAXPRECISION);
+    const match = currency.toFixed(20).match(/0\.0*([123456789]{1}\d{1,3})/);
+    if (match) {
+      return match[0];
+    } else return 0;
+  } else {
+    // edge case 10390e-10 => 10390 * 10^-10 => 10390/ (10/10^10)
+    const match = currency.toFixed(20).match(/0\.0*([123456789]{1}\d{1,3})/);
+    if (match) {
+      const groupIndex = match[0].indexOf(match[1]);
+
+      return match[0];
+    } else return 0; //we never expect this, but just in case
+  }
+}
+
 export function formatPercentage(
   percentage: number,
   MIN_MAX_PRECISION = 2

@@ -1,10 +1,19 @@
 "use client";
 
-import LineChart from "@/components/LineChart";
+import CandlestickChart from "@/components/charts/CandlestickChart";
+import LineChart from "@/components/charts/LineChart";
+import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import { RelevantCoinData } from "@/lib/coinGecko";
 
 const CoinChart = ({ coin }: { coin: RelevantCoinData }) => {
-  return <LineChart sparklineData={coin.market_data.sparkline_7d.price} />;
+  return (
+    <>
+      <MediumSizeWrapper>
+        <LineChart coin={coin} />
+      </MediumSizeWrapper>
+      <CandlestickChart coin={coin} />
+    </>
+  );
 };
 
 export default CoinChart;
