@@ -243,6 +243,7 @@ export type RelevantCoinData = {
   image: {
     small: string;
   };
+  last_updated: string;
   market_cap_rank: number;
   market_data: {
     current_price: {

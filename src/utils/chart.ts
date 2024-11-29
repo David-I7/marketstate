@@ -1,4 +1,12 @@
-import { format, subDays } from "date-fns";
+import { RelevantCoinData } from "@/lib/coinGecko";
+import {
+  format,
+  subDays,
+  subHours,
+  getMinutes,
+  getHours,
+  subMinutes,
+} from "date-fns";
 
 export function getChartColor(sparklineData: number[]) {
   const start = sparklineData[0];
@@ -8,70 +16,69 @@ export function getChartColor(sparklineData: number[]) {
   if (start - end > 0) return "#E00033"; // Price decreasing color
 }
 
-export function getDailyLabels(sparklineData: number[]) {
-  const perDay = Math.ceil(sparklineData.length / 7);
+export function getDailyLabels(sparklineData: number[], UTCDate: string) {
+  const perDay = sparklineData.length / 7;
   let daysAgo = 6;
   let counter = 0;
   return sparklineData.map((price, index) => {
     if (counter === perDay) {
       counter = 0;
       daysAgo -= 1;
+    } else {
+      counter += 1;
     }
-    counter += 1;
+
     return format(subDays(new Date(), daysAgo), "d MMM");
   });
 }
+export function getHourlyLabels(sparklineData: number[], UTCDate: string) {
+  const perFourHour = Math.ceil((sparklineData.length - 1) / 7);
+  let hoursDif = 28;
+  let counter = 0;
+  const currentHour = getHours(UTCDate.toString());
+  const currentMinutes = getMinutes(UTCDate.toString());
+  return sparklineData.map((price, index) => {
+    if (counter === perFourHour) {
+      hoursDif -= 4;
+      counter = 0;
+    }
+    if (index !== 0) {
+      counter += 1;
+    }
 
-// export function getStepSize(sparklineData: number[]): number {
-//   const min = Math.min(...sparklineData);
-//   const max = Math.max(...sparklineData);
+    const formatDif = currentHour % 4;
+    const subAmount = hoursDif - (4 - formatDif === 4 ? 0 : 4 - formatDif);
+    if (getHours(subHours(UTCDate.toString(), subAmount - counter)) === 0) {
+      return format(
+        subMinutes(
+          subHours(UTCDate.toString(), subAmount - counter),
+          currentMinutes
+        ),
+        "d MMM"
+      );
+    }
 
-//   const dif = max - min;
-//   const stepSize = Math.round(dif / 5);
+    // if (index === sparklineData.length - 1)
+    //   return format(UTCDate.toString(), "h:mm a");
 
-//   if (stepSize < 1) {
-//     return stepSize;
-//   }
-
-//   if (stepSize >= 1 && stepSize < 2.5) {
-//     return 1;
-//   } else if (stepSize >= 2.5 && stepSize < 5) {
-//     return 2.5;
-//   } else if (stepSize >= 5 && stepSize < 10) {
-//     return 5;
-//   } else if (stepSize >= 10 && stepSize < 25) {
-//     return 10;
-//   } else if (stepSize >= 25 && stepSize < 50) {
-//     return 25;
-//   } else if (stepSize >= 50 && stepSize < 100) {
-//     return 50;
-//   } else if (stepSize >= 100 && stepSize < 250) {
-//     return 100;
-//   } else if (stepSize >= 250 && stepSize < 500) {
-//     return 250;
-//   } else if (stepSize >= 500 && stepSize < 1000) {
-//     return 500;
-//   } else if (stepSize >= 1000 && stepSize < 2500) {
-//     return 1000;
-//   } else if (stepSize >= 2500 && stepSize < 5000) {
-//     return 2500;
-//   } else if (stepSize >= 5000 && stepSize < 10000) {
-//     return 5000;
-//   } else if (stepSize >= 10000 && stepSize < 25000) {
-//     return 10000;
-//   } else if (stepSize >= 25000 && stepSize < 50000) {
-//     return 25000;
-//   } else if (stepSize >= 50000 && stepSize < 100000) {
-//     return 50000;
-//   } else {
-//     return 100000;
-//   }
-// }
+    return format(
+      subMinutes(
+        subHours(UTCDate.toString(), subAmount - counter),
+        currentMinutes
+      ),
+      "h:mm a"
+    );
+  });
+}
+export function get24hData(sparklineData: number[]) {
+  return sparklineData.slice(sparklineData.length - 28);
+}
 
 export function getMarketCapSparkline(
   sparklineData: number[],
   circulatingSupply: number
 ) {
+  //market cap is price of coin * circulating supply
   const marketCapSparkline: number[] = [];
 
   sparklineData.forEach((price) => {
@@ -79,4 +86,73 @@ export function getMarketCapSparkline(
   });
 
   return marketCapSparkline;
+}
+export function get24hMarketCapSparkline(
+  sparklineData: number[],
+  circulatingSupply: number
+) {
+  //market cap is price of coin * circulating supply
+
+  return getMarketCapSparkline(sparklineData, circulatingSupply).slice(
+    sparklineData.length - 28
+  );
+}
+
+export function getChartLabels(
+  dataType: "marketcap" | "price",
+  timeframe: "7d" | "24h",
+  coin: RelevantCoinData
+): string[] {
+  if (dataType === "price") {
+    if (timeframe === "7d")
+      return getDailyLabels(
+        coin.market_data.sparkline_7d.price,
+        coin.last_updated
+      );
+    else
+      return getHourlyLabels(
+        get24hData(coin.market_data.sparkline_7d.price),
+        coin.last_updated
+      );
+  } else {
+    if (timeframe === "7d")
+      return getDailyLabels(
+        getMarketCapSparkline(
+          coin.market_data.sparkline_7d.price,
+          coin.market_data.circulating_supply
+        ),
+        coin.last_updated
+      );
+    else
+      return getHourlyLabels(
+        get24hMarketCapSparkline(
+          coin.market_data.sparkline_7d.price,
+          coin.market_data.circulating_supply
+        ),
+        coin.last_updated
+      );
+  }
+}
+
+export function getSparklineData(
+  dataType: "marketcap" | "price",
+  timeframe: "7d" | "24h",
+  coin: RelevantCoinData
+): number[] {
+  if (dataType === "price") {
+    if (timeframe === "7d") {
+      return coin.market_data.sparkline_7d.price;
+    } else return get24hData(coin.market_data.sparkline_7d.price);
+  } else {
+    if (timeframe === "7d") {
+      return getMarketCapSparkline(
+        coin.market_data.sparkline_7d.price,
+        coin.market_data.circulating_supply
+      );
+    } else
+      return get24hMarketCapSparkline(
+        coin.market_data.sparkline_7d.price,
+        coin.market_data.circulating_supply
+      );
+  }
 }

@@ -1,17 +1,19 @@
 "use client";
 
 import CandlestickChart from "@/components/charts/CandlestickChart";
-import LineChart from "@/components/charts/LineChart";
-import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import { RelevantCoinData } from "@/lib/coinGecko";
+import dynamic from "next/dynamic";
+
+const LineChart = dynamic(() => import("@/components/charts/LineChart"), {
+  ssr: false,
+});
 
 const CoinChart = ({ coin }: { coin: RelevantCoinData }) => {
   return (
     <>
-      <MediumSizeWrapper>
-        <LineChart coin={coin} />
-      </MediumSizeWrapper>
-      <CandlestickChart coin={coin} />
+      <LineChart coin={coin} dataType="marketcap" timeframe="24h" />
+
+      {/* <CandlestickChart coin={coin} /> */}
     </>
   );
 };

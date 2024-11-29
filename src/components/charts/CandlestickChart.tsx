@@ -51,7 +51,6 @@ export default function CandlestickChart({ coin }: { coin: RelevantCoinData }) {
         labels: ["Mon", "Tue"], // X-axis labels
         datasets: [
           {
-            label: "Stock Price",
             data: [
               { x: startingDate, o: 70, h: 75, l: 65, c: 72 }, // Open, High, Low, Close
               { x: oneDay, o: 72, h: 80, l: 68, c: 77 },
@@ -71,6 +70,7 @@ export default function CandlestickChart({ coin }: { coin: RelevantCoinData }) {
               down: "red",
               unchanged: "grey",
             },
+            pointStyle: "circle",
             barThickness: 10,
             // color: {
             //   up: "rgba(75, 192, 192, 0.8)", // Upward candle color
@@ -83,19 +83,23 @@ export default function CandlestickChart({ coin }: { coin: RelevantCoinData }) {
       options: {
         responsive: true,
         plugins: {
+          legend: {
+            display: false,
+          },
           tooltip: {
             intersect: true,
-            callbacks: {
-              label: (context) => {
-                const { o, h, l, c } = context.raw as {
-                  o: number;
-                  h: number;
-                  l: number;
-                  c: number;
-                };
-                return `Open: ${o}, High: ${h}, Low: ${l}, Close: ${c}`;
-              },
-            },
+            position: "nearest",
+            // callbacks: {
+            //   label: (context) => {
+            //     const { o, h, l, c } = context.raw as {
+            //       o: number;
+            //       h: number;
+            //       l: number;
+            //       c: number;
+            //     };
+            //     return `Open: ${o}, High: ${h}, Low: ${l}, Close: ${c}`;
+            //   },
+            // },
           },
         },
         scales: {
