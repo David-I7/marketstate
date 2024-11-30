@@ -2,7 +2,7 @@
 import Percentage from "@/components/Percentage";
 import { RelevantHeatmapData } from "@/lib/coinGecko";
 import { formatCurrency, formatPercentage } from "@/utils/numbers";
-import React, { Suspense, useState } from "react";
+import React, { MouseEvent, Suspense, useState } from "react";
 import { getCellColor } from "./Heatmap";
 import Link from "next/link";
 import TooltipContainer from "@/components/TooltipContainer";
@@ -14,12 +14,14 @@ const HeatmapTooltip = lazy(() => import("./HeatmapTooltip"));
 const HeatmapItemOne = ({ data }: { data: RelevantHeatmapData }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const tooltipId = `tooltip_heatmap_for_${data.symbol}`;
+
   const toggleVisibility = () => {
     setIsOpen(!isOpen);
   };
   return (
     <div className="heatmap-item">
       <TooltipContainer
+        toggleVisibility={toggleVisibility}
         onMouseMove={onMouseMoveHeatmap}
         toolTip={
           <Suspense fallback={<></>}>
@@ -27,7 +29,6 @@ const HeatmapItemOne = ({ data }: { data: RelevantHeatmapData }) => {
           </Suspense>
         }
         isOpen={isOpen}
-        toggleVisibility={toggleVisibility}
         tooltipId={tooltipId}
         style={{ width: "100%", height: "100%" }}
       >

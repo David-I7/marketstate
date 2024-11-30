@@ -78,8 +78,8 @@ img {
   /* TEXT | ICONS | BUTTONS */
   --color-text-primary: #2d5dff;
   --color-text-secondary: #333;
-  --color-text-price-increasing: #328016;
-  --color-text-price-decresing: #bf2246;
+  --color-text-price-increasing: #13be49;
+  --color-text-price-decresing: #e00033;
   --color-text-price-increasing-large: #387920;
   --color-text-price-decresing-large: #ad1f3f;
   --color-text-neutral-change: #777;
@@ -437,6 +437,15 @@ th:hover .sort-arrow {
 ::-webkit-scrollbar-track {
   background-color: var(--color-container-surface-low);
   border-radius: 0.5rem;
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
 }
 
 @supports (scrollbar-width: 1rem) {

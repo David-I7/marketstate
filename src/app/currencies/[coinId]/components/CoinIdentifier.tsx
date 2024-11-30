@@ -1,0 +1,37 @@
+import AddToWatchlist from "./watchlist/AddToWatchlist";
+import Percentage from "@/components/Percentage";
+import RankBadge from "@/components/RankBadge";
+import { RelevantCoinData } from "@/lib/coinGecko";
+import { formatCurrency } from "@/utils/numbers";
+import React from "react";
+
+const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
+  return (
+    <section className="flex flex-col gap-2">
+      <div className="flex justify-between items-center">
+        <div className="grid grid-cols-[24px_auto_auto_auto] place-items-center">
+          <img
+            src={coin.image.small}
+            alt={`${coin.name} logo`}
+            className="rounded-full object-cover"
+          />
+          <div className="font-medium pl-2 pr-1">{coin.name}</div>
+          <div className="text-on-surface-body-varient-lowest font-body-xs pr-2">
+            {coin.symbol.toUpperCase()}
+          </div>
+
+          <RankBadge style={{ fontSize: "12px" }} rank={coin.market_cap_rank} />
+        </div>
+        <AddToWatchlist coin={coin} />
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="font-body-l font-medium">
+          {formatCurrency(coin.market_data.current_price.usd)}
+        </div>
+        <Percentage percentage={coin.market_data.price_change_percentage_24h} />
+      </div>
+    </section>
+  );
+};
+
+export default CoinIdentifier;

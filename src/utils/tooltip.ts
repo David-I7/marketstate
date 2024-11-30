@@ -137,10 +137,11 @@ function getBottomOverflow(
 
 export function onMouseMoveHeatmap(e: MouseEvent): void {
   const tooltipContainer = e.currentTarget as HTMLDivElement;
-  const tooltipContainerPosition = tooltipContainer.getBoundingClientRect()!;
   const tooltip = tooltipContainer.children[1] as HTMLDivElement | undefined;
   if (!tooltip) return;
 
+  tooltip.classList.remove("hidden");
+  tooltip.classList.add("flex");
   const viewportCenter = Math.floor(window.innerWidth / 2);
   const offsetX = 16;
   const offsetY = 24;

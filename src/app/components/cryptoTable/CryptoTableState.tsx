@@ -20,6 +20,7 @@ const CryptoTableState = () => {
     page,
     perPage,
     deviceTypeWidth,
+    deviceType,
     category,
     paginatedCoins,
     totalResults,
@@ -42,6 +43,7 @@ const CryptoTableState = () => {
   return (
     <CryptoTableProvider>
       <FilterChipBar
+        deviceType={deviceType}
         perPage={perPage}
         category={category}
         startTransition={startTransition}
@@ -68,7 +70,7 @@ export default CryptoTableState;
 function useTableState() {
   const { page, perPage, category, paginatedCoins, totalResults, coinIds } =
     useContext(HomeContext);
-  const { size } = useContext(WindowContext);
+  const { deviceType, size } = useContext(WindowContext);
 
   return {
     page,
@@ -77,5 +79,6 @@ function useTableState() {
     category,
     paginatedCoins,
     totalResults,
+    deviceType,
   };
 }

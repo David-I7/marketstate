@@ -27,49 +27,21 @@ export default async function Home({ searchParams }: Props) {
   } = validateHomeRequest(page, perPage, UAHeader, category);
 
   return (
-<<<<<<< HEAD
-    <>
-      <div className="md:ml-20">
-        <main className="mt-32 mx-auto max-w-[1280px]">
-          <Suspense fallback={<GlobalMetadataSkeleton />}>
-            <GlobalMetadata />
-          </Suspense>
-          <TrendingHighlights />
-          <Suspense fallback={<ContextSkeleton perPage={100} />}>
-            <DynamicHomeSegment
-              deviceType={deviceType}
-              unverifiedPage={unverfiedPage}
-=======
-    // <TestFeatures />
-    <WindowProvider deviceType={deviceType}>
-      <HomeProvider perPage={PER_PAGE} page={PAGE} category={CATEGORY}>
-        <Header perPage={PER_PAGE} page={PAGE} category={CATEGORY} />
-        <NavRail selectedIndex={0} />
-        <NavDrawer selectedIndex={0} />
-        <div className="md:ml-20">
-          <main className="mt-32 mx-auto max-w-[1280px]">
-            <Suspense fallback={"Loading..."}>
-              <GlobalMetadata />
-            </Suspense>
-            <TrendingHighlights />
-
-            <CryptoCurrencies
-              page={PAGE}
-              perPage={PER_PAGE}
->>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
-              category={CATEGORY}
-              perPage={PER_PAGE}
-            />
-<<<<<<< HEAD
-          </Suspense>
-        </main>
-      </div>
-    </>
-=======
-          </main>
-        </div>
-      </HomeProvider>
-    </WindowProvider>
->>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
+    <div className="md:ml-20">
+      <main className="mt-32 mx-auto max-w-[1280px]">
+        <Suspense fallback={<GlobalMetadataSkeleton />}>
+          <GlobalMetadata />
+        </Suspense>
+        <TrendingHighlights />
+        <Suspense fallback={<ContextSkeleton perPage={100} />}>
+          <DynamicHomeSegment
+            deviceType={deviceType}
+            unverifiedPage={unverfiedPage}
+            category={CATEGORY}
+            perPage={PER_PAGE}
+          />
+        </Suspense>
+      </main>
+    </div>
   );
 }
