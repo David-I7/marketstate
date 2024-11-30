@@ -342,12 +342,12 @@ export default function LineChart({
         },
         scales: {
           x: {
-            // Use "linear" for continuous numeric data or "time" for dates
             grid: {
               display: false,
             },
             ticks: {
-              maxTicksLimit: inRangeSmall ? 3 : 7,
+              align: "start",
+              maxTicksLimit: inRangeSmall ? 3 : 6,
             },
           },
 
@@ -359,7 +359,7 @@ export default function LineChart({
             ticks: {
               display: inRangeSmall ? false : true,
               maxTicksLimit: 6,
-              align: "inner",
+              align: "center",
               callback: function (value, index, values) {
                 // Custom formatting function for y-axis labels
                 if ((value as number) >= 1)
@@ -378,7 +378,7 @@ export default function LineChart({
         chart.options.scales!.x!.ticks!.maxTicksLimit! = 3;
       } else {
         chart.options.scales!.y!.ticks!.display = true;
-        chart.options.scales!.x!.ticks!.maxTicksLimit! = 7;
+        chart.options.scales!.x!.ticks!.maxTicksLimit! = 6;
       }
     };
     handleResize();

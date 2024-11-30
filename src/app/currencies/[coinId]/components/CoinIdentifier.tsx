@@ -25,7 +25,7 @@ const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
         <AddToWatchlist coin={coin} />
       </div>
       <div className="flex items-center gap-2">
-        <div className="font-body-l">
+        <div className="font-body-l font-medium">
           {formatCurrency(coin.market_data.current_price.usd)}
         </div>
         <Percentage percentage={coin.market_data.price_change_percentage_24h} />

@@ -17,7 +17,7 @@ export function getChartColor(sparklineData: number[]) {
 }
 
 export function getDailyLabels(sparklineData: number[], UTCDate: string) {
-  const perDay = sparklineData.length / 7;
+  const perDay = Math.ceil(sparklineData.length / 7);
   let daysAgo = 6;
   let counter = 0;
   return sparklineData.map((price, index) => {
@@ -28,17 +28,17 @@ export function getDailyLabels(sparklineData: number[], UTCDate: string) {
       counter += 1;
     }
 
-    return format(subDays(new Date(), daysAgo), "d MMM");
+    return format(subDays(UTCDate.toString(), daysAgo), "d MMM");
   });
 }
 export function getHourlyLabels(sparklineData: number[], UTCDate: string) {
-  const perFourHour = Math.ceil((sparklineData.length - 1) / 7);
+  const perTwoHour = sparklineData.length / 7;
   let hoursDif = 28;
   let counter = 0;
   const currentHour = getHours(UTCDate.toString());
   const currentMinutes = getMinutes(UTCDate.toString());
   return sparklineData.map((price, index) => {
-    if (counter === perFourHour) {
+    if (counter === perTwoHour) {
       hoursDif -= 4;
       counter = 0;
     }
@@ -48,30 +48,131 @@ export function getHourlyLabels(sparklineData: number[], UTCDate: string) {
 
     const formatDif = currentHour % 4;
     const subAmount = hoursDif - (4 - formatDif === 4 ? 0 : 4 - formatDif);
-    if (getHours(subHours(UTCDate.toString(), subAmount - counter)) === 0) {
-      return format(
-        subMinutes(
-          subHours(UTCDate.toString(), subAmount - counter),
-          currentMinutes
-        ),
-        "d MMM"
-      );
+
+    const subtractedDate = subHours(UTCDate.toString(), subAmount - counter);
+
+    if (getHours(subtractedDate) === 0) {
+      return format(subMinutes(subtractedDate, currentMinutes), "d MMM");
     }
 
-    // if (index === sparklineData.length - 1)
-    //   return format(UTCDate.toString(), "h:mm a");
-
-    return format(
-      subMinutes(
-        subHours(UTCDate.toString(), subAmount - counter),
-        currentMinutes
-      ),
-      "h:mm a"
-    );
+    return format(subMinutes(subtractedDate, currentMinutes), "h:mm a");
   });
 }
 export function get24hData(sparklineData: number[]) {
   return sparklineData.slice(sparklineData.length - 28);
+}
+
+export type CandleStickData = {
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  x: number;
+};
+
+export function get7dPriceCandleStickData(
+  sparklineData: number[],
+  UTCDate: string
+): CandleStickData[] {
+  let CandleStickData: CandleStickData[] = [];
+  const perDayData = Math.ceil(sparklineData.length / 7);
+  let dayEnd = perDayData;
+  let dayStart = 0;
+  let periodEnd = 0;
+  let periodStart = 0;
+  let daysAgo = 7;
+
+  while (dayStart < sparklineData.length) {
+    const oneDayData = sparklineData.slice(
+      dayStart === 0 ? 0 : dayStart - 1,
+      dayEnd === perDayData * 7 ? 1000 : dayEnd
+    );
+
+    const perPeriod = Math.floor(oneDayData.length / 6);
+    periodStart = 0;
+    periodEnd = perPeriod;
+    let counter = 0;
+    while (periodStart < oneDayData.length) {
+      const hourlyPeriodData = oneDayData.slice(
+        periodStart === 0 ? 0 : periodStart - 1,
+        periodEnd === perPeriod * 6 ? 1000 : periodEnd
+      );
+
+      const o = hourlyPeriodData[0];
+      const c = hourlyPeriodData[hourlyPeriodData.length - 1];
+
+      const { h, l } = hourlyPeriodData.reduce(
+        (acc, price) => {
+          if (price > acc.h) {
+            acc.h = price;
+          }
+          if (price < acc.l) {
+            acc.l = price;
+          }
+
+          return acc;
+        },
+        {
+          h: Number.NEGATIVE_INFINITY,
+          l: Number.POSITIVE_INFINITY,
+        }
+      );
+
+      const x = subHours(UTCDate.toString(), daysAgo * 24 - counter).getTime();
+
+      counter += 4;
+
+      const candleStickData = {
+        o,
+        h,
+        l,
+        c,
+        x,
+      };
+
+      CandleStickData.push(candleStickData);
+
+      periodStart = periodEnd === perPeriod * 6 ? 1000 : periodEnd;
+      periodEnd += perPeriod;
+    }
+
+    dayStart = perDayData * 7 === dayEnd ? 1000 : dayEnd;
+    dayEnd += perDayData;
+    daysAgo -= 1;
+  }
+
+  return CandleStickData;
+}
+
+export function getCandleStickData(
+  coin: RelevantCoinData,
+  dataType: "marketcap" | "price"
+): CandleStickData[] {
+  if (dataType === "price") {
+    return get7dPriceCandleStickData(
+      coin.market_data.sparkline_7d.price,
+      coin.last_updated
+    );
+  } else {
+    return get7dMarketCapCandleStickData(
+      coin.market_data.sparkline_7d.price,
+      coin.last_updated,
+      coin.market_data.circulating_supply
+    );
+  }
+}
+
+export function get7dMarketCapCandleStickData(
+  sparklineData: number[],
+  UTCDate: string,
+  circulatingSupply: number
+): CandleStickData[] {
+  const marketCapSparkline = getMarketCapSparkline(
+    sparklineData,
+    circulatingSupply
+  );
+
+  return get7dPriceCandleStickData(marketCapSparkline, UTCDate);
 }
 
 export function getMarketCapSparkline(

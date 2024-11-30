@@ -7,13 +7,19 @@ import dynamic from "next/dynamic";
 const LineChart = dynamic(() => import("@/components/charts/LineChart"), {
   ssr: false,
 });
+const CandleStickChart = dynamic(
+  () => import("@/components/charts/LineChart"),
+  {
+    ssr: false,
+  }
+);
 
 const CoinChart = ({ coin }: { coin: RelevantCoinData }) => {
   return (
     <>
-      <LineChart coin={coin} dataType="marketcap" timeframe="24h" />
+      <LineChart coin={coin} dataType="marketcap" timeframe="7d" />
 
-      {/* <CandlestickChart coin={coin} /> */}
+      {/* <CandlestickChart dataType="marketcap" coin={coin} /> */}
     </>
   );
 };
