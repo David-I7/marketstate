@@ -34,9 +34,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${poppins.variable} font-regular`}>
         <NavContextProvider>
+<<<<<<< HEAD
           <NavRail />
           <NavDrawer />
           <Header />
+=======
+>>>>>>> 9c9f69b34752efc381f5eb50a83b30c1a01ebca5
           {children}
           <FabSmall />
           <Footer />
