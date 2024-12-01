@@ -1,8 +1,15 @@
 "use client";
-
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { RelevantCoinData } from "@/lib/coinGecko";
-import { getChartLabels, getSparklineData } from "@/utils/chart";
+import {
+  createAboveGradient,
+  createBelowGradient,
+  getChartLabels,
+  getFormatedText,
+  getGradient,
+  getSparklineData,
+  marketCapGradient,
+} from "@/utils/chart";
 import { formatCompactNumber, formatCurrencyPlain } from "@/utils/numbers";
 import {
   Chart as ChartJS,
@@ -15,15 +22,7 @@ import {
   CategoryScale,
   LinearScale,
   PointElement,
-  ChartArea,
-  BubbleDataPoint,
-  Point,
-  ChartTypeRegistry,
-  ChartData,
-  CoreScaleOptions,
-  Scale,
   Plugin,
-  FinancialDataPoint,
 } from "chart.js";
 import { useRef, useEffect } from "react";
 
@@ -38,54 +37,6 @@ ChartJS.register(
   PointElement,
   Filler
 );
-
-function getFormatedText(
-  dataType: "marketcap" | "price",
-  targetText: number
-): string {
-  if (dataType === "price") {
-    return targetText < 1
-      ? `$${formatCurrencyPlain(targetText)}`
-      : `$${formatCurrencyPlain(targetText, 0, 0)}`;
-  } else {
-    return `$${formatCompactNumber(targetText)}`;
-  }
-}
-
-function getGradient(
-  ctx: CanvasRenderingContext2D,
-  chartArea: ChartArea,
-  data: ChartData<
-    keyof ChartTypeRegistry,
-    (
-      | number
-      | [number, number]
-      | Point
-      | BubbleDataPoint
-      | FinancialDataPoint
-      | null
-    )[],
-    unknown
-  >,
-  scales: {
-    [key: string]: Scale<CoreScaleOptions>;
-  }
-) {
-  const { bottom } = chartArea;
-  const { y } = scales;
-  const gradientBorder = ctx.createLinearGradient(0, 0, 0, bottom);
-  let shift = y.getPixelForValue(data.datasets[0].data[0] as number) / bottom;
-  if (shift > 1) {
-    shift = 1;
-  } else if (shift < 0) {
-    shift = 0;
-  }
-  gradientBorder.addColorStop(0, "#13BE49");
-  gradientBorder.addColorStop(shift, "#13BE49");
-  gradientBorder.addColorStop(shift, "#E00033");
-  gradientBorder.addColorStop(1, "#E00033");
-  return gradientBorder;
-}
 
 const openPrice = (
   dataType: "marketcap" | "price" = "price",
@@ -231,39 +182,17 @@ export default function LineChart({
   timeframe?: "24h" | "7d";
   dataType?: "marketcap" | "price";
 }) {
-  const chartRef = useRef<HTMLCanvasElement>(null);
+  const lineChart = useRef<HTMLCanvasElement>(null);
   const inRangeSmall = useWindowSizeSsrFalse(640, 0);
   useEffect(() => {
-    const ctx = chartRef.current!.getContext("2d")!;
-
-    // Create gradients
-    const createAboveGradient = (ctx: CanvasRenderingContext2D) => {
-      const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
-      gradient.addColorStop(0, "#13BE4960");
-      gradient.addColorStop(1, "#13BE4910");
-      return gradient;
-    };
-
-    const marketCapGradient = (ctx: CanvasRenderingContext2D) => {
-      const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
-      gradient.addColorStop(0, "#2d5dff60");
-      gradient.addColorStop(1, "#2d5dff10");
-      return gradient;
-    };
-
-    const createBelowGradient = (ctx: CanvasRenderingContext2D) => {
-      const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
-      gradient.addColorStop(0, "#E0003310");
-      gradient.addColorStop(1, "#E0003360");
-      return gradient;
-    };
+    const ctx = lineChart.current!.getContext("2d")!;
 
     const aboveGradient = createAboveGradient(ctx);
     const belowGradient = createBelowGradient(ctx);
 
     const chartData = getSparklineData(dataType, timeframe, coin);
 
-    const chart = new ChartJS(chartRef.current!, {
+    const chart = new ChartJS(lineChart.current!, {
       type: "line",
       data: {
         labels: getChartLabels(dataType, timeframe, coin),
@@ -307,7 +236,7 @@ export default function LineChart({
       },
       plugins: [openPrice(dataType, coin.symbol)],
       options: {
-        aspectRatio: 16 / 9,
+        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         plugins: {
           legend: {
             display: false,
@@ -345,9 +274,10 @@ export default function LineChart({
             grid: {
               display: false,
             },
+
             ticks: {
               align: "start",
-              maxTicksLimit: inRangeSmall ? 3 : 6,
+              maxTicksLimit: inRangeSmall ? 3 : 7,
             },
           },
 
@@ -372,23 +302,15 @@ export default function LineChart({
       },
     });
 
-    const handleResize = () => {
-      if (inRangeSmall) {
-        chart.options.scales!.y!.ticks!.display = false;
-        chart.options.scales!.x!.ticks!.maxTicksLimit! = 3;
-      } else {
-        chart.options.scales!.y!.ticks!.display = true;
-        chart.options.scales!.x!.ticks!.maxTicksLimit! = 6;
-      }
-    };
-    handleResize();
-
     return () => chart.destroy();
   }, [inRangeSmall, timeframe, dataType]);
 
   return (
-    <div className="min-w-72 aspect-video">
-      <canvas id="chartRef" ref={chartRef}></canvas>
+    <div
+      style={{ aspectRatio: inRangeSmall ? "16 / 12" : "16/9" }}
+      className="min-w-72"
+    >
+      <canvas id="lineChart" ref={lineChart}></canvas>
     </div>
   );
 }

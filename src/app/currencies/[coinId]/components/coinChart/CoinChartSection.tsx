@@ -1,13 +1,12 @@
 import { RelevantCoinData } from "@/lib/coinGecko";
 import React from "react";
-import CoinChart from "./CoinChart";
+import CoinChartState from "./CoinChartState";
 
 const CoinChartSection = ({ coin }: { coin: RelevantCoinData }) => {
   return (
     <section>
-      <h2>{coin.name} to USD chart</h2>
-
-      <CoinChart coin={coin} />
+      <h2 className="mb-4">{coin.name} to USD chart</h2>
+      <CoinChartState coin={coin} />
     </section>
   );
 };
