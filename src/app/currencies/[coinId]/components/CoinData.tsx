@@ -3,6 +3,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import CoinIdentifier from "./CoinIdentifier";
 import CoinChartSection from "./coinChart/CoinChartSection";
+import CoinPriceConverter from "./CoinPriceConverter";
 
 const CoinData = async ({ coinId }: { coinId: string }) => {
   const { data, error } = await getCoinDataFacade(coinId);
@@ -20,6 +21,7 @@ const CoinData = async ({ coinId }: { coinId: string }) => {
       <section className="main-max">
         <CoinIdentifier coin={data!} />
         <CoinChartSection coin={data!} />
+        <CoinPriceConverter coin={data!} />
       </section>
     </>
   );
