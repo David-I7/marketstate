@@ -1,13 +1,8 @@
 "use client";
 import SortArrow from "@/components/SortArrow";
-import {
-  PaginatedExchangeData,
-  RelevantExhangeData,
-} from "@/lib/coinMarketCap";
-import { formatCompactNumber, toLocaleString } from "@/utils/numbers";
+import { PaginatedExchangeData } from "@/lib/coinMarketCap";
 import { shellSort } from "@/utils/performance";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MdOpenInNew } from "react-icons/md";
 import ExchangeTableRow from "./ExchangeTableRow";
 import { TableTHLookup } from "@/data/table/exchangeTable";
 

@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import CoinIdentifier from "./CoinIdentifier";
 import CoinChartSection from "./coinChart/CoinChartSection";
 import CoinPriceConverter from "./CoinPriceConverter";
+import CoinStatistics from "./CoinStatistics";
+import CoinInfo from "./CoinInfo";
+import CoinMarketsTable from "./CoinMarketsTable";
 
 const CoinData = async ({ coinId }: { coinId: string }) => {
   const { data, error } = await getCoinDataFacade(coinId);
@@ -22,6 +25,9 @@ const CoinData = async ({ coinId }: { coinId: string }) => {
         <CoinIdentifier coin={data!} />
         <CoinChartSection coin={data!} />
         <CoinPriceConverter coin={data!} />
+        <CoinStatistics coin={data!} />
+        <CoinInfo coin={data!} />
+        <CoinMarketsTable coin={data!} />
       </section>
     </>
   );
