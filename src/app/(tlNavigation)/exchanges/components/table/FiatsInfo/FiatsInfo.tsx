@@ -23,7 +23,6 @@ const FiatsInfo = ({
   searchInput,
   ariaControlsId,
 }: FiatsInfoProps) => {
-  console.log(filteredFiats);
   return (
     <BottomSheet
       height="75vh"

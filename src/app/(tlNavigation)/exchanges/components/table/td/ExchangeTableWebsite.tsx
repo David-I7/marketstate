@@ -5,6 +5,7 @@ const ExchangeTableWebsite = ({ exchange }: DynamicTDProps) => {
   return (
     <td>
       <a
+        target="_blank"
         className="font-medium text-primary flex gap-1 items-center"
         href={exchange.urls.website[0]}
       >

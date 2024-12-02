@@ -1,4 +1,4 @@
-import React, { ReactElement, useState } from "react";
+import React, { ReactElement, ReactNode, useState } from "react";
 import { createPortal } from "react-dom";
 
 type FilterChipProps = {
@@ -6,10 +6,11 @@ type FilterChipProps = {
   leadingIcon?: ReactElement;
   isOpen: boolean;
   toggleState: () => void;
-  label: string;
+  label: ReactNode;
   id?: string;
   children?: ReactElement;
   hasTransform?: boolean;
+  style?: React.CSSProperties;
 };
 
 const FilterChipDD = ({
@@ -21,6 +22,7 @@ const FilterChipDD = ({
   toggleState,
   isOpen,
   hasTransform = false,
+  style,
 }: FilterChipProps) => {
   const padding =
     leadingIcon && trailingIcon
@@ -34,12 +36,14 @@ const FilterChipDD = ({
   return (
     <>
       <button
+        style={style}
         aria-controls={id}
         aria-haspopup={isOpen}
         onClick={toggleState}
         className={`${padding} bg-surface-container-normal h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}
       >
         {leadingIcon}
+
         {label}
         {trailingIcon}
       </button>

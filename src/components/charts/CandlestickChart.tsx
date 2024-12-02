@@ -9,20 +9,19 @@ import {
 } from "chartjs-chart-financial";
 import {
   Chart as ChartJS,
-  LineController,
-  LineElement,
   Tooltip,
   Title,
-  Legend,
   Filler,
-  CategoryScale,
   LinearScale,
-  PointElement,
   TimeScale,
   FinancialParsedData,
 } from "chart.js";
 import { RelevantCoinData } from "@/lib/coinGecko";
-import { CandleStickData, getCandleStickData } from "@/utils/chart";
+import {
+  CandleStickData,
+  getBarThickness,
+  getCandleStickData,
+} from "@/utils/chart";
 import format from "date-fns/format";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 
@@ -41,20 +40,22 @@ ChartJS.register(
 export default function CandlestickChart({
   coin,
   dataType = "price",
+  timeframe = "7d",
 }: {
   coin: RelevantCoinData;
   dataType?: "marketcap" | "price";
+  timeframe?: "24h" | "7d";
 }) {
-  const chartContainer = useRef<HTMLCanvasElement>(null);
+  const candlestickChart = useRef<HTMLCanvasElement>(null);
   const inRangeSmall = useWindowSizeSsrFalse(640, 0);
   useEffect(() => {
-    const chart = new ChartJS(chartContainer.current!, {
+    const chart = new ChartJS(candlestickChart.current!, {
       type: "candlestick",
       data: {
         datasets: [
           {
-            data: getCandleStickData(coin, dataType),
-            borderColor: "rgba(0, 0, 0, 0.5)", // Outline color
+            data: getCandleStickData(coin, dataType, timeframe),
+            borderColor: "rgba(0, 0, 0, 0.5)",
             borderWidth: 0,
             backgroundColors: {
               up: dataType === "price" ? "#13BE49" : "#2d5dff",
@@ -67,13 +68,12 @@ export default function CandlestickChart({
               unchanged: dataType === "price" ? "#13BE49" : "#2d5dff",
             },
 
-            barThickness: inRangeSmall ? 6 : 10,
-            minBarLength: 20,
+            barThickness: getBarThickness(timeframe, inRangeSmall),
           },
         ],
       },
       options: {
-        aspectRatio: 16 / 12,
+        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         responsive: true,
         plugins: {
           legend: {
@@ -120,7 +120,7 @@ export default function CandlestickChart({
           x: {
             type: "time",
             time: {
-              tooltipFormat: "d MMM",
+              tooltipFormat: "d MMM                         h:mm a",
             },
 
             grid: {
@@ -130,6 +130,10 @@ export default function CandlestickChart({
               align: "start",
               maxTicksLimit: 7,
               callback(tickValue, index, ticks) {
+                if (timeframe === "24h") {
+                  return format(tickValue, "h:mm a");
+                }
+
                 return format(tickValue, "d MMM");
               },
             },
@@ -156,11 +160,14 @@ export default function CandlestickChart({
     });
 
     return () => chart.destroy();
-  }, [inRangeSmall, dataType]);
+  }, [inRangeSmall, dataType, timeframe]);
 
   return (
-    <div className="min-w-[320px] aspect-[16/12]">
-      <canvas id="chartContainer" ref={chartContainer}></canvas>
+    <div
+      style={{ aspectRatio: inRangeSmall ? "1" : "16/12" }}
+      className="min-w-72"
+    >
+      <canvas id="candlestickChart" ref={candlestickChart}></canvas>
     </div>
   );
 }
