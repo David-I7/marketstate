@@ -7,16 +7,16 @@ import React from "react";
 
 const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-2 mb-8">
       <div className="flex justify-between items-center">
-        <div className="grid grid-cols-[24px_auto_auto_auto] place-items-center">
+        <div className="grid grid-cols-[36px_auto_auto_auto] place-items-center">
           <img
             src={coin.image.small}
             alt={`${coin.name} logo`}
             className="rounded-full object-cover"
           />
-          <div className="font-medium pl-2 pr-1">{coin.name}</div>
-          <div className="text-on-surface-body-varient-lowest font-body-xs pr-2">
+          <div className="font-medium font-body-l pl-2 pr-1">{coin.name}</div>
+          <div className="text-on-surface-body-varient-lowest font-body-s pl-1 pr-2">
             {coin.symbol.toUpperCase()}
           </div>
 
@@ -25,7 +25,7 @@ const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
         <AddToWatchlist coin={coin} />
       </div>
       <div className="flex items-center gap-2">
-        <div className="font-body-l font-medium">
+        <div className="text-2xl font-medium">
           {formatCurrency(coin.market_data.current_price.usd)}
         </div>
         <Percentage percentage={coin.market_data.price_change_percentage_24h} />
