@@ -236,7 +236,6 @@ export default function LineChart({
       },
       plugins: [openPrice(dataType, coin.symbol)],
       options: {
-        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         plugins: {
           legend: {
             display: false,
@@ -306,10 +305,7 @@ export default function LineChart({
   }, [inRangeSmall, timeframe, dataType]);
 
   return (
-    <div
-      style={{ aspectRatio: inRangeSmall ? "16 / 12" : "16/9" }}
-      className="min-w-72"
-    >
+    <div className="min-w-72 aspect-[16/12] w-full sm:aspect-video">
       <canvas id="lineChart" ref={lineChart}></canvas>
     </div>
   );

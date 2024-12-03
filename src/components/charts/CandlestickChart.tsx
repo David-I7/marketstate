@@ -73,7 +73,6 @@ export default function CandlestickChart({
         ],
       },
       options: {
-        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         responsive: true,
         plugins: {
           legend: {
@@ -163,10 +162,7 @@ export default function CandlestickChart({
   }, [inRangeSmall, dataType, timeframe]);
 
   return (
-    <div
-      style={{ aspectRatio: inRangeSmall ? "1" : "16/12" }}
-      className="min-w-72"
-    >
+    <div className="min-w-72 aspect-[16/12] w-full sm:aspect-video">
       <canvas id="candlestickChart" ref={candlestickChart}></canvas>
     </div>
   );
