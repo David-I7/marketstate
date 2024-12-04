@@ -4,15 +4,14 @@ import { formatCompactNumber, formatCurrency } from "@/utils/numbers";
 import {
   differenceInCalendarDays,
   differenceInCalendarMonths,
-  differenceInCalendarYears,
   format,
 } from "date-fns";
 import React from "react";
 
 const CoinStatistics = ({ coin }: { coin: RelevantCoinData }) => {
   return (
-    <section className="mt-8">
-      <h2 className="mb-4">{coin.name} Statistics</h2>
+    <section className="mt-8 lg:order-1">
+      <h2 className="mb-4 lg:text-xl lg:mb-1">{coin.name} Statistics</h2>
       <ul className="font-body-s">
         <li className="py-1 border-b border-outline-varient min-h-14 flex items-center justify-between">
           <div className="">Market cap</div>

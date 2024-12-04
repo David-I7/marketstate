@@ -34,6 +34,7 @@ const config: Config = {
         "price-increasing-large": "#387920",
         "price-decreasing-large": "#AD1F3F",
         "price-neutral": "#777",
+        yellow: "#EECB53",
         "primary-container": "#96aeff",
         "secondary-container": "#999999",
         "error-container": "#ffcad6",

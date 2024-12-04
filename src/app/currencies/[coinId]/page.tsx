@@ -1,4 +1,3 @@
-import TestChart from "@/test/components/TestFeatures";
 import CoinData from "./components/CoinData";
 
 export default async function CoinPage({
@@ -11,7 +10,6 @@ export default async function CoinPage({
       <main className="mt-[88px] mx-auto max-w-[1280px]">
         <CoinData coinId={(await params).coinId} />
       </main>
-      {/* <TestChart /> */}
     </div>
   );
 }

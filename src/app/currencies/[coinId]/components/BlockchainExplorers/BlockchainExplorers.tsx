@@ -5,9 +5,11 @@ import React, { Suspense, useState } from "react";
 import FilterChipLink from "../FilterChipLink";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
-import BlockchainExplorersBS from "./BlockchainExplorersBS";
-import BlockchainExplorersMenu from "./BlockchainExplorersMenu";
 import ScrimFallback from "@/app/components/highlights/ScrimFallback";
+import { lazy } from "react";
+
+const BlockchainExplorersMenu = lazy(() => import("./BlockchainExplorersMenu"));
+const BlockchainExplorersBS = lazy(() => import("./BlockchainExplorersBS"));
 
 const BlockchainExplorers = ({
   blockchainSites,

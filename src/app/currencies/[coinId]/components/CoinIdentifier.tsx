@@ -7,7 +7,7 @@ import React from "react";
 
 const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
   return (
-    <section className="flex flex-col gap-2 mb-8">
+    <section className="flex flex-col gap-2 mb-8 lg:mb-0">
       <div className="flex justify-between items-center">
         <div className="grid grid-cols-[36px_auto_auto_auto] place-items-center">
           <img

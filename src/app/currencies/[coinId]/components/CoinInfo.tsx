@@ -40,8 +40,8 @@ const CoinInfo = ({ coin }: { coin: RelevantCoinData }) => {
   });
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-4">Info</h2>
+    <section className="mt-8 lg:order-last">
+      <h2 className="mb-4 lg:text-xl lg:mb-1">Info</h2>
       <ul className="font-body-s">
         <li className="border-b border-outline-varient flex items-center justify-between min-h-14 py-1">
           <div>Website</div>
@@ -97,7 +97,7 @@ const CoinInfo = ({ coin }: { coin: RelevantCoinData }) => {
           </li>
         )}
         {coinCategoriesList.length > 0 && (
-          <li className="flex flex-col gap-2 min-h-14 py-1">
+          <li className="flex flex-col gap-3 min-h-14 py-1">
             <div>Categories</div>
             <div className="flex gap-2 flex-wrap">{coinCategoriesList}</div>
           </li>

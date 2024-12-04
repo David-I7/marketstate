@@ -364,19 +364,6 @@ export function getSparklineData(
   }
 }
 
-export function getBarThickness(
-  timeframe: "24h" | "7d",
-  inRangeSmall: boolean
-): number {
-  if (timeframe === "24h") {
-    if (inRangeSmall) return 16;
-    else return 24;
-  } else {
-    if (inRangeSmall) return 6;
-    else return 10;
-  }
-}
-
 export function getFormatedText(
   dataType: "marketcap" | "price",
   targetText: number
@@ -429,7 +416,7 @@ export function getGradient(
 export const createAboveGradient = (ctx: CanvasRenderingContext2D) => {
   const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
   gradient.addColorStop(0, "#13BE4960");
-  gradient.addColorStop(1, "#13BE4905");
+  gradient.addColorStop(1, "#13BE4910");
   return gradient;
 };
 
@@ -442,7 +429,7 @@ export const marketCapGradient = (ctx: CanvasRenderingContext2D) => {
 
 export const createBelowGradient = (ctx: CanvasRenderingContext2D) => {
   const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
-  gradient.addColorStop(0, "#E0003305");
+  gradient.addColorStop(0, "#E0003310");
   gradient.addColorStop(1, "#E0003360");
   return gradient;
 };

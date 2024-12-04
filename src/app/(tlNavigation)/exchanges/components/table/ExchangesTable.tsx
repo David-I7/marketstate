@@ -39,6 +39,8 @@ const ExchangesTable = React.memo(
     };
 
     useEffect(() => {
+      if (sortOrder.order === "asc" && sortOrder.field === "exchange_rank")
+        return;
       setSortOrder({
         field: "exchange_rank",
         order: "asc" as const,
