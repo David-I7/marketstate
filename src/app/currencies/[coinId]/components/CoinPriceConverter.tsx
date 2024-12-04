@@ -4,8 +4,8 @@ import PriceConverter from "./PriceConverter";
 
 const CoinPriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
   return (
-    <section className="mt-8">
-      <h2 className="mb-4">{coin.name} Price Converter</h2>
+    <section className="mt-8 lg:order-2">
+      <h2 className="mb-4 lg:text-xl">{coin.name} Price Converter</h2>
       <PriceConverter coin={coin} />
     </section>
   );

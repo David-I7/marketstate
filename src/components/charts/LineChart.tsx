@@ -183,7 +183,7 @@ export default function LineChart({
   dataType?: "marketcap" | "price";
 }) {
   const lineChart = useRef<HTMLCanvasElement>(null);
-  const inRangeSmall = useWindowSizeSsrFalse(640, 0);
+  const inRangeSmall = useWindowSizeSsrFalse(504, 0);
   useEffect(() => {
     const ctx = lineChart.current!.getContext("2d")!;
 
@@ -235,12 +235,13 @@ export default function LineChart({
         ],
       },
       plugins: [openPrice(dataType, coin.symbol)],
+
       options: {
-        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         plugins: {
           legend: {
             display: false,
           },
+
           tooltip: {
             position: "nearest",
             padding: 12,
@@ -269,6 +270,7 @@ export default function LineChart({
             },
           },
         },
+        aspectRatio: inRangeSmall ? 16 / 12 : 16 / 9,
         scales: {
           x: {
             grid: {
@@ -306,10 +308,7 @@ export default function LineChart({
   }, [inRangeSmall, timeframe, dataType]);
 
   return (
-    <div
-      style={{ aspectRatio: inRangeSmall ? "16 / 12" : "16/9" }}
-      className="min-w-72"
-    >
+    <div className="min-w-72 aspect-[16/12] w-full [@media(min-width:504px)]:aspect-video">
       <canvas id="lineChart" ref={lineChart}></canvas>
     </div>
   );

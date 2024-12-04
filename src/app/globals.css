@@ -86,6 +86,7 @@ img {
   --color-gold: #ffd700;
   --color-silver: #c0c0c0;
   --color-bronze: #ce8946;
+  --color-yellow: #eecb53;
 
   /* STATES */
   --color-state-hover: rgba(0, 0, 0, 0.15);
@@ -169,6 +170,10 @@ body {
 a.disabled {
   pointer-events: none;
   cursor: default;
+  color: var(--color-state-disabled);
+}
+
+.disabled {
   color: var(--color-state-disabled);
 }
 
@@ -663,4 +668,64 @@ footer::before {
   .heatmap-item:nth-child(2) {
     grid-area: 1 / 2 / 2 / -1;
   }
+}
+
+/* COINPAGE */
+
+@media (min-width: 1024px) {
+  .coin-page-grid {
+    display: grid;
+    grid-template-columns: 1fr 24rem;
+    grid-template-rows: auto auto;
+    border-bottom: 1px solid var(--color-outline-varient-lowest);
+  }
+
+  .coin-page-grid-item-3 {
+    grid-area: 1 / 2 / -1 / -1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+    contain: size;
+  }
+  .coin-page-grid-item-2 {
+    grid-area: 2 / 1 / -1 / 2;
+  }
+  .coin-page-grid-item-1 {
+    grid-area: 1 / 1 / 2 / 2;
+    overflow: hidden;
+  }
+}
+
+/* CONTAINER QUERIES */
+
+.chart-controls {
+  container-name: chart-controls;
+  container-type: inline-size;
+}
+
+@container chart-controls (min-width:640px) {
+  .chart-controls > :nth-child(1) {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .chart-controls > :nth-child(1) > :nth-child(2) {
+    flex: 0 1 auto;
+  }
+  .chart-controls > :nth-child(1) > :nth-child(1) {
+    min-width: 360px;
+  }
+}
+
+.about a {
+  color: var(--color-text-primary);
+}
+
+.about {
+  text-wrap: pretty;
+  display: grid;
+  grid-template-columns: minmax(40ch, 100ch);
 }

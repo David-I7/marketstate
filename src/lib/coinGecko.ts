@@ -10,8 +10,6 @@ import { wait } from "@/utils/devUtlis";
 import errorBuilder from "@/utils/errorBuilder";
 import { validateCoinsRequest } from "@/utils/validation";
 import { getGolbalMetadata } from "./coinMarketCap";
-import HeatmapData from "@/app/(tlNavigation)/heatmap/components/heatmap/HeatmapData";
-import { error } from "console";
 
 export type RelevantCoinListDataType = {
   id: string;
@@ -355,6 +353,7 @@ export type RelevantCoinData = {
       identifier: string;
     };
     last: number;
+    volume: number;
     converted_volume: {
       btc: number;
       usd: number;
@@ -362,7 +361,7 @@ export type RelevantCoinData = {
     trust_score: string;
     bid_ask_spread_percentage: number;
     trade_url: string;
-  };
+  }[];
 };
 
 export async function getCoinData(
