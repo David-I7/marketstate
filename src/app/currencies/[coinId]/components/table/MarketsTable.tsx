@@ -60,7 +60,8 @@ const MarketsTable = ({
     )! as HTMLTableColElement;
 
     const handleTableResize = () => {
-      const dynamicColumnSize = 120;
+      const dynamicColumnSize =
+        window.innerWidth < 640 ? 120 : window.innerWidth < 1024 ? 200 : 300;
 
       if (tableParent.offsetWidth > table.offsetWidth) {
         const offset = tableParent.offsetWidth - table.offsetWidth;
@@ -73,13 +74,9 @@ const MarketsTable = ({
           dynamicColumn.style.removeProperty("min-width");
         } else if (dynamicColumn.offsetWidth > dynamicColumnSize) {
           const offset = table.offsetWidth - tableParent.offsetWidth;
-          if (dynamicColumn.offsetWidth - offset <= dynamicColumnSize) {
-            dynamicColumn.style.removeProperty("min-width");
-          } else {
-            dynamicColumn.style.minWidth = `${
-              dynamicColumn.offsetWidth - offset
-            }px`;
-          }
+          dynamicColumn.style.minWidth = `${
+            dynamicColumn.offsetWidth - offset
+          }px`;
         }
       }
     };
@@ -222,9 +219,7 @@ const MarketsTable = ({
         </thead>
         <tbody>
           {data.map((exchange) => (
-            <tr
-              key={`${exchange.market.identifier}_markets_table_row_${exchange.target}`}
-            >
+            <tr key={`markets_table_row_${exchange.market_rank}`}>
               <td>{exchange.market_rank}</td>
               <td>
                 {exchange.market.name}

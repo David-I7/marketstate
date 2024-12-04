@@ -364,19 +364,6 @@ export function getSparklineData(
   }
 }
 
-export function getBarThickness(
-  timeframe: "24h" | "7d",
-  inRangeSmall: boolean
-): number {
-  if (timeframe === "24h") {
-    if (inRangeSmall) return 16;
-    else return 24;
-  } else {
-    if (inRangeSmall) return 6;
-    else return 10;
-  }
-}
-
 export function getFormatedText(
   dataType: "marketcap" | "price",
   targetText: number

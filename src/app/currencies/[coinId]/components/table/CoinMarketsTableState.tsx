@@ -5,10 +5,16 @@ import MarketsTable from "./MarketsTable";
 import TablePaginationClient from "./TablePaginationClient";
 // import TablePagination from "@/components/pagination/TablePagination";
 
-const CoinMarketsTableState = ({ data }: { data: RelevantCoinData }) => {
+const CoinMarketsTableState = ({
+  data,
+  filteredMarkets,
+}: {
+  data: RelevantCoinData;
+  filteredMarkets: RelevantCoinData["tickers"];
+}) => {
   const [pageInfo, setPageInfo] = useState({ page: 1, perPage: 25 });
   const paginatedCoinMarkets = getPaginatedCoinMarkets(
-    data.tickers,
+    filteredMarkets,
     pageInfo.page,
     pageInfo.perPage
   );
@@ -23,7 +29,7 @@ const CoinMarketsTableState = ({ data }: { data: RelevantCoinData }) => {
     <>
       <MarketsTable coinData={data} data={paginatedCoinMarkets} />
       <TablePaginationClient
-        totalResults={data.tickers.length}
+        totalResults={filteredMarkets.length}
         handlePageChange={handlePageChange}
         handlePerPageChange={handleConfirmedSelection}
         PAGE={pageInfo.page}

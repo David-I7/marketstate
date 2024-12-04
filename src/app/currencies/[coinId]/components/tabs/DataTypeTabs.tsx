@@ -16,7 +16,7 @@ const DataTypeTabs = ({
   };
 
   return (
-    <div className="flex min-w-full md:min-w-[360px] items-center gap-2 h-10 px-2 rounded bg-surface-container-normal">
+    <div className="flex min-w-full items-center gap-2 h-10 px-2 rounded bg-surface-container-normal">
       <Tab
         isSelected={state.dataType === "price"}
         style={{ flex: 1 }}

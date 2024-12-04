@@ -675,48 +675,57 @@ footer::before {
 @media (min-width: 1024px) {
   .coin-page-grid {
     display: grid;
-    max-width: 100%;
-    width: 100%;
     grid-template-columns: 1fr 24rem;
+    grid-template-rows: auto auto;
+    border-bottom: 1px solid var(--color-outline-varient-lowest);
   }
 
+  .coin-page-grid-item-3 {
+    grid-area: 1 / 2 / -1 / -1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+    contain: size;
+  }
   .coin-page-grid-item-2 {
-    grid-area: 1 / 2 / 3 / 3;
-    width: 100%;
+    grid-area: 2 / 1 / -1 / 2;
   }
   .coin-page-grid-item-1 {
     grid-area: 1 / 1 / 2 / 2;
-    width: 100%;
-    overflow: hidden;
-  }
-  .coin-page-grid-item-3 {
-    grid-area: 2 / 1 / 3 / 2;
-    width: 100%;
     overflow: hidden;
   }
 }
 
 /* CONTAINER QUERIES */
 
-.coin-chart-container {
-  container: coin-chart inline-size;
+.chart-controls {
+  container-name: chart-controls;
+  container-type: inline-size;
 }
 
-.table-pagination-client {
-  container: table-pagination-client inline-size;
-}
-
-@container coin-chart (min-width:640px) {
-}
-@container table-pagination-client (min-width:1024px) {
-  .table-pagination-client {
+@container chart-controls (min-width:640px) {
+  .chart-controls > :nth-child(1) {
+    justify-content: space-between;
     flex-wrap: nowrap;
   }
-  .table-pagination-client:first-child {
-    min-width: auto;
-    padding-bottom: 0;
+
+  .chart-controls > :nth-child(1) > :nth-child(2) {
+    flex: 0 1 auto;
   }
-  .table-pagination-client p {
-    order: -9999;
+  .chart-controls > :nth-child(1) > :nth-child(1) {
+    min-width: 360px;
   }
+}
+
+.about a {
+  color: var(--color-text-primary);
+}
+
+.about {
+  text-wrap: pretty;
+  display: grid;
+  grid-template-columns: minmax(40ch, 100ch);
 }

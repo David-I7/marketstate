@@ -42,11 +42,13 @@ const CoinChartState = ({ coin }: { coin: RelevantCoinData }) => {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 md:justify-between md:flex-nowrap mb-6">
-        <DataTypeTabs state={state} dispatch={dispatch} />
-        <div className="flex gap-2 justify-between flex-1 md:flex-initial">
-          <TimeframeTabs state={state} dispatch={dispatch} />
-          <ChartTypeTabs state={state} dispatch={dispatch} />
+      <div className="chart-controls">
+        <div className="flex flex-wrap gap-2 mb-6">
+          <DataTypeTabs state={state} dispatch={dispatch} />
+          <div className="flex gap-2 justify-between flex-1">
+            <TimeframeTabs state={state} dispatch={dispatch} />
+            <ChartTypeTabs state={state} dispatch={dispatch} />
+          </div>
         </div>
       </div>
       <CoinChart state={state} coin={coin} />
