@@ -101,7 +101,6 @@ export const handleCarouselResize = <
   const currentScrollPosition = Number(
     scrollableRef.current!.dataset.scrollPosition
   );
-  console.log(currentScrollPosition, scrollableRef);
 
   //align to end of carousel if end carousel item is visible within carousel
 

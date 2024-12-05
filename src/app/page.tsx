@@ -15,16 +15,10 @@ export default async function Home({ searchParams }: Props) {
   const sParams = await searchParams;
   const h = await headers();
   const UAHeader = h.get("user-agent")!;
-  const perPage = sParams["per_page"] as unknown;
-  const page = sParams["page"] as unknown;
+
   const category = sParams["category"] as unknown;
 
-  const {
-    deviceType,
-    PAGE: unverfiedPage,
-    PER_PAGE,
-    CATEGORY,
-  } = validateHomeRequest(page, perPage, UAHeader, category);
+  const { deviceType, CATEGORY } = validateHomeRequest(UAHeader, category);
 
   return (
     <div className="md:ml-20">
@@ -34,12 +28,7 @@ export default async function Home({ searchParams }: Props) {
         </Suspense>
         <TrendingHighlights />
         <Suspense fallback={<ContextSkeleton perPage={100} />}>
-          <DynamicHomeSegment
-            deviceType={deviceType}
-            unverifiedPage={unverfiedPage}
-            category={CATEGORY}
-            perPage={PER_PAGE}
-          />
+          <DynamicHomeSegment deviceType={deviceType} category={CATEGORY} />
         </Suspense>
       </main>
     </div>

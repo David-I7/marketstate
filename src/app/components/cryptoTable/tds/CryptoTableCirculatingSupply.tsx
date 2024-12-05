@@ -19,6 +19,9 @@ const CryptoTableCirculatingSupply = ({
     setIsOpen(!isOpen);
   };
 
+  if (coin.circulating_supply === 0)
+    return <td className="text-right">0 {coin.symbol.toUpperCase()}</td>;
+
   return (
     <td className="">
       <div className="text-right flex flex-col justify-center items-end gap-1 relative">

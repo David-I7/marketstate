@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useState, useTransition } from "react";
+import { useContext, useEffect, useRef, useState, useTransition } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
 import TableSkeleton from "@/components/skeleton/TableSkeleton";
@@ -18,6 +18,7 @@ const CryptoTableProvider = dynamic(
 
 const CryptoTableState = () => {
   const { deviceTypeWidth, deviceType, category, coinList } = useTableState();
+  const categoryRef = useRef<string>(category);
   const [isPending, startTransition] = useTransition();
   const [pageInfo, setPageInfo] = useState({
     page: 1,
@@ -29,6 +30,13 @@ const CryptoTableState = () => {
     pageInfo.perPage
   );
 
+  useEffect(() => {
+    if (category !== categoryRef.current) {
+      categoryRef.current = category;
+      setPageInfo((prev) => ({ page: 1, perPage: prev.perPage }));
+    }
+  }, [category]);
+
   const handleConfirmedSelection = (perPage: number) => {
     setPageInfo({ page: 1, perPage });
   };
@@ -36,24 +44,10 @@ const CryptoTableState = () => {
     setPageInfo((prev) => ({ page, perPage: prev.perPage }));
   };
 
-  // useEffect(() => {
-  //   if (page === 1) {
-  //     return;
-  //   }
-
-  //   const updatedSearchParams = new URLSearchParams({
-  //     page: page.toString(),
-  //     per_page: perPage.toString(),
-  //   });
-
-  //   window.history.replaceState(null, "", `?${updatedSearchParams.toString()}`);
-  // }, []);
-
   return (
     <CryptoTableProvider>
       <FilterChipBar
         deviceType={deviceType}
-        perPage={pageInfo.perPage}
         category={category}
         startTransition={startTransition}
       />
@@ -71,14 +65,6 @@ const CryptoTableState = () => {
         handlePageChange={handlePageChange}
         handlePerPageChange={handleConfirmedSelection}
       />
-
-      {/* <TablePagination
-        PAGE={page}
-        PER_PAGE={perPage}
-        deviceTypeWidth={deviceTypeWidth}
-        totalResults={totalResults}
-        category={category}
-      /> */}
     </CryptoTableProvider>
   );
 };

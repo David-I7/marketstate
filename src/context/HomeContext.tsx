@@ -1,6 +1,5 @@
 "use client";
 
-import { DEFAULT_TOTAL_RESULTS } from "@/data/api";
 import { CoinIds, RelevantCoinListDataType } from "@/lib/coinGecko";
 import { createContext, ReactNode } from "react";
 

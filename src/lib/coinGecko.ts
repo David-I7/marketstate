@@ -85,7 +85,9 @@ export const getCoinList = async (
     }
   }
 
-  return { data, error: undefined };
+  const filteredData = data.filter((coin) => coin.current_price != null);
+
+  return { data: filteredData, error: undefined };
 };
 
 export type CoinIds = { [index: string]: string };

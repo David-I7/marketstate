@@ -5,19 +5,15 @@ import CryptoCurrencies from "./cryptoTable/CryptoCurrencies";
 import { getCoinsListFacade } from "@/lib/coinGecko";
 
 type DynamicHomeSegmentProps = {
-  unverifiedPage: number;
-  perPage: number;
   deviceType: "mobile" | "tablet" | "pc";
   category: string;
 };
 
 const DynamicHomeSegment = async ({
-  unverifiedPage,
-  perPage,
   deviceType,
   category,
 }: DynamicHomeSegmentProps) => {
-  console.log(deviceType, perPage, unverifiedPage, category);
+  console.log(deviceType, category);
 
   const { coinIds, coinList } = await getCoinsListFacade(category, true);
 

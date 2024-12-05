@@ -5,9 +5,12 @@ import { formatCompactNumber, toLocaleString } from "@/utils/numbers";
 const CryptoTableMarketCap = ({ coin, inRangeLarge }: DynamicTDProps) => {
   return (
     <td className="text-right ">
-      {inRangeLarge
-        ? `$${toLocaleString(coin.market_cap, 0, 0)}`
-        : `$${formatCompactNumber(coin.market_cap)}`}
+      {coin.market_cap > 0
+        ? inRangeLarge
+          ? `$${toLocaleString(coin.market_cap, 0, 0)}`
+          : `$${formatCompactNumber(coin.market_cap)}`
+        : null}
+      {coin.market_cap === 0 ? "--" : null}
     </td>
   );
 };
