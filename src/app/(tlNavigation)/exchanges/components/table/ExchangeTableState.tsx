@@ -1,12 +1,15 @@
 "use client";
-import { PaginatedExchangeData } from "@/lib/coinMarketCap";
-import React, { useContext } from "react";
+import {
+  PaginatedExchangeData,
+  RelevantExhangeData,
+} from "@/lib/coinMarketCap";
+import React, { useContext, useState } from "react";
 import ExchangesFilterChipBar from "./ExchangesFilterChipBar";
-import TablePagination from "@/components/pagination/TablePagination";
 import ExchangeTableMemoWrapper from "./ExchangeTableMemoWrapper";
 import dynamic from "next/dynamic";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
 import { WindowContext } from "@/context/WindowContext";
+import TablePaginationClient from "@/components/pagination/TablePaginationClient";
 
 const ExchangeContextProvider = dynamic(
   () =>
@@ -22,31 +25,72 @@ const ExchangeContextProvider = dynamic(
 );
 
 type ExchangeTableStateProps = {
-  data: PaginatedExchangeData[];
-  perPage: number;
-  page: number;
-  totalResults: number;
+  exchangeIds: number[];
+  exchangeData: RelevantExhangeData;
 };
 
 const ExchangeTableState = ({
-  data,
-  totalResults,
-  perPage,
-  page,
+  exchangeData,
+  exchangeIds,
 }: ExchangeTableStateProps) => {
   const { size } = useContext(WindowContext);
+  const [pageInfo, setPageInfo] = useState({
+    page: 1,
+    perPage: size === 640 ? 25 : size === 768 ? 50 : 100,
+  });
+  const { paginatedExchangeData, totalResults } = getPaginatedExchangeData(
+    exchangeData,
+    exchangeIds,
+    pageInfo.page,
+    pageInfo.perPage
+  );
+
+  const handleConfirmedSelection = (perPage: number) => {
+    setPageInfo({ page: 1, perPage });
+  };
+  const handlePageChange = (page: number) => {
+    setPageInfo((prev) => ({ page, perPage: prev.perPage }));
+  };
   return (
     <ExchangeContextProvider>
       <ExchangesFilterChipBar />
-      <ExchangeTableMemoWrapper data={data} />
-      <TablePagination
-        PER_PAGE={perPage}
-        PAGE={page}
-        totalResults={totalResults}
+      <ExchangeTableMemoWrapper data={paginatedExchangeData} />
+      <TablePaginationClient
         deviceTypeWidth={size}
+        totalResults={totalResults}
+        PAGE={pageInfo.page}
+        PER_PAGE={pageInfo.perPage}
+        handlePageChange={handlePageChange}
+        handlePerPageChange={handleConfirmedSelection}
       />
     </ExchangeContextProvider>
   );
 };
 
 export default ExchangeTableState;
+
+function getPaginatedExchangeData(
+  exchangeData: RelevantExhangeData,
+  exchangeIds: number[],
+  page: number,
+  perPage: number
+): {
+  paginatedExchangeData: PaginatedExchangeData[];
+  totalResults: number;
+} {
+  let paginatedExchangeData: PaginatedExchangeData[] = [];
+  const totalResults = Object.keys(exchangeData.data).length;
+  const start = page * perPage - perPage;
+  const end = page * perPage < totalResults ? page * perPage : totalResults;
+  //assuming perPage and page are validated
+  for (let i = start; i < end; i++) {
+    const exchange = exchangeData.data[exchangeIds[i]];
+    const mutatedExchange: PaginatedExchangeData = {
+      ...exchange,
+      exchange_rank: i + 1,
+    };
+    paginatedExchangeData.push(mutatedExchange);
+  }
+
+  return { paginatedExchangeData, totalResults };
+}

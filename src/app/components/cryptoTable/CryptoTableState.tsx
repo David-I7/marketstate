@@ -68,7 +68,7 @@ const CryptoTableState = () => {
 export default CryptoTableState;
 
 function useTableState() {
-  const { page, perPage, category, paginatedCoins, totalResults, coinIds } =
+  const { page, perPage, category, paginatedCoins, totalResults } =
     useContext(HomeContext);
   const { deviceType, size } = useContext(WindowContext);
 
