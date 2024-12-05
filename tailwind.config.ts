@@ -19,7 +19,7 @@ const config: Config = {
         "85": "85%",
       },
       boxShadow: {
-        search: "inset 0 2px 4px rgba(0, 0, 0, 0.3)",
+        search: "inset 0 2px 4px rgba(0, 0, 0, 0.15)",
         "level-2":
           "0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0px rgba(0, 0, 0, 0.3)",
         "level-1":
@@ -57,7 +57,8 @@ const config: Config = {
         "on-disabled": "#666",
 
         "outline-normal": "#666666",
-        "outline-varient": "#cccccc",
+        "outline-varient": "#dddddd",
+        "outline-varient-lowest": "#f2f2f2",
 
         "inverse-surface": "#0b1740",
         "inverse-on-surface": "#f2f2f2",

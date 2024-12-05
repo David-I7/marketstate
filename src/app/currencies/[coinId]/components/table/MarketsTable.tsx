@@ -219,7 +219,7 @@ const MarketsTable = ({
         </thead>
         <tbody>
           {data.map((exchange) => (
-            <tr key={`markets_table_row_${exchange.market_rank}`}>
+            <tr className="" key={`markets_table_row_${exchange.market_rank}`}>
               <td>{exchange.market_rank}</td>
               <td>
                 {exchange.market.name}

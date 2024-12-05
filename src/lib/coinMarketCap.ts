@@ -163,12 +163,9 @@ export const getExchangeData = async (
   return { data: undefined, error };
 };
 
-export async function getPaginatedExchangeData(
-  page: number,
-  perPage: number
-): Promise<{
-  paginatedExchangeData: PaginatedExchangeData[];
-  totalResults: number;
+export async function getExchangeDataFacade(): Promise<{
+  exchangeData: RelevantExhangeData;
+  exchangeIds: number[];
 }> {
   const exchangeIdsPromise = getOrSetCache(
     CACHE_KEYS.exchangeIds,
@@ -186,21 +183,7 @@ export async function getPaginatedExchangeData(
   if (awaitedExchangeData.error) throw awaitedExchangeData.error;
   const exchangeData = awaitedExchangeData.data!;
 
-  let paginatedExchangeData: PaginatedExchangeData[] = [];
-  const totalResults = Object.keys(exchangeData.data).length;
-  const start = page * perPage - perPage;
-  const end = page * perPage < totalResults ? page * perPage : totalResults;
-  //assuming perPage and page are validated
-  for (let i = start; i < end; i++) {
-    const exchange = exchangeData.data[exchangeIds[i]];
-    const mutatedExchange: PaginatedExchangeData = {
-      ...exchange,
-      exchange_rank: i + 1,
-    };
-    paginatedExchangeData.push(mutatedExchange);
-  }
-
-  return { paginatedExchangeData, totalResults };
+  return { exchangeData, exchangeIds };
 }
 
 export type PaginatedExchangeData = RelevantExhangeData["data"][string] & {

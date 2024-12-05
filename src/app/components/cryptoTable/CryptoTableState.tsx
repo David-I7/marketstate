@@ -1,7 +1,6 @@
 "use client";
 
-import TablePagination from "@/components/pagination/TablePagination";
-import { useContext, useEffect, useTransition } from "react";
+import { useContext, useEffect, useRef, useState, useTransition } from "react";
 import { HomeContext } from "@/context/HomeContext";
 import { WindowContext } from "@/context/WindowContext";
 import TableSkeleton from "@/components/skeleton/TableSkeleton";
@@ -9,6 +8,8 @@ import FilterChipBar from "./CryptoFilterChipBar";
 import CryptoTableMemoWrapper from "./CryptoTableMemoWrapper";
 import dynamic from "next/dynamic";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
+import TablePaginationClient from "@/components/pagination/TablePaginationClient";
+import { RelevantCoinListDataType } from "@/lib/coinGecko";
 
 const CryptoTableProvider = dynamic(
   () => import("../../context/CryptoTableContext"),
@@ -16,50 +17,53 @@ const CryptoTableProvider = dynamic(
 );
 
 const CryptoTableState = () => {
-  const {
-    page,
-    perPage,
-    deviceTypeWidth,
-    deviceType,
-    category,
-    paginatedCoins,
-    totalResults,
-  } = useTableState();
+  const { deviceTypeWidth, deviceType, category, coinList } = useTableState();
+  const categoryRef = useRef<string>(category);
   const [isPending, startTransition] = useTransition();
+  const [pageInfo, setPageInfo] = useState({
+    page: 1,
+    perPage: deviceTypeWidth === 640 ? 25 : deviceTypeWidth === 768 ? 50 : 100,
+  });
+  const { paginatedCoinList, totalResults } = getPaginatedCoinsList(
+    coinList,
+    pageInfo.page,
+    pageInfo.perPage
+  );
 
   useEffect(() => {
-    if (page === 1) {
-      return;
+    if (category !== categoryRef.current) {
+      categoryRef.current = category;
+      setPageInfo((prev) => ({ page: 1, perPage: prev.perPage }));
     }
+  }, [category]);
 
-    const updatedSearchParams = new URLSearchParams({
-      page: page.toString(),
-      per_page: perPage.toString(),
-    });
-
-    window.history.replaceState(null, "", `?${updatedSearchParams.toString()}`);
-  }, []);
+  const handleConfirmedSelection = (perPage: number) => {
+    setPageInfo({ page: 1, perPage });
+  };
+  const handlePageChange = (page: number) => {
+    setPageInfo((prev) => ({ page, perPage: prev.perPage }));
+  };
 
   return (
     <CryptoTableProvider>
       <FilterChipBar
         deviceType={deviceType}
-        perPage={perPage}
         category={category}
         startTransition={startTransition}
       />
       {isPending ? (
-        <TableSkeleton perPage={perPage} />
+        <TableSkeleton perPage={pageInfo.perPage} />
       ) : (
-        <CryptoTableMemoWrapper data={paginatedCoins} />
+        <CryptoTableMemoWrapper data={paginatedCoinList} />
       )}
 
-      <TablePagination
-        PAGE={page}
-        PER_PAGE={perPage}
+      <TablePaginationClient
         deviceTypeWidth={deviceTypeWidth}
         totalResults={totalResults}
-        category={category}
+        PAGE={pageInfo.page}
+        PER_PAGE={pageInfo.perPage}
+        handlePageChange={handlePageChange}
+        handlePerPageChange={handleConfirmedSelection}
       />
     </CryptoTableProvider>
   );
@@ -68,17 +72,31 @@ const CryptoTableState = () => {
 export default CryptoTableState;
 
 function useTableState() {
-  const { page, perPage, category, paginatedCoins, totalResults, coinIds } =
-    useContext(HomeContext);
+  const { category, coinList } = useContext(HomeContext);
   const { deviceType, size } = useContext(WindowContext);
 
   return {
-    page,
-    perPage,
     deviceTypeWidth: size,
     category,
-    paginatedCoins,
-    totalResults,
+    coinList,
     deviceType,
   };
+}
+
+function getPaginatedCoinsList(
+  coinList: RelevantCoinListDataType[],
+  page: number,
+  perPage: number
+): { totalResults: number; paginatedCoinList: RelevantCoinListDataType[] } {
+  const totalResults = coinList.length;
+
+  const paginatedCoins: RelevantCoinListDataType[] = [];
+  const start = page * perPage - perPage;
+  const end = page * perPage < totalResults ? page * perPage : totalResults;
+
+  for (let i = start; i < end; i++) {
+    paginatedCoins.push(coinList[i]);
+  }
+
+  return { totalResults, paginatedCoinList: paginatedCoins };
 }

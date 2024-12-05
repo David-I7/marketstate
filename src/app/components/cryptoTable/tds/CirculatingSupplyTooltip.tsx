@@ -47,7 +47,7 @@ const CirculatingSupplyTooltip = ({
     <div
       ref={tooltipRef}
       id={tooltipId}
-      className="absolute z-40 text-on-surface-body-varient-low w-max flex flex-col px-3 py-2 rounded-lg shadow-level-2 bg-surface-container-lowest"
+      className="absolute z-40 text-on-surface-body-varient-lowest w-max flex flex-col px-3 py-2 rounded-lg shadow-level-2 bg-surface-container-lowest"
     >
       <div className="mb-[2px] flex items-center justify-between">
         Percentage

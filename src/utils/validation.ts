@@ -43,7 +43,7 @@ function validatePerPage(perPage: unknown) {
   return -1;
 }
 
-function getDeviceType(UAHeader: string) {
+export function getDeviceType(UAHeader: string) {
   const ua = new UAParser(UAHeader);
   const device = ua.getDevice();
 
@@ -83,13 +83,9 @@ export function validateTLNavRequest(
 }
 
 export function validateHomeRequest(
-  page: unknown,
-  perPage: unknown,
   UAHeader: string,
   category: unknown
 ): {
-  PAGE: number;
-  PER_PAGE: number;
   deviceType: ReturnType<typeof getDeviceType>;
   CATEGORY: string;
 } {
@@ -97,15 +93,7 @@ export function validateHomeRequest(
 
   const deviceType = getDeviceType(UAHeader);
 
-  let PER_PAGE =
-    deviceType === "mobile" ? 25 : deviceType === "tablet" ? 50 : 100;
-  PER_PAGE = validatePerPage(perPage) === 1 ? Number(perPage) : PER_PAGE;
-
-  // soft check, real check happens after I get total results
-  let PAGE = validatePageSoft(page);
-  PAGE = PAGE === -1 ? 1 : PAGE;
-
-  return { PAGE, PER_PAGE, deviceType, CATEGORY };
+  return { deviceType, CATEGORY };
 }
 
 export function validateCoinsRequest(

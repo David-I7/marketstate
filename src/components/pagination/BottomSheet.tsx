@@ -35,7 +35,7 @@ const BottomSheet = ({
           <header className="relative font-semibold font-display text-on-surface-heading text-xl flex justify-center items-center h-12 border-b border-b-outline-varient bg-surface-container-lowest">
             {heading}
 
-            <div className="absolute right-0">
+            <div className="absolute right-3">
               <IconTarget
                 handleClick={onClickClose}
                 hover=""

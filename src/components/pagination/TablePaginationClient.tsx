@@ -9,6 +9,7 @@ type TablePaginationProps = {
   PER_PAGE: number;
   handlePerPageChange: (perPage: number) => void;
   handlePageChange: (page: number) => void;
+  deviceTypeWidth?: number;
 };
 
 const TablePaginationClient = ({
@@ -17,6 +18,7 @@ const TablePaginationClient = ({
   PER_PAGE,
   handlePerPageChange,
   handlePageChange,
+  deviceTypeWidth,
 }: TablePaginationProps) => {
   //If a category is selected do not do pagination
   const totalPages = Math.ceil(totalResults / PER_PAGE);
@@ -47,7 +49,7 @@ const TablePaginationClient = ({
             handleConfirmedSelection={handlePerPageChange}
             perPage={PER_PAGE}
             category={""}
-            deviceTypeWidth={640}
+            deviceTypeWidth={deviceTypeWidth ? deviceTypeWidth : 640}
           />
         </div>
       </div>

@@ -1,7 +1,7 @@
 import SearchBar from "@/app/components/SearchBar";
 import BottomSheet from "@/components/pagination/BottomSheet";
 import React, { Dispatch, SetStateAction } from "react";
-import currencyToCountryMap from "@/data/countries";
+import currencyToCountryMap from "@/data/currencies";
 import ReactCountryFlag from "react-country-flag";
 
 type FiatsInfoProps = {
@@ -40,24 +40,28 @@ const FiatsInfo = ({
 
       <ul
         id={ariaControlsId}
-        className="mt-4 px-6 flex flex-col font-body-m text-on-surface-body flex-1 overflow-y-auto"
+        className="mt-4 px-6 flex flex-col font-body-m text-on-surface-body flex-1 overflow-y-auto pb-3"
       >
         {filteredFiats.map((fiat, index) => {
+          const strippedText = fiat.replace(/\s*/, "");
+          if (strippedText.length > 3) return;
+          const countryCode = currencyToCountryMap[strippedText];
+
+          if (!countryCode) return;
+
           return (
             <li
               className="flex items-center min-h-10 gap-2"
               key={`${fiat}_${index}`}
             >
               <div className="h-6 w-6 bg-surface-container-low rounded-full">
-                {currencyToCountryMap[fiat.replace(/\s*/, "")] ? (
-                  <ReactCountryFlag
-                    style={{ minHeight: "100%", minWidth: "100%" }}
-                    className="rounded-full object-cover"
-                    svg={true}
-                    loading="lazy"
-                    countryCode={currencyToCountryMap[fiat.replace(/\s/, "")]}
-                  />
-                ) : null}
+                <ReactCountryFlag
+                  style={{ minHeight: "100%", minWidth: "100%" }}
+                  className="rounded-full object-cover"
+                  svg={true}
+                  loading="lazy"
+                  countryCode={countryCode}
+                />
               </div>
 
               {fiat}

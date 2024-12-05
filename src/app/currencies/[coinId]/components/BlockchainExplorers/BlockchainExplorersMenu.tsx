@@ -24,7 +24,7 @@ const BlockchainExplorersMenu = ({
       id={id}
       onClickClose={toggleVisibility}
     >
-      <ul className="bg-surface-container-normal py-2">
+      <ul className="bg-surface-container-normal p-2">
         {blockchainSites.map(([siteLink, siteName]) => {
           return (
             <li key={`explorer_${siteName}`} className="w-full">
@@ -32,7 +32,7 @@ const BlockchainExplorersMenu = ({
                 onClick={toggleVisibility}
                 target="_blank"
                 href={siteLink}
-                className="min-h-10 px-6 font-medium w-full bg-surface-container-normal hover:brightness-85 flex  gap-2 items-center justify-between"
+                className="min-h-10 px-2 font-medium w-full bg-surface-container-normal hover:brightness-85 rounded flex  gap-2 items-center justify-between"
               >
                 {siteName}
                 <MdOpenInNew className="flex-shrink-0" size={18} />

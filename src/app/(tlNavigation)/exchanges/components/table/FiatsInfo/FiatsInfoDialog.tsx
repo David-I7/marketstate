@@ -1,7 +1,7 @@
 import SearchBar from "@/app/components/SearchBar";
 import Dialog from "@/components/Dialog";
 import IconTarget from "@/components/IconTarget";
-import currencyToCountryMap from "@/data/countries";
+import currencyToCountryMap from "@/data/currencies";
 import { Dispatch, SetStateAction } from "react";
 import ReactCountryFlag from "react-country-flag";
 import { MdClose } from "react-icons/md";
@@ -40,7 +40,7 @@ const FiatsInfoDialog = ({
     >
       <div className="bg-surface-container-lowest flex flex-col h-full rounded-[32px] overflow-hidden ">
         <div className="relative flex items-center justify-center text-on-surface-heading-varient font-body-l font-medium h-12 border-b border-b-outline-varient">
-          <p>{heading}</p>
+          <p className="font-semibold">{heading}</p>
           <div className="absolute right-3">
             <IconTarget
               handleClick={onClickClose}

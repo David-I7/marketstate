@@ -101,3 +101,14 @@ const currencyToCountryMap: { [key: string]: string } = {
 };
 
 export default currencyToCountryMap;
+
+export const cryptoImgSrc: { [key: string]: string } = {
+  bnb: "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
+  btc: "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+  eth: "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
+  link: "https://coin-images.coingecko.com/coins/images/877/large/chainlink-new-logo.png?1696502009",
+  xrp: "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
+  dot: "https://coin-images.coingecko.com/coins/images/12171/large/polkadot.png?1696512008",
+  ltc: "https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400",
+  bch: "https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932",
+};

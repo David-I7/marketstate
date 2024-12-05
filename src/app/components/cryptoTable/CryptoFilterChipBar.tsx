@@ -39,12 +39,10 @@ const CustomizeTableFullScreenDialog = lazy(
 
 const FilterChipBar = ({
   startTransition,
-  perPage,
   deviceType,
   category = "",
 }: {
   startTransition: TransitionStartFunction;
-  perPage: number;
   category?: string;
   deviceType: "mobile" | "tablet" | "pc";
 }) => {
@@ -57,12 +55,12 @@ const FilterChipBar = ({
     if (selectedCategory === id) {
       setSelectedCategory("");
       startTransition(() => {
-        router.push(`/?per_page=${perPage}`, { scroll: false });
+        router.push(`/`, { scroll: false });
       });
     } else {
       setSelectedCategory(id);
       startTransition(() => {
-        router.push(`/?per_page=${perPage}&category=${id}`, {
+        router.push(`/?category=${id}`, {
           scroll: false,
         });
       });
@@ -127,7 +125,7 @@ const FilterChipBar = ({
           handleWheel(e, scrollableRef, nextRef, prevRef);
         }}
         ref={scrollableRef}
-        className="swipeable inline-flex gap-2 items-center h-10"
+        className="swipeable inline-flex gap-2 items-center h-10 pr-3"
       >
         <FilterChip
           hasTransform={true}

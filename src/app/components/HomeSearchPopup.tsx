@@ -18,6 +18,11 @@ type HomeSearchPopupProps = {
 const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
   const { deferredSearchInput, popupId } = useContext(SearchContext);
 
+  const handleNavigation = () => {
+    const searchBar = document.getElementById("searchBarInput")!;
+    searchBar!.blur();
+  };
+
   const filteredCoinList = useMemo(() => {
     if (!deferredSearchInput) return [];
     return coinList.filter((coin) => {
@@ -54,6 +59,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                         className="font-body-s"
                       >
                         <Link
+                          onClick={handleNavigation}
                           href={`/currencies/${coin.item.id}`}
                           className="bg-surface-container-lowest hover:bg-hover-varient flex items-center justify-between gap-2 h-12 cursor-pointer"
                         >
@@ -114,8 +120,9 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                         className="font-body-s"
                       >
                         <Link
+                          onClick={handleNavigation}
                           href={`/currencies/${coin.id}`}
-                          className="bg-surface-container-lowest hover:bg-hover-varient flex items-center justify-between gap-2 h-12 cursor-pointer"
+                          className="bg-surface-container-lowest px-2 rounded hover:bg-hover-varient flex items-center justify-between gap-2 h-12 cursor-pointer"
                         >
                           <div className="flex items-center gap-2 flex-1">
                             <div className="rounded-full overflow-hidden inline-grid place-content-center">

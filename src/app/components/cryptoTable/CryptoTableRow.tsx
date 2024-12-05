@@ -26,6 +26,10 @@ const CryptoTableRow = ({
   validCoinIds: CoinIds;
   handleNavClick: (coinID: string) => void;
 }) => {
+  if (!coin.current_price) {
+    return;
+  }
+
   const invalidCoinID = validCoinIds[coin.id] ? false : true;
 
   return (

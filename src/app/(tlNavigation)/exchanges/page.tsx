@@ -1,42 +1,25 @@
-import { validateTLNavRequest } from "@/utils/validation";
+import { getDeviceType, validateTLNavRequest } from "@/utils/validation";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import ExchangesTableData from "./components/table/ExchangesTableData";
 import WindowProvider from "@/context/WindowContext";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-};
-
-export default async function Exchanges({ searchParams }: Props) {
-  const sParams = await searchParams;
+export default async function Exchanges() {
   const h = await headers();
   const UAHeader = h.get("user-agent")!;
-  const perPage = sParams["per_page"] as unknown;
-  const page = sParams["page"] as unknown;
 
-  const { deviceType, PAGE, PER_PAGE } = validateTLNavRequest(
-    page,
-    perPage,
-    UAHeader
-  );
-
-  console.log(deviceType, PAGE, PER_PAGE);
+  const deviceType = getDeviceType(UAHeader);
 
   return (
     <WindowProvider deviceType={deviceType}>
       <h1 className="main-max mb-6">Spot Exchanges</h1>
       <Suspense
         fallback={
-          <ContextSkeleton
-            favorites={false}
-            chipAmount={1}
-            perPage={PER_PAGE}
-          />
+          <ContextSkeleton favorites={false} chipAmount={1} perPage={100} />
         }
       >
-        <ExchangesTableData perPage={PER_PAGE} page={PAGE} />
+        <ExchangesTableData />
       </Suspense>
     </WindowProvider>
   );

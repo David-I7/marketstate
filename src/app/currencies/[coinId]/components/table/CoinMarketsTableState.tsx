@@ -2,8 +2,7 @@
 import { RelevantCoinData } from "@/lib/coinGecko";
 import React, { useState } from "react";
 import MarketsTable from "./MarketsTable";
-import TablePaginationClient from "./TablePaginationClient";
-// import TablePagination from "@/components/pagination/TablePagination";
+import TablePaginationClient from "../../../../../components/pagination/TablePaginationClient";
 
 const CoinMarketsTableState = ({
   data,

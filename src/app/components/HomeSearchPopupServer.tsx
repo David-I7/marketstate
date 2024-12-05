@@ -1,5 +1,5 @@
 import { CACHE_KEYS } from "@/data/api";
-import { getPaginatedCoinsList, getTrendingData } from "@/lib/coinGecko";
+import { getCoinsListFacade, getTrendingData } from "@/lib/coinGecko";
 import getOrSetCache from "@/services/redisDataAccess";
 import React from "react";
 
@@ -8,7 +8,7 @@ const HomeSearchPopup = lazy(() => import("./HomeSearchPopup"));
 
 const HomeSearchPopupServer = async () => {
   const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
-  const { data } = await getPaginatedCoinsList(1, 250);
+  const { coinList } = await getCoinsListFacade("");
 
   const awaitedTrendingData = await trendingData;
 
@@ -17,7 +17,7 @@ const HomeSearchPopupServer = async () => {
   const resolvedTrendingData = awaitedTrendingData.data!;
 
   return (
-    <HomeSearchPopup trendingData={resolvedTrendingData} coinList={data} />
+    <HomeSearchPopup trendingData={resolvedTrendingData} coinList={coinList} />
   );
 };
 

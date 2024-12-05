@@ -1,19 +1,11 @@
-import { getPaginatedExchangeData } from "@/lib/coinMarketCap";
+import { getExchangeDataFacade } from "@/lib/coinMarketCap";
 import ExchangeTableState from "./ExchangeTableState";
 
-type ExchangesTableData = { perPage: number; page: number };
-
-const ExchangesTableData = async ({ perPage, page }: ExchangesTableData) => {
-  const { paginatedExchangeData, totalResults } =
-    await getPaginatedExchangeData(page, perPage);
+const ExchangesTableData = async () => {
+  const { exchangeData, exchangeIds } = await getExchangeDataFacade();
 
   return (
-    <ExchangeTableState
-      totalResults={totalResults}
-      perPage={perPage}
-      page={page}
-      data={paginatedExchangeData}
-    />
+    <ExchangeTableState exchangeData={exchangeData} exchangeIds={exchangeIds} />
   );
 };
 

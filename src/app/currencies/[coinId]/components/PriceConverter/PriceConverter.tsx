@@ -1,12 +1,20 @@
 "use client";
 import { RelevantCoinData } from "@/lib/coinGecko";
 import React, { MouseEvent, useReducer } from "react";
+import PriceConverterDropdown from "./PriceConverterDropdown";
 
-const ACTIONS = { target: "target", base: "base" } as const;
+const ACTIONS = {
+  target: "target",
+  base: "base",
+  changeTarget: "changeTarget",
+} as const;
 
-type Action = {
+export type Action = {
   name: keyof typeof ACTIONS;
-  payload: { inputValue: string };
+  payload: {
+    inputValue?: string;
+    newTarget?: { symbol: string; price: number };
+  };
 };
 
 type ConversionDetails = {
@@ -15,7 +23,7 @@ type ConversionDetails = {
   currentInputValue: string;
 };
 
-type State = {
+export type State = {
   target: { currentInputValue: string; symbol: string };
   base: ConversionDetails;
 };
@@ -34,7 +42,7 @@ function reducer(state: State, action: Action): State {
         };
       }
 
-      const newBaseInputValue = toFixedString(action.payload.inputValue);
+      const newBaseInputValue = toFixedString(action.payload.inputValue!);
       if (!newBaseInputValue) return state;
 
       const targetValue = state.base.price * baseAmount;
@@ -62,7 +70,7 @@ function reducer(state: State, action: Action): State {
         };
       }
 
-      const newTargetInputValue = toFixedString(action.payload.inputValue);
+      const newTargetInputValue = toFixedString(action.payload.inputValue!);
       if (!newTargetInputValue) return state;
 
       const baseValue = targetAmount / state.base.price;
@@ -73,6 +81,21 @@ function reducer(state: State, action: Action): State {
       return {
         target: { ...state.target, currentInputValue: newTargetInputValue },
         base: { ...state.base, currentInputValue: newBaseInputValue },
+      };
+    }
+    case ACTIONS.changeTarget: {
+      const newTarget = action.payload.newTarget!;
+
+      return {
+        target: {
+          symbol: newTarget.symbol,
+          currentInputValue: newTarget.price.toString(),
+        },
+        base: {
+          price: newTarget.price,
+          currentInputValue: "1",
+          symbol: "BTC",
+        },
       };
     }
   }
@@ -112,8 +135,10 @@ const PriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
   } as State);
 
   const handleFocusWithin = (e: MouseEvent) => {
-    const input = e.currentTarget!.childNodes[0] as HTMLInputElement;
-    input.focus();
+    if (e.target === e.currentTarget) {
+      const input = e.currentTarget!.childNodes[0] as HTMLInputElement;
+      input.focus();
+    }
   };
 
   return (
@@ -133,23 +158,25 @@ const PriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
               payload: { inputValue: e.target.value },
             })
           }
+          id="base_price_converter_input"
           value={state.base.currentInputValue}
           name={coin.symbol}
         />
-        <div className="font-medium font-body-s">
+        <div
+          onClick={(e) => handleFocusWithin(e)}
+          className="font-medium font-body-s"
+        >
           {coin.symbol.toUpperCase()}
         </div>
       </div>
       <hr className="border-outline-normal bg-outline-normal" />
-      <div
-        onClick={(e) => handleFocusWithin(e)}
-        className="h-10 gap-2 px-2 flex items-center focus-within:outline focus-within:outline-2 focus-within:outline-primary rounded"
-      >
+      <div className="h-10 gap-2 px-2 flex items-center focus-within:outline focus-within:outline-2 focus-within:outline-primary rounded">
         <input
           className="flex-1 h-full outline-none bg-transparent [&::-webkit-inner-spin-button]:appearance-none font-body-s"
           aria-controls="base_input"
           role="combobox"
           type="number"
+          id="target_price_converter_input"
           onChange={(e) =>
             dispatch({
               name: ACTIONS.target,
@@ -159,9 +186,11 @@ const PriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
           value={state.target.currentInputValue}
           name={coin.symbol}
         />
-        <div className="font-medium font-body-s">
-          {state.target.symbol.toUpperCase()}
-        </div>
+        <PriceConverterDropdown
+          conversionOptions={coin.market_data.current_price}
+          state={state}
+          dispatch={dispatch}
+        />
       </div>
     </div>
   );

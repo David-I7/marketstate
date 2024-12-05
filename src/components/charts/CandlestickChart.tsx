@@ -71,16 +71,7 @@ export default function CandlestickChart({
       options: {
         responsive: true,
         onResize(chart, size) {
-          // console.log(chart, size);
           const chartConfig = chart.config as any;
-
-          // if (size.width <= 480) {
-          //   chart.config.options!.aspectRatio = 16 / 12;
-          //   chart.config.options!.scales!.y!.display = false;
-          // } else {
-          //   chart.config.options!.aspectRatio = 16 / 9;
-          //   chart.config.options!.scales!.y!.display = true;
-          // }
 
           if (timeframe == "24h") {
             if (size.width >= 640) {
@@ -165,13 +156,13 @@ export default function CandlestickChart({
             },
           },
           y: {
-            display: showTicks(inRangeSmall),
             position: "right",
             grid: {
               color: "rgba(0,0,0,0.05)",
             },
 
             ticks: {
+              display: showTicks(inRangeSmall),
               maxTicksLimit: 6,
               align: "center",
               callback(tickValue, index, ticks) {
