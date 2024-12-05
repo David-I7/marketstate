@@ -62,7 +62,7 @@ img {
   --_shadow-level-2-p1: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
   --_shadow-level-2-p2: 0 1px 3px 0px rgba(0, 0, 0, 0.3);
   --shadow-level-2: var(--_shadow-level-2-p1), var(--_shadow-level-2-p2);
-  --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
 
   /* GRADIENT */
   --color-purple: #662dff;
@@ -122,7 +122,7 @@ img {
 
   /* OUTLINE */
   --color-outline-normal: #666666;
-  --color-outline-varient: #cccccc;
+  --color-outline-varient: #dddddd;
   --color-outline-varient-lowest: #f2f2f2;
 
   /* Inverse */
@@ -722,10 +722,23 @@ footer::before {
 
 .about a {
   color: var(--color-text-primary);
+  text-decoration: underline;
 }
 
 .about {
   text-wrap: pretty;
-  display: grid;
-  grid-template-columns: minmax(40ch, 100ch);
+  display: flex;
+  flex-direction: column;
+}
+
+.about::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(255, 255, 255, 1) 80%
+  );
 }

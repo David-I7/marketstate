@@ -1,7 +1,7 @@
 import SearchBar from "@/app/components/SearchBar";
 import BottomSheet from "@/components/pagination/BottomSheet";
 import React, { Dispatch, SetStateAction } from "react";
-import currencyToCountryMap from "@/data/countries";
+import currencyToCountryMap from "@/data/currencies";
 import ReactCountryFlag from "react-country-flag";
 
 type FiatsInfoProps = {

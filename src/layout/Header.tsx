@@ -1,12 +1,11 @@
 import React, { Suspense } from "react";
 import Logo from "../components/logo/Logo";
 import FullLogo from "../components/logo/FullLogo";
-import { MdOutlineNotifications } from "react-icons/md";
-import IconTarget from "../components/IconTarget";
 import DefaultAvatar from "../components/icons/DefaultAvatar";
 import MenuToggleClientWrapper from "./MenuToggleClientWrapper";
 import SearchProvider from "@/context/SearchContext";
 import HomeSearchPopupServer from "@/app/components/HomeSearchPopupServer";
+import CoinGecko from "@/components/icons/CoinGecko";
 
 const Header = () => {
   return (
@@ -21,9 +20,9 @@ const Header = () => {
         <Suspense>{<HomeSearchPopupServer />}</Suspense>
       </SearchProvider>
 
-      <div className="flex items-center gap-1">
-        <IconTarget icon={<MdOutlineNotifications size={24} />} />
-        <DefaultAvatar />
+      <div className="flex items-center gap-2 pl-2 sm:pl-0">
+        <CoinGecko />
+        {/* <DefaultAvatar /> */}
       </div>
     </header>
   );

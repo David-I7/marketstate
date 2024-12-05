@@ -1,18 +1,55 @@
 "use client";
-import React, { MouseEvent, ReactNode } from "react";
+
+import React, { ReactNode, useLayoutEffect, useRef, useState } from "react";
+
+const ABOUT_CUTOFF_HEIGHT = 128;
 
 const AboutReadMore = ({ children }: { children: ReactNode }) => {
-  const handleClick = (e: MouseEvent) => {
-    const parent = e.currentTarget.parentElement!;
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
-    console.log(parent);
+  useLayoutEffect(() => {
+    const aboutRefCurrent = aboutRef.current!;
+
+    if (aboutRefCurrent.scrollHeight <= 128) {
+      buttonRef.current!.classList.add("hidden");
+      buttonRef.current!.classList.add("pointer-events-none");
+      aboutRefCurrent.classList.add("after:hidden");
+    }
+  }, []);
+
+  const handleClick = () => {
+    const paragraphContainer = aboutRef.current!;
+
+    if (isOpen) {
+      paragraphContainer.style.height = `${ABOUT_CUTOFF_HEIGHT}px`;
+      paragraphContainer.classList.remove("after:hidden");
+      setIsOpen(false);
+    } else {
+      paragraphContainer.style.height = `${paragraphContainer.scrollHeight}px`;
+      paragraphContainer.classList.add("after:hidden");
+      setIsOpen(true);
+    }
   };
 
   return (
-    <div className="relative max-h-48 overflow-clip bg-clip-padding pb-4">
-      <div className="about">{children}</div>;
-      <button className="text-primary font-medium horizontal-center bottom-0 transition-height">
-        Read More
+    <div className={`relative ${isOpen ? "pb-4" : ""}`}>
+      <div
+        id="about_paragragh_section"
+        ref={aboutRef}
+        className="about h-32 overflow-hidden transition-height duration-300"
+      >
+        {children}
+      </div>
+      <button
+        aria-expanded={isOpen}
+        aria-controls="about_paragragh_section"
+        ref={buttonRef}
+        onClick={handleClick}
+        className={`text-secondary font-medium absolute-horizontal-center ${"bottom-2"} z-10`}
+      >
+        {isOpen ? "Read Less" : "Read More"}
       </button>
     </div>
   );

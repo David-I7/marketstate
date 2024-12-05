@@ -127,7 +127,7 @@ const FilterChipBar = ({
           handleWheel(e, scrollableRef, nextRef, prevRef);
         }}
         ref={scrollableRef}
-        className="swipeable inline-flex gap-2 items-center h-10"
+        className="swipeable inline-flex gap-2 items-center h-10 pr-3"
       >
         <FilterChip
           hasTransform={true}

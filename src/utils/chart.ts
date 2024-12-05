@@ -369,9 +369,7 @@ export function getFormatedText(
   targetText: number
 ): string {
   if (dataType === "price") {
-    return targetText < 1
-      ? `$${formatCurrencyPlain(targetText)}`
-      : `$${formatCurrencyPlain(targetText, 0, 0)}`;
+    return `$${formatCurrencyPlain(targetText)}`;
   } else {
     return `$${formatCompactNumber(targetText)}`;
   }

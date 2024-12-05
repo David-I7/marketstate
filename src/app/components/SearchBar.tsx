@@ -29,9 +29,8 @@ const SearchBar = ({
           <div className="font-body-s text-on-surface-body-varient-low flex items-center gap-1">
             <MdOutlineSearch size={18} />
             <input
+              id="searchBarInput"
               role="combobox"
-              onFocus={() => {}}
-              onBlur={() => {}}
               aria-haspopup={"listbox"}
               aria-controls={ariaControlsId}
               aria-label="Search"

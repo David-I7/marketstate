@@ -1,6 +1,6 @@
 import { RelevantCoinData } from "@/lib/coinGecko";
 import React from "react";
-import PriceConverter from "./PriceConverter";
+import PriceConverter from "./PriceConverter/PriceConverter";
 
 const CoinPriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
   return (
