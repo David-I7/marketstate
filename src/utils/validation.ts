@@ -43,7 +43,7 @@ function validatePerPage(perPage: unknown) {
   return -1;
 }
 
-function getDeviceType(UAHeader: string) {
+export function getDeviceType(UAHeader: string) {
   const ua = new UAParser(UAHeader);
   const device = ua.getDevice();
 

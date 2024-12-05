@@ -1,9 +1,7 @@
 import { getExchangeDataFacade } from "@/lib/coinMarketCap";
 import ExchangeTableState from "./ExchangeTableState";
 
-type ExchangesTableData = { perPage: number; page: number };
-
-const ExchangesTableData = async ({ perPage, page }: ExchangesTableData) => {
+const ExchangesTableData = async () => {
   const { exchangeData, exchangeIds } = await getExchangeDataFacade();
 
   return (

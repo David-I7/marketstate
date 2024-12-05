@@ -90,15 +90,11 @@ export const getCoinList = async (
 
 export type CoinIds = { [index: string]: string };
 
-export const getPaginatedCoinsList = async (
-  unverifiedPage: number = 1,
-  perPage: number = 100,
+export const getCoinsListFacade = async (
   category: string = "",
   includeCoinIds: boolean = false
 ): Promise<{
-  data: RelevantCoinListDataType[];
-  totalResults: number;
-  validPage: number;
+  coinList: RelevantCoinListDataType[];
   coinIds: CoinIds | undefined;
 }> => {
   const allCoinsPomise = getOrSetCache(
@@ -118,25 +114,13 @@ export const getPaginatedCoinsList = async (
 
   const coinList = allCoins.data!;
 
-  const totalResults = coinList.length;
-  const validPage = validateCoinsRequest(unverifiedPage, perPage, totalResults);
-
-  const paginatedCoins: RelevantCoinListDataType[] = [];
-  const start = validPage * perPage - perPage;
-  const end =
-    validPage * perPage < totalResults ? validPage * perPage : totalResults;
-
-  for (let i = start; i < end; i++) {
-    paginatedCoins.push(coinList[i]);
-  }
-
   if (coinIdsPromise) {
     let res = await coinIdsPromise;
     if (res.error) throw res.error;
     coinIds = res.data!;
   }
 
-  return { coinIds, data: paginatedCoins, totalResults, validPage };
+  return { coinIds, coinList };
 };
 
 async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
