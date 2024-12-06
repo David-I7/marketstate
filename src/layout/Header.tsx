@@ -17,7 +17,9 @@ const Header = () => {
       </div>
 
       <SearchProvider>
-        <Suspense>{<HomeSearchPopupServer />}</Suspense>
+        <Suspense fallback={<></>}>
+          <HomeSearchPopupServer />
+        </Suspense>
       </SearchProvider>
 
       <div className="flex items-center gap-2 pl-2 sm:pl-0">

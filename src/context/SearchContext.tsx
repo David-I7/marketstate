@@ -1,10 +1,12 @@
 "use client";
+import SearchBarSkeleton from "@/components/skeleton/SearchBarSkeleton";
 import dynamic from "next/dynamic";
 import {
   createContext,
   Dispatch,
   ReactNode,
   SetStateAction,
+  Suspense,
   useDeferredValue,
   useState,
 } from "react";
@@ -40,6 +42,7 @@ type SearchProviderProps = {
 
 const SearchState = dynamic(() => import("../layout/searchBar/SearchState"), {
   ssr: false,
+  loading: () => <SearchBarSkeleton />,
 });
 
 export default function SearchProvider({ children }: SearchProviderProps) {
