@@ -38,7 +38,7 @@ const FiatsInfoDialog = ({
       toggleDialog={onClickClose}
       isOpen={true}
     >
-      <div className="bg-surface-container-lowest flex flex-col h-full rounded-[32px] overflow-hidden ">
+      <div className="bg-surface-container-lowest flex flex-col h-full rounded-[32px] overflow-y-hidden">
         <div className="relative flex items-center justify-center text-on-surface-heading-varient font-body-l font-medium h-12 border-b border-b-outline-varient">
           <p className="font-semibold">{heading}</p>
           <div className="absolute right-3">

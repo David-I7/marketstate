@@ -1,14 +1,12 @@
 import { Favorites } from "@/app/components/cryptoTable/CryptoTable";
 import CryptoTableProvider from "@/app/context/CryptoTableContext";
-import TablePagination from "@/components/pagination/TablePagination";
 import { WindowContext } from "@/context/WindowContext";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
-import React, { useContext, useMemo } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import WatchlistTableMemoWrapper from "./WatchlistTableMemoWrapper";
 import WatchlistFilterChipBar from "./WatchlistFilterChipBar";
-import { validateWatchlistRequest } from "@/utils/validation";
-import { useSearchParams } from "next/navigation";
+import TablePaginationClient from "@/components/pagination/TablePaginationClient";
 
 const WatchlistTableState = ({
   data,
@@ -29,14 +27,19 @@ const WatchlistTableState = ({
     return watchlist;
   }, [FAVORITES]);
 
-  const searchParams = useSearchParams();
-  const { deviceType, size } = useContext(WindowContext);
-  const { PAGE, PER_PAGE } = validateWatchlistRequest(
-    searchParams.get("page"),
-    searchParams.get("per_page"),
-    deviceType,
-    watchlistData.length
-  );
+  const { size } = useContext(WindowContext);
+
+  const [pageInfo, setPageInfo] = useState({
+    page: 1,
+    perPage: size === 640 ? 25 : size === 768 ? 50 : 100,
+  });
+
+  const handleConfirmedSelection = (perPage: number) => {
+    setPageInfo({ page: 1, perPage });
+  };
+  const handlePageChange = (page: number) => {
+    setPageInfo((prev) => ({ page, perPage: prev.perPage }));
+  };
 
   if (watchlistData.length < 1)
     return <div className="main-max">Watchlist is empty.</div>;
@@ -47,13 +50,17 @@ const WatchlistTableState = ({
       <WatchlistTableMemoWrapper
         favorites={FAVORITES}
         setFavorites={setFavorites}
-        data={watchlistData.slice(PAGE * PER_PAGE - PER_PAGE, PAGE * PER_PAGE)}
+        data={watchlistData.slice(
+          pageInfo.page * pageInfo.perPage - pageInfo.perPage,
+          pageInfo.page * pageInfo.perPage
+        )}
       />
-      <TablePagination
-        deviceTypeWidth={size}
-        PAGE={PAGE}
-        PER_PAGE={PER_PAGE}
+      <TablePaginationClient
+        handlePageChange={handlePageChange}
+        handlePerPageChange={handleConfirmedSelection}
         totalResults={watchlistData.length}
+        PAGE={pageInfo.page}
+        PER_PAGE={pageInfo.perPage}
       />
     </CryptoTableProvider>
   );

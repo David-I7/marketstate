@@ -2,7 +2,7 @@
 import SortArrow from "@/components/SortArrow";
 import { PaginatedExchangeData } from "@/lib/coinMarketCap";
 import { shellSort } from "@/utils/performance";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ExchangeTableRow from "./ExchangeTableRow";
 import { TableTHLookup } from "@/data/table/exchangeTable";
 
@@ -47,7 +47,7 @@ const ExchangesTable = React.memo(
       });
     }, [data]);
 
-    useLayoutEffect(() => {
+    useEffect(() => {
       const tableParent = tableRef.current!.parentElement!;
       const table = tableRef.current!;
       const dynamicColumn = tableRef.current!.querySelector(

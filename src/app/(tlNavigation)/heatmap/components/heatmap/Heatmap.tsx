@@ -1,8 +1,4 @@
-import Percentage from "@/components/Percentage";
-import TooltipContainer from "@/components/TooltipContainer";
 import { RelevantHeatmapData } from "@/lib/coinGecko";
-import { formatCurrency, formatPercentage } from "@/utils/numbers";
-import Link from "next/link";
 import React from "react";
 import HeatmapItemOne from "./HeatmapItemOne";
 import HeatmapItemTwo from "./HeatmapItemTwo";
