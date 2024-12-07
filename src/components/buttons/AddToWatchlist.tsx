@@ -29,7 +29,7 @@ const AddToWatchlist = ({
           handleFavoritesChange(e, coin.id, coin.name);
         });
       }}
-      title="Add to watchlist"
+      title={!isFavorited ? "Add to watchlist" : "Remove from watchlist"}
       className="h-10 w-10 flex items-center justify-center"
     >
       {isFavorited ? <MdStar size={18} /> : <MdStarOutline size={18} />}

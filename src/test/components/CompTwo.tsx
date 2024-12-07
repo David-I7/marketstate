@@ -1,11 +1,7 @@
 import React from "react";
 
-type CompOneProps = {
-  data: { marketCap: number; volume: number };
-};
-
-const CompTwo = ({ data }: CompOneProps) => {
-  return <div>CompTwo {data.volume}</div>;
-};
+const CompTwo = React.memo(() => {
+  return <div>Am I remdered on the client only ? {window.innerWidth}</div>;
+});
 
 export default CompTwo;

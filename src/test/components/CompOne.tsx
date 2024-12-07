@@ -1,11 +1,17 @@
-import React from "react";
+import React, { ReactNode } from "react";
 
 type CompOneProps = {
-  data: { marketCap: number; volume: number };
+  children: ReactNode;
 };
 
-const CompOne = ({ data }: CompOneProps) => {
-  return <div>CompOne {data.marketCap}</div>;
+const CompOne = ({ children }: CompOneProps) => {
+  const windowInnerWidth = window.innerWidth;
+  return (
+    <div>
+      I am rendered on the client const window size is {windowInnerWidth}
+      {children}
+    </div>
+  );
 };
 
 export default CompOne;

@@ -21,8 +21,6 @@ import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
 import DismissableSnackBar from "@/components/DismissibleSnackBar";
 
-const SnackBar = lazy(() => import("@/components/SnackBar"));
-
 export type Favorites = Record<string, string>;
 
 type WatchlistProps = {
