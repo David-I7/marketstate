@@ -1,6 +1,6 @@
 "use client";
 import ProgressBar from "@/components/ProgressBar";
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { DynamicTDProps } from "@/data/table/cryptoTable";
 import TooltipContainer from "@/components/TooltipContainer";
 import { lazy } from "react";

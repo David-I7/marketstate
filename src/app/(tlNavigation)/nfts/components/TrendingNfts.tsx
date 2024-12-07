@@ -68,6 +68,7 @@ const TrendingNfts = async () => {
 
                 <div className="hidden md:block">
                   <img
+                    loading="lazy"
                     alt=""
                     src={NFT.data.sparkline}
                     className="h-8 w-[130px]"

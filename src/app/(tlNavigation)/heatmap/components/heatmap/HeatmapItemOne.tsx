@@ -2,7 +2,7 @@
 import Percentage from "@/components/Percentage";
 import { RelevantHeatmapData } from "@/lib/coinGecko";
 import { formatCurrency, formatPercentage } from "@/utils/numbers";
-import React, { MouseEvent, Suspense, useState } from "react";
+import React, { Suspense, useState } from "react";
 import { getCellColor } from "./Heatmap";
 import Link from "next/link";
 import TooltipContainer from "@/components/TooltipContainer";

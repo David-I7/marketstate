@@ -5,13 +5,12 @@ import {
   memo,
   MouseEvent,
   useCallback,
-  useLayoutEffect,
   useRef,
   useState,
-  lazy,
   Suspense,
   useContext,
   useEffect,
+  useMemo,
 } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import CryptoTableRow from "./CryptoTableRow";
@@ -19,8 +18,7 @@ import { TableTHLookup } from "@/data/table/cryptoTable";
 import { useWindowSizeSsrFalse } from "@/hooks/useWindowSize";
 import { useRouter } from "next/navigation";
 import { HomeContext } from "@/context/HomeContext";
-
-const SnackBar = lazy(() => import("@/components/SnackBar"));
+import SnackBar from "@/components/SnackBar";
 
 export type Favorites = Record<string, string>;
 
@@ -40,7 +38,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     order: "asc",
   }); //default order
   const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
-
+  console.log("running in the client only?", window.innerWidth);
   const [FAVORITES, setFAVORITES] = useLocalStorage(
     "favorites",
     {} as Favorites
@@ -65,7 +63,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     });
   }, [data]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const tableParent = tableRef.current!.parentElement!;
     const table = tableRef.current!;
     const dynamicColumn = tableRef.current!.querySelector(
@@ -144,6 +142,111 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     }
   };
 
+  const table = useMemo(
+    () => (
+      <table ref={tableRef} className={`tabular-font font-body-s crypto-table`}>
+        <caption className="off-screen">Top Cryptocurrencies Today</caption>
+        <colgroup>
+          <col className="min-w-10" />
+          <col className="" />
+          <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px] js-dynamic-column" />
+          <col className="" />
+          {initialMetrics.map((metric) => (
+            <col key={`dynamic_col_${metric}`} />
+          ))}
+        </colgroup>
+        <thead className="top-0 bg-surface-container-lowest z-[11]">
+          <tr className="">
+            <th className=""></th>
+            <th
+              onClick={() => handleClick("market_cap_rank")}
+              className={`text-left cursor-pointer`}
+            >
+              <div className="flex items-center gap-1">
+                #
+                <span>
+                  <SortArrow
+                    order={
+                      sortOrder.field === "market_cap_rank"
+                        ? sortOrder.order
+                        : "desc"
+                    }
+                    visible={
+                      sortOrder.field === "market_cap_rank" ? true : false
+                    }
+                  />
+                </span>
+              </div>
+            </th>
+            <th
+              onClick={() => handleClick("name")}
+              className="text-left cursor-pointer"
+            >
+              <div className="flex items-center gap-1">
+                Name
+                <span>
+                  <SortArrow
+                    order={
+                      sortOrder.field === "name" ? sortOrder.order : "desc"
+                    }
+                    visible={sortOrder.field === "name" ? true : false}
+                  />
+                </span>
+                <div className="shadow-right hidden"></div>
+              </div>
+            </th>
+            <th
+              onClick={() => handleClick("current_price")}
+              className="text-right cursor-pointer"
+            >
+              <div className="flex items-center gap-1 justify-end">
+                <span className="sort-arrow">
+                  <SortArrow
+                    order={
+                      sortOrder.field === "current_price"
+                        ? sortOrder.order
+                        : "desc"
+                    }
+                    visible={sortOrder.field === "current_price" ? true : false}
+                  />
+                </span>
+                Price
+              </div>
+            </th>
+            {initialMetrics.map((metric) => {
+              const TH = TableTHLookup.get(metric)!;
+
+              return (
+                <TH
+                  key={`dynamic_th_${metric}`}
+                  handleClick={handleClick}
+                  sortOrder={sortOrder}
+                />
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((coin) => {
+            return (
+              <CryptoTableRow
+                validCoinIds={coinIds}
+                handleNavClick={handleNavClick}
+                inRangeLarge={inRangeLarge}
+                initialMetrics={initialMetrics}
+                handleFavoritesChange={handleFavoritesChange}
+                favorites={FAVORITES}
+                key={`tr_${coin.id}`}
+                coin={coin}
+              />
+            );
+          })}
+        </tbody>
+      </table>
+    ),
+    [initialMetrics, data, sortOrder, inRangeLarge]
+  );
+
   return (
     <>
       <div
@@ -161,114 +264,9 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
         }}
         className="overflow-x-auto max-w-full mx-3 md:mx-6 [@media(min-width:1416px)]:mx-0"
       >
-        <table
-          ref={tableRef}
-          className={`tabular-font font-body-s crypto-table`}
-        >
-          <caption className="off-screen">Top Cryptocurrencies Today</caption>
-          <colgroup>
-            <col className="min-w-10" />
-            <col className="" />
-            <col className="min-w-[120px] sm:min-w-[200px] lg:min-w-[300px] js-dynamic-column" />
-            <col className="" />
-            {initialMetrics.map((metric) => (
-              <col key={`dynamic_col_${metric}`} />
-            ))}
-          </colgroup>
-          <thead className="top-0 bg-surface-container-lowest z-[11]">
-            <tr className="">
-              <th className=""></th>
-              <th
-                onClick={() => handleClick("market_cap_rank")}
-                className={`text-left cursor-pointer`}
-              >
-                <div className="flex items-center gap-1">
-                  #
-                  <span>
-                    <SortArrow
-                      order={
-                        sortOrder.field === "market_cap_rank"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field === "market_cap_rank" ? true : false
-                      }
-                    />
-                  </span>
-                </div>
-              </th>
-              <th
-                onClick={() => handleClick("name")}
-                className="text-left cursor-pointer"
-              >
-                <div className="flex items-center gap-1">
-                  Name
-                  <span>
-                    <SortArrow
-                      order={
-                        sortOrder.field === "name" ? sortOrder.order : "desc"
-                      }
-                      visible={sortOrder.field === "name" ? true : false}
-                    />
-                  </span>
-                  <div className="shadow-right hidden"></div>
-                </div>
-              </th>
-              <th
-                onClick={() => handleClick("current_price")}
-                className="text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-1 justify-end">
-                  <span className="sort-arrow">
-                    <SortArrow
-                      order={
-                        sortOrder.field === "current_price"
-                          ? sortOrder.order
-                          : "desc"
-                      }
-                      visible={
-                        sortOrder.field === "current_price" ? true : false
-                      }
-                    />
-                  </span>
-                  Price
-                </div>
-              </th>
-              {initialMetrics.map((metric, index) => {
-                const TH = TableTHLookup.get(metric)!;
-
-                return (
-                  <TH
-                    key={`dynamic_th_${index}`}
-                    handleClick={handleClick}
-                    sortOrder={sortOrder}
-                  />
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((coin) => {
-              return (
-                <CryptoTableRow
-                  validCoinIds={coinIds}
-                  handleNavClick={handleNavClick}
-                  inRangeLarge={inRangeLarge}
-                  initialMetrics={initialMetrics}
-                  handleFavoritesChange={handleFavoritesChange}
-                  favorites={FAVORITES}
-                  key={`tr_${coin.id}`}
-                  coin={coin}
-                />
-              );
-            })}
-          </tbody>
-        </table>
+        {table}
         {snackBar.visible && (
-          <Suspense fallback={<></>}>
-            <SnackBar onClose={onClose} message={snackBar.message} />
-          </Suspense>
+          <SnackBar onClose={onClose} message={snackBar.message} />
         )}
       </div>
     </>

@@ -47,7 +47,7 @@ const AboutReadMore = ({ children }: { children: ReactNode }) => {
         aria-controls="about_paragragh_section"
         ref={buttonRef}
         onClick={handleClick}
-        className={`text-secondary font-medium absolute-horizontal-center ${"bottom-2"} z-10`}
+        className={`text-primary font-medium absolute-horizontal-center bottom-0 z-10 h-10 px-4 hover:brightness-85 rounded-md transition-[brightness]`}
       >
         {isOpen ? "Read Less" : "Read More"}
       </button>

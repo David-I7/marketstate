@@ -1,9 +1,9 @@
 import React from "react";
-import CryptoTable, { Favorites } from "./CryptoTable";
 import { useContext } from "react";
 import { CryptoTableContext } from "../../context/CryptoTableContext";
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 
+import CryptoTable from "./CryptoTable";
 const CryptoTableMemoWrapper = ({
   data,
 }: {

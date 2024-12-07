@@ -8,9 +8,10 @@ import {
   toLocaleString,
 } from "@/utils/numbers";
 import { shellSort } from "@/utils/performance";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MdOpenInNew } from "react-icons/md";
 import { PaginatedCoinMarkets } from "./CoinMarketsTableState";
+import MarketsTableRow from "./MarketsTableRow";
 
 type SortOrder = {
   field: keyof PaginatedCoinMarkets[0];
@@ -52,7 +53,7 @@ const MarketsTable = ({
     });
   }, [data]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const tableParent = tableRef.current!.parentElement!;
     const table = tableRef.current!;
     const dynamicColumn = tableRef.current!.querySelector(
@@ -219,61 +220,11 @@ const MarketsTable = ({
         </thead>
         <tbody>
           {data.map((exchange) => (
-            <tr className="" key={`markets_table_row_${exchange.market_rank}`}>
-              <td>{exchange.market_rank}</td>
-              <td>
-                {exchange.market.name}
-                <div className="shadow-right hidden"></div>
-              </td>
-              <td>
-                <div className="font-medium text-primary flex items-center justify-center gap-1">
-                  {`${exchange.base}/${exchange.target}`}
-                  <MdOpenInNew size={18} />
-                </div>
-              </td>
-              <td>
-                <div className="flex justify-end">
-                  {formatCurrency(exchange.last)}
-                </div>
-              </td>
-              <td>
-                <div className="flex flex-col items-end gap-1">
-                  <div className="lg:hidden">
-                    {formatCompactNumber(exchange.converted_volume.usd)}
-                  </div>
-                  <div className="hidden lg:block">
-                    ${toLocaleString(exchange.converted_volume.usd, 0, 0)}
-                  </div>
-                  <div className="font-body-xs text-on-surface-body-varient-lowest">
-                    {formatCompactNumber(
-                      Math.floor(
-                        exchange.converted_volume.usd /
-                          coinData.market_data.current_price.usd
-                      ),
-                      coinData.symbol.toUpperCase()
-                    )}
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div className="text-center pl-3">
-                  {formatPercentage(exchange.bid_ask_spread_percentage)}%
-                </div>
-              </td>
-              <td>
-                <div className="flex items-center justify-center">
-                  <div
-                    className={`${
-                      exchange.trust_score === "green"
-                        ? "bg-price-increasing"
-                        : exchange.trust_score === "yellow"
-                        ? "bg-yellow"
-                        : "bg-price-decreasing"
-                    } h-4 w-4 rounded-full`}
-                  ></div>
-                </div>
-              </td>
-            </tr>
+            <MarketsTableRow
+              key={`markets_table_row_${exchange.market_rank}`}
+              coinData={coinData}
+              exchange={exchange}
+            />
           ))}
         </tbody>
       </table>
