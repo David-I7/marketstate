@@ -9,7 +9,7 @@ const AboutCoin = ({ coin }: { coin: RelevantCoinData }) => {
 
   return (
     <section className="mt-8 font-body-s">
-      <h2 className="mb-4">About {coin.name}</h2>
+      <h2 className="mb-4 text-xl">About This Coin</h2>
       <AboutReadMore>
         {paragraphs.map((paragraph, index) => {
           if (!paragraph.length) return;

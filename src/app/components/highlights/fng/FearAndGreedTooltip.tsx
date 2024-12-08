@@ -46,7 +46,7 @@ const FearAndGreedTooltip = ({ id }: FearAndGreedTooltipProps) => {
           indicating a likely market correction.
         </p>
         <p className="font-body-s flex gap-1 text-on-surface-body-varient-low">
-          powered by
+          ⚡powered by
           <a
             className="underline text-primary"
             href="https://alternative.me/crypto/fear-and-greed-index/"

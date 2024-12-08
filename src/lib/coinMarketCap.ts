@@ -160,7 +160,7 @@ export const getExchangeData = async (
 
   if (!exchangeData) return { data: undefined, error };
 
-  return { data: undefined, error };
+  return { data: exchangeData, error };
 };
 
 export async function getExchangeDataFacade(): Promise<{

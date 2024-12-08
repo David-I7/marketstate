@@ -41,7 +41,7 @@ const CoinInfo = ({ coin }: { coin: RelevantCoinData }) => {
 
   return (
     <section className="mt-8 lg:order-last">
-      <h2 className="mb-4 lg:text-xl lg:mb-1">Info</h2>
+      <h2 className="mb-4 text-xl lg:mb-1">Info</h2>
       <ul className="font-body-s">
         <li className="border-b border-outline-varient flex items-center justify-between min-h-14 py-1">
           <div>Website</div>

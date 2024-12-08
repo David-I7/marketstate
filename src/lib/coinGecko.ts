@@ -468,7 +468,7 @@ type RelevantNftIds = {
 
 export const getNFTIDs = async (): Promise<NetworkReqReturnType<string[]>> => {
   const PAGE = "1";
-  const PER_PAGE = "7";
+  const PER_PAGE = "4";
   let NFTIds: RelevantNftIds | undefined;
   let error;
 
@@ -539,11 +539,11 @@ export const getNFTData = async (
 
   let nftPromises: Promise<RelevantNFTData>[] = [];
 
-  nftIds.map(async (id) => {
-    nftPromises.push(getNFT(id));
+  for (let i = 0; i < nftIds.length; i++) {
+    nftPromises.push(getNFT(nftIds[i]));
     // need to wait or else will get a 429 response (Probably prevents against DDOS)
-    await wait(100);
-  });
+    // await wait(100);
+  }
 
   //these are ordered already by market_cap_desc
   try {
@@ -619,14 +619,18 @@ export async function getHeatmapData(): Promise<
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata
   );
-  const coinListPromise = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
+  const coinListPromise = getOrSetCache(
+    `${CACHE_KEYS.coinList}category=`,
+    getCoinList
+  );
 
   const { data: globalMetadata, error: globalMetadataError } =
     await globalMetadataPromise;
   if (globalMetadataError)
     return { data: undefined, error: globalMetadataError };
   const { data: coinList, error: coinListError } = await coinListPromise;
-  if (globalMetadataError) return { data: undefined, error: coinListError };
+  if (globalMetadataError || !coinList)
+    return { data: undefined, error: coinListError };
 
   const heatMapData: RelevantHeatmapData[] = [];
   const totalMarketCap = globalMetadata!.data.quote.USD.total_market_cap;

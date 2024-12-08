@@ -17,7 +17,9 @@ const BlockchainExplorersMenu = ({
         minWidth: "100%",
         left: "auto",
         right: "0",
-        transform: "translateY(100%)",
+        transform: "translateY(-100%)",
+        bottom: "auto",
+        top: "-0.5rem",
         borderRadius: "0.5rem",
         overflow: "hidden",
       }}

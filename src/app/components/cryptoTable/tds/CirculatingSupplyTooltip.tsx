@@ -1,7 +1,7 @@
 import { RelevantCoinListDataType } from "@/lib/coinGecko";
 import { formatCurrency, formatPercentage } from "@/utils/numbers";
 import { getTooltipPostion } from "@/utils/tooltip";
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 const CirculatingSupplyTooltip = ({
   tooltipId,
@@ -17,7 +17,7 @@ const CirculatingSupplyTooltip = ({
 
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const tooltipRefCurrent = tooltipRef.current!;
     const tooltipParent = tooltipRefCurrent.parentElement!;
     const tableRefParent = document.querySelector(".crypto-table")
@@ -47,9 +47,9 @@ const CirculatingSupplyTooltip = ({
     <div
       ref={tooltipRef}
       id={tooltipId}
-      className="absolute z-40 text-on-surface-body-varient-lowest w-max flex flex-col px-3 py-2 rounded-lg shadow-level-2 bg-surface-container-lowest"
+      className="absolute z-40 font-body-xs text-on-surface-body-varient-lowest w-max flex flex-col px-3 py-2 rounded-lg shadow-level-2 bg-surface-container-lowest"
     >
-      <div className="mb-[2px] flex items-center justify-between">
+      <div className="mb-[2px]  flex items-center justify-between">
         Percentage
         <span className="text-on-surface-body font-medium">
           {formatPercentage(widthPercentage)}%
@@ -61,7 +61,7 @@ const CirculatingSupplyTooltip = ({
           className={`bg-surface-container-high min-h-full rounded-full`}
         ></div>
       </div>
-      <div className="mt-2 mb-1 flex items-center justify-between text-nowrap gap-8">
+      <div className="mt-4 mb-1 flex items-center justify-between text-nowrap gap-8">
         Circulating Supply{" "}
         <span className="text-on-surface-body font-medium">
           {formatCurrency(

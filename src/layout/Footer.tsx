@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="mb-6 [@media(min-width:340px)]:flex-row [@media(min-width:340px)]:items-center [@media(min-width:340px)]:gap-2 flex-col flex">
           <FullLogo nameColor="text-inverse-on-surface" />
           <p className="font-body-s text-inverse-on-surface-varient">
-            powered by{" "}
+            ⚡powered by{" "}
             <a
               href="https://www.coingecko.com/"
               className="underline text-inverse-primary font-body-m"

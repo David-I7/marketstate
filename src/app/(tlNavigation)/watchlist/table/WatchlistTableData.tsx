@@ -8,7 +8,10 @@ import { getDeviceType } from "@/utils/validation";
 import WindowProvider from "@/context/WindowContext";
 
 const WatchlistTableData = async () => {
-  const { data, error } = await getOrSetCache(CACHE_KEYS.coinList, getCoinList);
+  const { data, error } = await getOrSetCache(
+    `${CACHE_KEYS.coinList}category=`,
+    getCoinList
+  );
   if (error) throw error;
   const UAHeader = (await headers()).get("user-agent")!;
   const deviceType = getDeviceType(UAHeader);

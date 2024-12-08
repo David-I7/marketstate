@@ -19,11 +19,13 @@ const BlockchainExplorers = ({
   coinName: string;
 }) => {
   const explorerNames: string[][] = [];
+  const explorers: Set<string> = new Set();
   blockchainSites.map((site) => {
     if (site) {
       const name = site.match(/https:\/\/(.*?)\//);
-      if (name) {
+      if (name && !explorers.has(name[1])) {
         explorerNames.push(name);
+        explorers.add(name[1]);
       }
     }
   });

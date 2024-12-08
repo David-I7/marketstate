@@ -33,7 +33,7 @@ const WatchlistToggle = ({
     <button
       title={`${isInWatchlist ? "Remove from watchlist" : "Add to watchlist"}`}
       onClick={toggleFavorites}
-      className={`${favoritesStyle} rounded-full h-8 w-8 grid place-content-center`}
+      className={`${favoritesStyle} flex-shrink-0 rounded-full h-8 w-8 grid place-content-center`}
     >
       {isInWatchlist ? <MdStar size={24} /> : <MdStarOutline size={24} />}
     </button>

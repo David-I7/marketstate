@@ -2,7 +2,7 @@ import React from "react";
 import CardSkeleton from "./CardSkeleton";
 
 const NftCardsSkeleton = () => {
-  const SKELETON_COUNT = 7;
+  const SKELETON_COUNT = 6;
   const cardSkeletons: React.ReactElement[] = [];
   for (let i = 0; i < SKELETON_COUNT; i++) {
     cardSkeletons.push(

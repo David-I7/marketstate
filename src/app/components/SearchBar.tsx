@@ -40,7 +40,7 @@ const SearchBar = ({
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               type="search"
-              placeholder="Search coin..."
+              placeholder="Search currency..."
               className="flex-1 bg-transparent outline-0 w-0"
             />
           </div>

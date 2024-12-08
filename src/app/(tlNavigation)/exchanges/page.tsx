@@ -1,4 +1,4 @@
-import { getDeviceType, validateTLNavRequest } from "@/utils/validation";
+import { getDeviceType } from "@/utils/validation";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import ExchangesTableData from "./components/table/ExchangesTableData";

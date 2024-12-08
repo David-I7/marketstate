@@ -47,6 +47,8 @@ const Watchlist = memo(
     }); //default order
     const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
 
+    const snackBarReRender = useRef<boolean>(false);
+
     const tableRef = useRef<HTMLTableElement>(null);
     //const tableHeadRef = useRef<HTMLTableSectionElement>(null);
 
@@ -105,11 +107,9 @@ const Watchlist = memo(
       coinId: "",
       coinName: "",
     });
-    const onClose = useCallback(
-      () =>
-        setSnackBar({ visible: false, message: "", coinId: "", coinName: "" }),
-      [snackBar]
-    );
+    const onClose = useCallback(() => {
+      setSnackBar({ visible: false, message: "", coinId: "", coinName: "" });
+    }, [snackBar]);
     const undo = useCallback(
       (key: string, value: string) => {
         if (FAVORITES[key]) {
