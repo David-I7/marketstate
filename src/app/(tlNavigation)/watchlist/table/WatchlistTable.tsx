@@ -47,8 +47,6 @@ const Watchlist = memo(
     }); //default order
     const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
 
-    const snackBarReRender = useRef<boolean>(false);
-
     const tableRef = useRef<HTMLTableElement>(null);
     //const tableHeadRef = useRef<HTMLTableSectionElement>(null);
 

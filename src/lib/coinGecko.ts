@@ -629,7 +629,7 @@ export async function getHeatmapData(): Promise<
   if (globalMetadataError)
     return { data: undefined, error: globalMetadataError };
   const { data: coinList, error: coinListError } = await coinListPromise;
-  if (globalMetadataError || !coinList)
+  if (coinListError || !coinList)
     return { data: undefined, error: coinListError };
 
   const heatMapData: RelevantHeatmapData[] = [];

@@ -6,13 +6,13 @@ import WindowProvider from "@/context/WindowContext";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
 
 export default async function Exchanges() {
-  const h = await headers();
-  const UAHeader = h.get("user-agent")!;
+  // const h = await headers();
+  // const UAHeader = h.get("user-agent")!;
 
-  const deviceType = getDeviceType(UAHeader);
+  // const deviceType = getDeviceType(UAHeader);
 
   return (
-    <WindowProvider deviceType={deviceType}>
+    <WindowProvider deviceType={"pc"}>
       <h1 className="main-max mb-6">Spot Exchanges</h1>
       <Suspense
         fallback={

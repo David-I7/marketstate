@@ -13,11 +13,11 @@ const WatchlistTableData = async () => {
     getCoinList
   );
   if (error) throw error;
-  const UAHeader = (await headers()).get("user-agent")!;
-  const deviceType = getDeviceType(UAHeader);
+  // const UAHeader = (await headers()).get("user-agent")!;
+  // const deviceType = getDeviceType(UAHeader);
 
   return (
-    <WindowProvider deviceType={deviceType}>
+    <WindowProvider deviceType={"pc"}>
       <WatchlistDynamicImport data={data!} />
     </WindowProvider>
   );
