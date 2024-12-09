@@ -6,9 +6,7 @@ import redisClient from "@/services/redisClient";
 import getOrSetCache, {
   DEFAULT_CACHE_EXPIRATION,
 } from "@/services/redisDataAccess";
-import { wait } from "@/utils/devUtlis";
 import errorBuilder from "@/utils/errorBuilder";
-import { validateCoinsRequest } from "@/utils/validation";
 import { getGolbalMetadata } from "./coinMarketCap";
 
 export type RelevantCoinListDataType = {
