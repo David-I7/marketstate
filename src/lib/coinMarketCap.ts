@@ -1,4 +1,8 @@
-import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_TOTAL_RESULTS } from "@/data/api";
+import API_ENDPOINTS, {
+  CACHE_KEYS,
+  DEFAULT_REVALIDATION,
+  DEFAULT_TOTAL_RESULTS,
+} from "@/data/api";
 import errorFactory from "@/utils/errorFactory";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import getOrSetCache from "@/services/redisDataAccess";
@@ -18,7 +22,7 @@ type RelevantGlobalData = {
   eth_dominance: number;
   eth_dominance_24h_percentage_change: number;
   active_exchanges: number;
-  total_cryptocurrencies: number;
+  active_cryptocurrencies: number;
   quote: {
     USD: {
       total_market_cap: number;
@@ -39,10 +43,12 @@ export const getGolbalMetadata = async (): Promise<
 > => {
   let data;
   let error;
+  console.log("running function getGlobalMetadata");
   await fetch(API_ENDPOINTS.globalMetadata, {
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
@@ -74,6 +80,7 @@ export const getExchangeIDs = async (): Promise<
   let exchangeIds: RelevantExhangeIds | undefined;
   let error;
 
+  console.log("running function getExchangeIds");
   const queryParams = new URLSearchParams({
     start: "1",
     limit: `${DEFAULT_TOTAL_RESULTS}`,
@@ -85,6 +92,7 @@ export const getExchangeIDs = async (): Promise<
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
@@ -138,6 +146,7 @@ export const getExchangeData = async (
   let exchangeData: RelevantExhangeData | undefined;
   let error;
 
+  console.log("running function getExchangeData");
   const queryParams = new URLSearchParams({
     id: exchangeIds.join(),
     aux: "urls,logo",
@@ -147,6 +156,7 @@ export const getExchangeData = async (
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)

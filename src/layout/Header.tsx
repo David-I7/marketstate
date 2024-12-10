@@ -1,7 +1,6 @@
 import React, { Suspense } from "react";
 import Logo from "../components/logo/Logo";
 import FullLogo from "../components/logo/FullLogo";
-import DefaultAvatar from "../components/icons/DefaultAvatar";
 import MenuToggleClientWrapper from "./MenuToggleClientWrapper";
 import SearchProvider from "@/context/SearchContext";
 import HomeSearchPopupServer from "@/app/components/HomeSearchPopupServer";
@@ -24,7 +23,6 @@ const Header = () => {
 
       <div className="flex items-center gap-2 pl-2 sm:pl-0">
         <CoinGecko />
-        {/* <DefaultAvatar /> */}
       </div>
     </header>
   );

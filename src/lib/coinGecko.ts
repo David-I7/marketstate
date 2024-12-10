@@ -1,4 +1,4 @@
-import API_ENDPOINTS, { CACHE_KEYS } from "@/data/api";
+import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_REVALIDATION } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import redisClient from "@/services/redisClient";
 import getOrSetCache, {
@@ -40,7 +40,7 @@ export const getCoinList = async (
   const PER_PAGE = "250";
   let data: RelevantCoinListDataType[] | undefined;
   let error;
-
+  console.log("running function getcoinList");
   const queryString = new URLSearchParams({
     vs_currency: "usd",
     per_page: PER_PAGE,
@@ -58,6 +58,7 @@ export const getCoinList = async (
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
     .then((res) => {
@@ -128,6 +129,7 @@ async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
   let error: Error | undefined;
   let data: CoinIds | undefined;
 
+  console.log("running function getcoinIDS");
   const queryString = new URLSearchParams({
     vs_currency: "usd",
     per_page: PER_PAGE,
@@ -141,6 +143,7 @@ async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
     headers: {
       x_cg_demo_api_key: process.env.CG_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
@@ -351,6 +354,7 @@ export async function getCoinData(
 ): Promise<NetworkReqReturnType<RelevantCoinData>> {
   let error;
 
+  console.log("running function getcoinData");
   const queryString = new URLSearchParams({
     localization: "false",
     community_data: "false",
@@ -364,6 +368,7 @@ export async function getCoinData(
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
     .then((res) => {
@@ -440,10 +445,12 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
   let data;
   let error;
 
+  console.log("running function getTrendingNFT&COINS");
   await fetch(API_ENDPOINTS.trending, {
     headers: {
       x_cg_demo_api_key: process.env.CG_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
@@ -475,6 +482,7 @@ export async function getHeatmapData(): Promise<
 > {
   const TOTAL_COINS_IN_HEATMAP = 10;
 
+  console.log("running function getHEATMAPDATA");
   const globalMetadataPromise = getOrSetCache(
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata

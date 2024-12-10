@@ -13,7 +13,7 @@ const API_ENDPOINTS = {
 
 export default API_ENDPOINTS;
 
-export const DEFAULT_REVALIDATION: number = 3600 * 24 * 7 * 4; //28 days;
+export const DEFAULT_REVALIDATION: number = 3600 * 24; //1 day;
 
 export const DEFAULT_TOTAL_RESULTS = 250;
 
