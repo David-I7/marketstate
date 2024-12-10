@@ -39,31 +39,45 @@ const CoinInfo = ({ coin }: { coin: RelevantCoinData }) => {
     }
   });
 
+  const explorerNames: string[][] = [];
+  const explorers: Set<string> = new Set();
+  coin.links.blockchain_site.map((site) => {
+    if (site) {
+      const name = site.match(/https:\/\/(.*?)\//);
+      if (name && !explorers.has(name[1])) {
+        explorerNames.push(name);
+        explorers.add(name[1]);
+      }
+    }
+  });
+
   return (
     <section className="mt-8 lg:order-last">
       <h2 className="mb-4 text-xl lg:mb-1">Info</h2>
       <ul className="font-body-s">
-        <li className="border-b border-outline-varient flex items-center justify-between min-h-14 py-1">
-          <div>Website</div>
-          <div className="flex gap-2">
-            {coin.links.homepage && (
-              <FilterChipLink
-                target="_blank"
-                label="Website"
-                leadingIcon={<Internet />}
-                link={coin.links.homepage[0]}
-              />
-            )}
-            {coin.links.whitepaper && (
-              <FilterChipLink
-                target="_blank"
-                label="Whitepaper"
-                leadingIcon={<WhitePaper />}
-                link={coin.links.whitepaper}
-              />
-            )}
-          </div>
-        </li>
+        {(coin.links.homepage || coin.links.whitepaper) && (
+          <li className="border-b border-outline-varient flex items-center justify-between min-h-14 py-1">
+            <div>Website</div>
+            <div className="flex gap-2">
+              {coin.links.homepage && (
+                <FilterChipLink
+                  target="_blank"
+                  label="Website"
+                  leadingIcon={<Internet />}
+                  link={coin.links.homepage[0]}
+                />
+              )}
+              {coin.links.whitepaper && (
+                <FilterChipLink
+                  target="_blank"
+                  label="Whitepaper"
+                  leadingIcon={<WhitePaper />}
+                  link={coin.links.whitepaper}
+                />
+              )}
+            </div>
+          </li>
+        )}
         {(coin.links.repos_url.github.length || coin.links.subreddit_url) && (
           <li className="border-b border-outline-varient flex items-center justify-between min-h-14 py-1">
             <div>Socials</div>
@@ -87,12 +101,12 @@ const CoinInfo = ({ coin }: { coin: RelevantCoinData }) => {
             </div>
           </li>
         )}
-        {coin.links.blockchain_site.length > 0 && (
+        {explorerNames.length > 0 && (
           <li className="border-b border-outline-varient flex items-center min-h-14 py-1 justify-between">
             <div>Explorers</div>
             <BlockchainExplorers
               coinName={coin.name}
-              blockchainSites={coin.links.blockchain_site}
+              explorerNames={explorerNames}
             />
           </li>
         )}

@@ -12,24 +12,12 @@ const BlockchainExplorersMenu = lazy(() => import("./BlockchainExplorersMenu"));
 const BlockchainExplorersBS = lazy(() => import("./BlockchainExplorersBS"));
 
 const BlockchainExplorers = ({
-  blockchainSites,
+  explorerNames,
   coinName,
 }: {
-  blockchainSites: string[];
+  explorerNames: string[][];
   coinName: string;
 }) => {
-  const explorerNames: string[][] = [];
-  const explorers: Set<string> = new Set();
-  blockchainSites.map((site) => {
-    if (site) {
-      const name = site.match(/https:\/\/(.*?)\//);
-      if (name && !explorers.has(name[1])) {
-        explorerNames.push(name);
-        explorers.add(name[1]);
-      }
-    }
-  });
-
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleState = () => {
     setIsOpen(!isOpen);
