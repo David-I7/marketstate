@@ -38,7 +38,7 @@ const PaginationLinkClient = ({
           <button
             aria-label="Previous page"
             aria-disabled={backPage?.disabled}
-            onClick={() => handleClick(backPage?.pageNumber!)}
+            onClick={() => handleClick(backPage!.pageNumber!)}
             className={`${
               backPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}
@@ -52,7 +52,7 @@ const PaginationLinkClient = ({
           <button
             aria-label="Next page"
             aria-disabled={nextPage?.disabled}
-            onClick={() => handleClick(nextPage?.pageNumber!)}
+            onClick={() => handleClick(nextPage!.pageNumber!)}
             className={`${
               nextPage?.disabled ? "disabled" : ""
             } min-w-8 mr-1 max-h-8 min-h-8 grid place-content-center`}

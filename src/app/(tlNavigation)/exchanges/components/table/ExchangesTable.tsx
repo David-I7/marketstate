@@ -218,4 +218,6 @@ const ExchangesTable = React.memo(
   }
 );
 
+ExchangesTable.displayName = "ExchangesTable";
+
 export default ExchangesTable;

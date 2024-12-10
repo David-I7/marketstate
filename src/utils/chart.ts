@@ -21,7 +21,7 @@ export function getChartColor(sparklineData: number[]) {
 }
 
 export function getDailyLabels(sparklineData: number[], UTCDate: string) {
-  let daysAgo = 7;
+  const daysAgo = 7;
   let counter = 2; //start at 2 because we have 167 elements
   return sparklineData.map((price, index) => {
     const date = format(
@@ -34,7 +34,7 @@ export function getDailyLabels(sparklineData: number[], UTCDate: string) {
   });
 }
 export function getHourlyLabels(sparklineData: number[], UTCDate: string) {
-  let hoursDif = 27;
+  const hoursDif = 27;
   let counter = 0;
   const currentMinutes = getMinutes(UTCDate.toString());
   return sparklineData.map((price, index) => {
@@ -77,14 +77,14 @@ export function get7dPriceCandleStickDataB(
   sparklineData: number[],
   UTCDate: string
 ): CandleStickData[] {
-  let CandleStickData: CandleStickData[] = [];
+  const CandleStickData: CandleStickData[] = [];
   const perDayData = 24;
   let dayEnd = 1;
   let dayStart = 0;
   const periodAmount = 6;
   let periodEnd = 0;
   let periodStart = 0;
-  let daysAgo = 7;
+  const daysAgo = 7;
   const currentMinutes = getMinutes(UTCDate.toString());
   let counter = 4; // counter starts at 4 to show closing prices not opening
 
@@ -124,9 +124,7 @@ export function get7dPriceCandleStickDataB(
         }
       );
 
-      let x!: number;
-
-      x = subMinutes(
+      const x = subMinutes(
         subHours(UTCDate.toString(), daysAgo * 24 - counter),
         currentMinutes
       ).getTime();
@@ -156,13 +154,13 @@ export function get24hPriceCandleStickDataB(
   sparklineData: number[],
   UTCDate: string
 ): CandleStickData[] {
-  let CandleStickData: CandleStickData[] = [];
+  const CandleStickData: CandleStickData[] = [];
 
   const totalData = 28;
   const periodAmount = 2;
   let periodEnd = periodAmount;
   let periodStart = 0;
-  let hoursAgo = 28;
+  const hoursAgo = 28;
   const currentMinutes = getMinutes(UTCDate.toString());
   let counter = 2;
 
@@ -192,9 +190,7 @@ export function get24hPriceCandleStickDataB(
       }
     );
 
-    let x!: number;
-
-    x = subMinutes(
+    const x = subMinutes(
       subHours(UTCDate.toString(), hoursAgo - counter),
       currentMinutes
     ).getTime();

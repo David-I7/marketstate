@@ -1,12 +1,10 @@
-// IMPORTANT, HANDLE 429 RESPONSE. TELL USER TO WAIT OR RATE LIMIT THE USER YOURSELF
-
 import API_ENDPOINTS, { CACHE_KEYS } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import redisClient from "@/services/redisClient";
 import getOrSetCache, {
   DEFAULT_CACHE_EXPIRATION,
 } from "@/services/redisDataAccess";
-import errorBuilder from "@/utils/errorBuilder";
+import errorFactory from "@/utils/errorFactory";
 import { getGolbalMetadata } from "./coinMarketCap";
 
 export type RelevantCoinListDataType = {
@@ -64,7 +62,7 @@ export const getCoinList = async (
   )
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -115,7 +113,7 @@ export const getCoinsListFacade = async (
   const coinList = allCoins.data!;
 
   if (coinIdsPromise) {
-    let res = await coinIdsPromise;
+    const res = await coinIdsPromise;
     if (res.error) throw res.error;
     coinIds = res.data!;
   }
@@ -146,7 +144,7 @@ async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
   })
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -370,7 +368,7 @@ export async function getCoinData(
   )
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -449,7 +447,7 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
   })
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }

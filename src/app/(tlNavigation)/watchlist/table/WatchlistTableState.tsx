@@ -25,7 +25,7 @@ const WatchlistTableState = ({
       }
     });
     return watchlist;
-  }, [FAVORITES]);
+  }, [FAVORITES, data]);
 
   const { size } = useContext(WindowContext);
 

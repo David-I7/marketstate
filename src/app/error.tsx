@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 // import { useEffect, useRef, useState } from "react";
 
@@ -15,10 +16,10 @@ export default function Error({
   );
   const buttonRef = useRef<HTMLButtonElement>(null);
   let errorHeading: string = "Unexpected error has occurred";
-  let errorSubHead: string = "Please try again";
+  let errorSubHead: string = "Try again or try navigatinh home";
   if (isTimedOut) {
-    errorHeading = "Too many requests";
-    errorSubHead = "Please try again in 1 minute";
+    errorHeading = "Too many requests are being sent";
+    errorSubHead = "Try again in 1 minute";
   }
 
   useEffect(() => {
@@ -34,14 +35,22 @@ export default function Error({
     <main className="flex h-[80svh] flex-col items-center justify-center mt-[88px] main-max">
       <h2 className="text-center">{errorHeading}</h2>
       <p>{errorSubHead}</p>
-      <button
-        disabled={isTimedOut}
-        ref={buttonRef}
-        className="mt-8 rounded-md bg-blue-500 px-4 py-2 text-sm text-white transition-colors hover:bg-blue-400"
-        onClick={() => reset()}
-      >
-        Try again
-      </button>
+      <div className="flex items-center mt-8 gap-4">
+        <button
+          disabled={isTimedOut}
+          ref={buttonRef}
+          className=" rounded-md bg-primary px-4 py-2 text-sm text-on-primary hover:brightness-85 transition-[brightness] "
+          onClick={() => reset()}
+        >
+          Try again
+        </button>
+        <Link
+          href={"/"}
+          className="font-body-s text-primary hover:brightness-85 transition-[brightness]"
+        >
+          Return Home
+        </Link>
+      </div>
     </main>
   );
 }

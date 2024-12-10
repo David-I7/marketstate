@@ -150,6 +150,7 @@ const PriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
         <input
           className="flex-1 h-full outline-none bg-transparent [&::-webkit-inner-spin-button]:appearance-none font-body-s"
           aria-controls="target_input"
+          aria-expanded={true}
           role="combobox"
           type="number"
           onChange={(e) =>
@@ -174,6 +175,7 @@ const PriceConverter = ({ coin }: { coin: RelevantCoinData }) => {
         <input
           className="flex-1 h-full outline-none bg-transparent [&::-webkit-inner-spin-button]:appearance-none font-body-s"
           aria-controls="base_input"
+          aria-expanded={true}
           role="combobox"
           type="number"
           id="target_price_converter_input"

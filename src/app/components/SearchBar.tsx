@@ -33,6 +33,7 @@ const SearchBar = ({
               role="combobox"
               aria-haspopup={"listbox"}
               aria-controls={ariaControlsId}
+              aria-expanded={true}
               aria-label="Search"
               ref={searchRef}
               autoComplete="off"

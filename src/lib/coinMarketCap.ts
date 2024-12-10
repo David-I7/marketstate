@@ -1,5 +1,5 @@
 import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_TOTAL_RESULTS } from "@/data/api";
-import ErrorBuilder from "@/utils/errorBuilder";
+import errorFactory from "@/utils/errorFactory";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import getOrSetCache from "@/services/redisDataAccess";
 
@@ -46,7 +46,7 @@ export const getGolbalMetadata = async (): Promise<
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -88,7 +88,7 @@ export const getExchangeIDs = async (): Promise<
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -150,7 +150,7 @@ export const getExchangeData = async (
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }

@@ -5,8 +5,8 @@ import {
   RelevantTrendingData,
 } from "@/lib/coinGecko";
 import { formatCurrency } from "@/utils/numbers";
-import React, { useContext, useMemo, useState } from "react";
-import { MdOutlineWatchLater, MdTrendingUp } from "react-icons/md";
+import React, { useContext, useMemo } from "react";
+import { MdTrendingUp } from "react-icons/md";
 import Link from "next/link";
 import { SearchContext } from "@/context/SearchContext";
 
@@ -28,7 +28,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
         return true;
       return false;
     });
-  }, [deferredSearchInput]);
+  }, [deferredSearchInput, coinList]);
 
   return (
     <>
@@ -61,7 +61,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                               <img
                                 loading="lazy"
                                 src={coin.item.small}
-                                alt="Logo"
+                                alt={`${coin.item.name} Logo`}
                                 width={"24px"}
                                 height={"24px"}
                                 className="object-cover h-6 w-6"
@@ -152,7 +152,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                   })
                 ) : (
                   <li className="font-body-s">
-                    No search results for "{deferredSearchInput}"
+                    No search results for &quot;{deferredSearchInput}&quot;
                   </li>
                 )}
               </ul>

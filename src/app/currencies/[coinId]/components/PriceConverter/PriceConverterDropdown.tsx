@@ -25,7 +25,10 @@ const PriceConverterDropdown = ({
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [searchInput, setSearchInput] = useState<string>("");
   const deferredSearchInput = useDeferredValue(searchInput);
-  const currencyTypes = useMemo(() => getCurrencyTypes(conversionOptions), []);
+  const currencyTypes = useMemo(
+    () => getCurrencyTypes(conversionOptions),
+    [conversionOptions]
+  );
 
   const filteredCurrencyTypes = useMemo(() => {
     if (deferredSearchInput.length) {
@@ -40,7 +43,7 @@ const PriceConverterDropdown = ({
     } else {
       return currencyTypes;
     }
-  }, [deferredSearchInput]);
+  }, [deferredSearchInput, currencyTypes]);
 
   const toggleVisibility = () => {
     setIsOpen(!isOpen);

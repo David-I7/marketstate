@@ -311,7 +311,7 @@ export default function LineChart({
     });
 
     return () => chart.destroy();
-  }, [inRangeSmall, timeframe, dataType]);
+  }, [inRangeSmall, timeframe, dataType, coin]);
 
   return (
     <div className="min-w-72 aspect-[16/12] w-full [@media(min-width:504px)]:aspect-video">

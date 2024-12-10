@@ -1,4 +1,4 @@
-class ErrorBuilder {
+class ErrorFactory {
   createFetchError(status: number, statusText: string) {
     return new Error(
       `FetchError: Status code ${status}, Status Text ${statusText}`,
@@ -7,6 +7,6 @@ class ErrorBuilder {
   }
 }
 
-const errorBuilder = new ErrorBuilder();
+const errorFactory = new ErrorFactory();
 
-export default errorBuilder;
+export default errorFactory;

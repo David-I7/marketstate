@@ -13,8 +13,6 @@ const CirculatingSupplyTooltip = ({
   const fillPercentage = coin.circulating_supply / coin.max_supply;
   const widthPercentage = fillPercentage * 100;
 
-  if (fillPercentage > 1) return;
-
   const tooltipRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,6 +40,8 @@ const CirculatingSupplyTooltip = ({
       tableRefParent.removeEventListener("wheel", handleTooltipPosition);
     };
   }, []);
+
+  if (fillPercentage > 1) return;
 
   return (
     <div

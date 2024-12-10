@@ -33,9 +33,9 @@ const FaqDropDowns = () => {
         <div className="bg-surface-container-normal flex flex-col gap-[21px] px-3 font-body-s">
           <p>
             A live crypto heatmap provides real-time updates on the performance
-            of various cryptocurrencies. It's a dynamic tool that changes as
-            market conditions fluctuate. This real-time data can offer valuable
-            insights for traders and investors.
+            of various cryptocurrencies. It&apos;s a dynamic tool that changes
+            as market conditions fluctuate. This real-time data can offer
+            valuable insights for traders and investors.
           </p>
           <p>
             For instance, a live crypto heatmap can help identify which
@@ -68,20 +68,20 @@ const FaqDropDowns = () => {
             various cryptocurrencies.It uses different colors to indicate the
             rise or fall in the value of these digital assets over a specific
             period. The warmer the color, the higher the price movement, and
-            vice versa.It's a quick and easy way to understand the market
+            vice versa. It&apos;s a quick and easy way to understand the market
             dynamics at a glance.
           </p>
           <p>
             Crypto heatmaps are particularly useful for traders and investors
-            who need to monitor the market's pulse. They provide a snapshot of
-            market activity, helping users identify trends and patterns. This
+            who need to monitor the market&apos;s pulse. They provide a snapshot
+            of market activity, helping users identify trends and patterns. This
             information can be crucial in making informed decisions about
             buying, selling, or holding a particular cryptocurrency.
           </p>
           <p>
-            However, it's important to note that while crypto heatmaps can
+            However, it&apos;s important to note that while crypto heatmaps can
             provide valuable insights, they should not be the sole basis for
-            investment decisions. It's always advisable to conduct thorough
+            investment decisions. It&apos;s always advisable to conduct thorough
             research and consider multiple sources of information before making
             any investment decisions in the volatile world of
             cryptocurrencies.For instance, a live crypto heatmap can help
@@ -90,14 +90,6 @@ const FaqDropDowns = () => {
             traders looking for quick profit opportunities. It can also help
             long-term investors monitor the performance of their portfolio and
             make adjustments as needed.
-          </p>
-          <p>
-            Additionally, a live crypto heatmap can provide a sense of the
-            overall market sentiment. If the heatmap is predominantly warm, it
-            could indicate a bullish market, while a predominantly cool heatmap
-            could suggest a bearish market. However, as always, these insights
-            should be used in conjunction with other research and analysis
-            tools.
           </p>
         </div>
       </DropDown>

@@ -79,4 +79,6 @@ const MarketsTableRow = React.memo(
   }
 );
 
+MarketsTableRow.displayName = "MarketsTableRow";
+
 export default MarketsTableRow;

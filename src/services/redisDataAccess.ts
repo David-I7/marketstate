@@ -1,7 +1,7 @@
 import redisClient from "./redisClient";
 import type { NetworkReqReturnType } from "@/interfaces/networkReq";
 
-export const DEFAULT_CACHE_EXPIRATION = 60 * 60 * 24 * 7 * 4; //28 days;
+export const DEFAULT_CACHE_EXPIRATION = 60 * 60 * 24; //1 day;
 
 const getOrSetCache = async <T>(
   key: string,
