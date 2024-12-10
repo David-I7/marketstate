@@ -118,15 +118,15 @@ function getTimeDifference(date: string): string {
     differenceInCalendarDays(date, new Date())
   );
 
-  if (differenceInCalendarDaysValue < 1) {
+  if (differenceInCalendarDaysValue <= 1) {
     const differenceInMinutesValue = Math.floor(
       (new Date().getTime() - new Date(date).getTime()) / 1000 / 60
     );
 
-    if (differenceInMinutesValue > 1 && differenceInMinutesValue < 120) {
+    if (differenceInMinutesValue >= 1 && differenceInMinutesValue < 120) {
       return ` (${differenceInMinutesValue} minutes ago)`;
     } else if (differenceInMinutesValue >= 120) {
-      return ` (${differenceInMinutesValue / 60} hours ago)`;
+      return ` (${Math.round(differenceInMinutesValue / 60)} hours ago)`;
     } else {
       return ` just now`;
     }
@@ -143,7 +143,7 @@ function getTimeDifference(date: string): string {
       date,
       new Date()
     );
-    if (differenceInCalendarMonthsValue === 1) return " (1 month ago)";
+    if (differenceInCalendarMonthsValue <= 1) return " (1 month ago)";
     return ` (${differenceInCalendarMonthsValue} months ago)`;
   } else {
     const differenceInCalendarYearsValue = Math.round(
