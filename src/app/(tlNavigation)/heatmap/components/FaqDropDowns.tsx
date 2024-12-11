@@ -83,13 +83,7 @@ const FaqDropDowns = () => {
             provide valuable insights, they should not be the sole basis for
             investment decisions. It&apos;s always advisable to conduct thorough
             research and consider multiple sources of information before making
-            any investment decisions in the volatile world of
-            cryptocurrencies.For instance, a live crypto heatmap can help
-            identify which cryptocurrencies are experiencing significant price
-            movements at any given moment. This can be useful for short-term
-            traders looking for quick profit opportunities. It can also help
-            long-term investors monitor the performance of their portfolio and
-            make adjustments as needed.
+            any investment decisions in the volatile world of cryptocurrencies.
           </p>
         </div>
       </DropDown>

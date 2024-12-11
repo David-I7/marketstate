@@ -26,7 +26,6 @@ const PerPageBottomSheet = ({
     setCheckedIndex(index);
   };
 
-  console.log(checkedIndex);
   return (
     <>
       <BottomSheet id={id} onClickClose={onClickClose} heading="Per page">

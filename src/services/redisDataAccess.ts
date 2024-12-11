@@ -12,10 +12,8 @@ const getOrSetCache = async <T>(
     const cacheHit = await redisClient.get(key);
 
     if (cacheHit) {
-      console.log("Cache hit for", key);
       return { data: JSON.parse(cacheHit), error: undefined };
     } else {
-      console.log("Cache miss for", key);
       const { data, error } = await freshDataCb();
       if (data) {
         // never expires
