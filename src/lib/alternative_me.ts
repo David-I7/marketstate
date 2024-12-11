@@ -22,7 +22,6 @@ const getFearAndGreed = async (): Promise<
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
-      console.log("running function getFearAndGreed");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {

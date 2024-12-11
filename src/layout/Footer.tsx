@@ -10,6 +10,7 @@ const Footer = () => {
           <p className="font-body-s text-inverse-on-surface-varient">
             ⚡powered by{" "}
             <a
+              target="_blank"
               href="https://www.coingecko.com/"
               className="underline text-inverse-primary font-body-m"
             >

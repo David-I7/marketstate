@@ -8,6 +8,7 @@ import React from "react";
 import { PaginatedCoinMarkets } from "./CoinMarketsTableState";
 import { RelevantCoinData } from "@/lib/coinGecko";
 import { MdOpenInNew } from "react-icons/md";
+import Link from "next/link";
 
 const MarketsTableRow = React.memo(
   ({
@@ -26,10 +27,14 @@ const MarketsTableRow = React.memo(
             <div className="shadow-right hidden"></div>
           </td>
           <td>
-            <div className="font-medium text-primary flex items-center justify-center gap-1">
+            <Link
+              href={`${exchange.trade_url}`}
+              target="_blank"
+              className="font-medium text-primary flex items-center justify-center gap-1"
+            >
               {`${exchange.base}/${exchange.target}`}
               <MdOpenInNew size={18} />
-            </div>
+            </Link>
           </td>
           <td>
             <div className="flex justify-end">

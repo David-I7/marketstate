@@ -1,16 +1,9 @@
-import { getDeviceType } from "@/utils/validation";
-import { headers } from "next/headers";
 import { Suspense } from "react";
 import ExchangesTableData from "./components/table/ExchangesTableData";
 import WindowProvider from "@/context/WindowContext";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
 
 export default async function Exchanges() {
-  // const h = await headers();
-  // const UAHeader = h.get("user-agent")!;
-
-  // const deviceType = getDeviceType(UAHeader);
-
   return (
     <WindowProvider deviceType={"pc"}>
       <h1 className="main-max mb-6">Spot Exchanges</h1>

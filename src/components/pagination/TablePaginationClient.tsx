@@ -9,7 +9,6 @@ type TablePaginationProps = {
   PER_PAGE: number;
   handlePerPageChange: (perPage: number) => void;
   handlePageChange: (page: number) => void;
-  deviceTypeWidth?: number;
 };
 
 const TablePaginationClient = ({
@@ -18,11 +17,10 @@ const TablePaginationClient = ({
   PER_PAGE,
   handlePerPageChange,
   handlePageChange,
-  deviceTypeWidth,
 }: TablePaginationProps) => {
   //If a category is selected do not do pagination
   const totalPages = Math.ceil(totalResults / PER_PAGE);
-
+  console.log(PER_PAGE);
   return (
     <section className="flex flex-wrap [@media(min-width:340px)]:justify-between [@media(min-width:340px)]:gap-0 gap-2 justify-center lg:flex-nowrap mt-4 mx-3 md:mx-6 [@media(min-width:1416px)]:mx-0">
       <div className="min-w-full pb-2 flex justify-center lg:min-w-[auto] lg:pb-0">
@@ -49,7 +47,6 @@ const TablePaginationClient = ({
             handleConfirmedSelection={handlePerPageChange}
             perPage={PER_PAGE}
             category={""}
-            deviceTypeWidth={deviceTypeWidth ? deviceTypeWidth : 640}
           />
         </div>
       </div>

@@ -684,6 +684,7 @@ footer::before {
     grid-area: 1 / 2 / -1 / -1;
     padding-right: 4px;
     overflow-y: auto;
+
     scrollbar-width: none;
     &::-webkit-scrollbar {
       width: 0;

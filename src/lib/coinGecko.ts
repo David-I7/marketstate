@@ -40,7 +40,7 @@ export const getCoinList = async (
   const PER_PAGE = "250";
   let data: RelevantCoinListDataType[] | undefined;
   let error;
-  console.log("running function getcoinList");
+
   const queryString = new URLSearchParams({
     vs_currency: "usd",
     per_page: PER_PAGE,
@@ -124,7 +124,6 @@ export const getCoinsListFacade = async (
 };
 
 async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
-  console.log("running function getcoinIDS");
   const { data: coinList, error } = await getOrSetCache(
     `${CACHE_KEYS.coinList}category=`,
     () => getCoinList("")
@@ -344,7 +343,6 @@ export async function getCoinData(
     }
   )
     .then((res) => {
-      console.log("running function getcoinData for", coinId);
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -425,7 +423,6 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
-      console.log("running function getTrendingNFT&COINS");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {

@@ -10,14 +10,12 @@ const PerPageList = lazy(() => import("./PerPageList"));
 const PerPageBottomSheet = lazy(() => import("./PerPageBottomSheet"));
 
 type DynamicDropDownProps = {
-  deviceTypeWidth: number;
   perPage: number;
   category: string;
   handleConfirmedSelection: (per_page: number, category: string) => void;
 };
 
 const DynamicDropDown = ({
-  deviceTypeWidth,
   perPage,
   category,
   handleConfirmedSelection,
@@ -68,7 +66,7 @@ const DynamicDropDown = ({
             <PerPageBottomSheet
               category={category}
               id={id}
-              size={deviceTypeWidth}
+              perPage={perPage}
               onClickClose={onClickClose}
               handleConfirmedSelection={handleConfirmedSelection}
             />

@@ -51,7 +51,6 @@ export const getGolbalMetadata = async (): Promise<
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
-      console.log("running function getGlobalMetadata");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -95,7 +94,6 @@ export const getExchangeIDs = async (): Promise<
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
-      console.log("running function getExchangeIds");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -159,7 +157,6 @@ export const getExchangeData = async (
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
-      console.log("running function getExchangeData");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
