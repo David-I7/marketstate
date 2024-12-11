@@ -105,11 +105,9 @@ const Watchlist = memo(
       coinId: "",
       coinName: "",
     });
-    const onClose = useCallback(
-      () =>
-        setSnackBar({ visible: false, message: "", coinId: "", coinName: "" }),
-      [snackBar]
-    );
+    const onClose = useCallback(() => {
+      setSnackBar({ visible: false, message: "", coinId: "", coinName: "" });
+    }, []);
     const undo = useCallback(
       (key: string, value: string) => {
         if (FAVORITES[key]) {
@@ -122,7 +120,7 @@ const Watchlist = memo(
         onClose();
       },
 
-      [snackBar]
+      [FAVORITES]
     );
 
     const handleFavoritesChange = <T,>(

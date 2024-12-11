@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import "chartjs-adapter-date-fns";
 import { formatCompactNumber, formatCurrencyPlain } from "@/utils/numbers";
 import {
@@ -71,23 +71,27 @@ export default function CandlestickChart({
       options: {
         responsive: true,
         onResize(chart, size) {
-          const chartConfig = chart.config as any;
+          const chartConfig = chart.config["data"][
+            "datasets"
+          ][0] as (typeof chart.config)["data"]["datasets"][0] & {
+            barThickness: number;
+          };
 
           if (timeframe == "24h") {
             if (size.width >= 640) {
-              chartConfig["data"]["datasets"][0].barThickness = 32;
+              chartConfig.barThickness = 32;
             } else if (size.width > 480 && size.width < 640) {
-              chartConfig["data"]["datasets"][0].barThickness = 24;
+              chartConfig.barThickness = 24;
             } else {
-              chartConfig["data"]["datasets"][0].barThickness = 16;
+              chartConfig.barThickness = 16;
             }
           } else if (timeframe === "7d") {
             if (size.width >= 640) {
-              chartConfig["data"]["datasets"][0].barThickness = 12;
+              chartConfig.barThickness = 12;
             } else if (size.width > 480 && size.width < 640) {
-              chartConfig["data"]["datasets"][0].barThickness = 8;
+              chartConfig.barThickness = 8;
             } else {
-              chartConfig["data"]["datasets"][0].barThickness = 5;
+              chartConfig.barThickness = 5;
             }
           }
         },
@@ -113,7 +117,7 @@ export default function CandlestickChart({
             intersect: true,
             callbacks: {
               label: function (context) {
-                let labels: string[] = [];
+                const labels: string[] = [];
                 const parsedData: CandleStickData & FinancialParsedData =
                   context.parsed as CandleStickData & FinancialParsedData;
 
@@ -179,7 +183,7 @@ export default function CandlestickChart({
     return () => {
       chart.destroy();
     };
-  }, [inRangeSmall, dataType, timeframe]);
+  }, [inRangeSmall, dataType, timeframe, coin]);
 
   return (
     <div className="min-w-72 aspect-[16/12] w-full [@media(min-width:504px)]:aspect-video">

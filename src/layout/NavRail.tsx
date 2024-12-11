@@ -8,8 +8,6 @@ import {
 } from "react-icons/md";
 import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
-import Nfts from "@/components/icons/Nfts";
-import NFTsOutlined from "@/components/icons/NFTsOutlined";
 import { usePathname } from "next/navigation";
 import LINKS from "@/data/links";
 import OutlineHome from "@/components/icons/OutlineHome";
@@ -49,9 +47,10 @@ const NavRail = () => {
             Exchanges
           </Link>
         </li>
+
         <li>
           <Link
-            href={`/nfts`}
+            href={`/heatmap`}
             className={`${
               selectedIndex === 2
                 ? "bg-secondary text-on-secondary font-medium"
@@ -59,21 +58,7 @@ const NavRail = () => {
             }
              cursor-pointer hover:brightness-85 w-[72px] h-[72px] flex flex-col justify-center rounded-xl items-center gap-1`}
           >
-            {selectedIndex === 2 ? <Nfts /> : <NFTsOutlined />}
-            NFTs
-          </Link>
-        </li>
-        <li>
-          <Link
-            href={`/heatmap`}
-            className={`${
-              selectedIndex === 3
-                ? "bg-secondary text-on-secondary font-medium"
-                : "bg-surface"
-            }
-             cursor-pointer hover:brightness-85 w-[72px] h-[72px] flex flex-col justify-center rounded-xl items-center gap-1`}
-          >
-            {selectedIndex === 3 ? <Heatmap /> : <HeatmapOutlined />}
+            {selectedIndex === 2 ? <Heatmap /> : <HeatmapOutlined />}
             Heatmap
           </Link>
         </li>
@@ -81,13 +66,13 @@ const NavRail = () => {
           <Link
             href={`/watchlist`}
             className={`${
-              selectedIndex === 4
+              selectedIndex === 3
                 ? "bg-secondary text-on-secondary font-medium"
                 : "bg-surface"
             }
              cursor-pointer hover:brightness-85 w-[72px] h-[72px] flex flex-col justify-center rounded-xl items-center gap-1`}
           >
-            {selectedIndex === 4 ? (
+            {selectedIndex === 3 ? (
               <MdStar size={24} />
             ) : (
               <MdStarOutline size={24} />

@@ -1,5 +1,9 @@
-import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_TOTAL_RESULTS } from "@/data/api";
-import ErrorBuilder from "@/utils/errorBuilder";
+import API_ENDPOINTS, {
+  CACHE_KEYS,
+  DEFAULT_REVALIDATION,
+  DEFAULT_TOTAL_RESULTS,
+} from "@/data/api";
+import errorFactory from "@/utils/errorFactory";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import getOrSetCache from "@/services/redisDataAccess";
 
@@ -18,7 +22,7 @@ type RelevantGlobalData = {
   eth_dominance: number;
   eth_dominance_24h_percentage_change: number;
   active_exchanges: number;
-  total_cryptocurrencies: number;
+  active_cryptocurrencies: number;
   quote: {
     USD: {
       total_market_cap: number;
@@ -39,14 +43,16 @@ export const getGolbalMetadata = async (): Promise<
 > => {
   let data;
   let error;
+
   await fetch(API_ENDPOINTS.globalMetadata, {
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -85,10 +91,11 @@ export const getExchangeIDs = async (): Promise<
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -147,10 +154,11 @@ export const getExchangeData = async (
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
-        throw ErrorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -160,7 +168,7 @@ export const getExchangeData = async (
 
   if (!exchangeData) return { data: undefined, error };
 
-  return { data: undefined, error };
+  return { data: exchangeData, error };
 };
 
 export async function getExchangeDataFacade(): Promise<{

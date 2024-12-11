@@ -7,7 +7,7 @@ type PerPageBottomSheetProps = {
   category: string;
   id: string;
   onClickClose: () => void;
-  size: number;
+  perPage: number;
   handleConfirmedSelection: (per_page: number, category: string) => void;
 };
 
@@ -15,10 +15,10 @@ const PerPageBottomSheet = ({
   category,
   id,
   onClickClose,
-  size,
   handleConfirmedSelection,
+  perPage,
 }: PerPageBottomSheetProps) => {
-  const initialCheckedIndex = size === 640 ? 1 : size === 768 ? 2 : 3;
+  const initialCheckedIndex = perPage === 25 ? 1 : perPage === 50 ? 2 : 3;
   const [checkedIndex, setCheckedIndex] = useState<number>(initialCheckedIndex);
 
   const handleIndexChange = (index: number) => {

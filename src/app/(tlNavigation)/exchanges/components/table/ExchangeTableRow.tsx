@@ -20,6 +20,7 @@ const ExchangeTableRow = React.memo(
                 loading="lazy"
                 width={"24px"}
                 height={"24px"}
+                alt={`${exchange.name} logo`}
               />
             </div>
             {exchange.name}
@@ -42,5 +43,7 @@ const ExchangeTableRow = React.memo(
     );
   }
 );
+
+ExchangeTableRow.displayName = "ExchangeTableRow";
 
 export default ExchangeTableRow;

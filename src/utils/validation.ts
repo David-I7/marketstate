@@ -40,20 +40,6 @@ export function validateHomeRequest(
   return { deviceType, CATEGORY };
 }
 
-export function validateCoinsRequest(
-  page: number,
-  perPage: number,
-  totalResults: number
-) {
-  // page will always be 1 if invalid
-
-  let PAGE = 1;
-
-  PAGE = validatePage(page, perPage, totalResults) === 1 ? page : PAGE;
-
-  return PAGE;
-}
-
 function validateCategory(category: unknown) {
   if (typeof category !== "string") return -1;
 

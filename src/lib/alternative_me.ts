@@ -1,7 +1,7 @@
 import API_ENDPOINTS from "@/data/api";
 import { DEFAULT_REVALIDATION } from "@/data/api";
 import type { NetworkReqReturnType } from "@/interfaces/networkReq";
-import errorBuilder from "@/utils/errorBuilder";
+import errorFactory from "@/utils/errorFactory";
 
 export type FearAndGreedData = {
   value: number;
@@ -23,7 +23,7 @@ const getFearAndGreed = async (): Promise<
   })
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }

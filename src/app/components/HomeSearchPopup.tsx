@@ -33,7 +33,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
         return true;
       return false;
     });
-  }, [deferredSearchInput]);
+  }, [deferredSearchInput, coinList]);
 
   return (
     <>
@@ -160,7 +160,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                   })
                 ) : (
                   <li className="font-body-s">
-                    No search results for "{deferredSearchInput}"
+                    No search results for &quot;{deferredSearchInput}&quot;
                   </li>
                 )}
               </ul>

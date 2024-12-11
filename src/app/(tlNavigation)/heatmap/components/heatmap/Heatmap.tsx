@@ -19,7 +19,7 @@ const fontSizeMap: { [index: number]: string } = {
 const cellStyle = {
   smallPriceDecrease: "bg-price-decreasing",
   smallPriceIncrease: "bg-price-increasing",
-  largePriceDecrease: "bg-price-descreasing-large",
+  largePriceDecrease: "bg-price-decreasing-large",
   largePriceIncrease: "bg-price-increasing-large",
   neutral: "bg-price-neutral",
 };

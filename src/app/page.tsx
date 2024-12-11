@@ -6,7 +6,6 @@ import { validateHomeRequest } from "@/utils/validation";
 import DynamicHomeSegment from "./components/DynamicHomeSegment";
 import GlobalMetadataSkeleton from "@/components/skeleton/GlobalMetadataSkeleton";
 import ContextSkeleton from "@/components/skeleton/ContextSkeleton";
-import TestFeatures from "@/test/components/TestFeatures";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

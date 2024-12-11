@@ -7,7 +7,7 @@ export default async function Heatmap() {
   return (
     <>
       <section className="main-max">
-        <h1 className="mb-6">Today's Crypto Heatmap</h1>
+        <h1 className="mb-6">Today&apos;s Crypto Heatmap</h1>
         <Suspense
           fallback={
             <section className="p-6 bg-surface rounded-2xl h-[90vh]">

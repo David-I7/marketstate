@@ -16,6 +16,7 @@ const AboutReadMore = ({ children }: { children: ReactNode }) => {
       buttonRef.current!.classList.add("hidden");
       buttonRef.current!.classList.add("pointer-events-none");
       aboutRefCurrent.classList.add("after:hidden");
+      aboutRefCurrent.style.height = "auto";
     }
   }, []);
 

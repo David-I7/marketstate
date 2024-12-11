@@ -253,8 +253,8 @@ export function reducer(state: ReducerState, action: ACTIONS) {
         state,
         ACTION_NAMES.COLUMNS_ALL,
         action.payload!.setTableColumnState!,
-        action.payload?.customHeadingKeys!,
-        action.payload?.tableHeadings!
+        action.payload!.customHeadingKeys!,
+        action.payload!.tableHeadings!
       );
     }
     case ACTION_NAMES.COLUMNS_COMPACT: {
@@ -262,8 +262,8 @@ export function reducer(state: ReducerState, action: ACTIONS) {
         state,
         ACTION_NAMES.COLUMNS_COMPACT,
         action.payload!.setTableColumnState!,
-        action.payload?.customHeadingKeys!,
-        action.payload?.tableHeadings!
+        action.payload!.customHeadingKeys!,
+        action.payload!.tableHeadings!
       );
     }
     case ACTION_NAMES.COLUMNS_CUSTOM: {
@@ -271,8 +271,8 @@ export function reducer(state: ReducerState, action: ACTIONS) {
         state,
         ACTION_NAMES.COLUMNS_CUSTOM,
         action.payload!.setTableColumnState!,
-        action.payload?.customHeadingKeys!,
-        action.payload?.tableHeadings!
+        action.payload!.customHeadingKeys!,
+        action.payload!.tableHeadings!
       );
     }
     case ACTION_NAMES.UPDATE: {
@@ -323,8 +323,8 @@ export function reducer(state: ReducerState, action: ACTIONS) {
             state,
             action.payload.presetName!,
             action.payload.tableColumnState!,
-            action.payload?.customHeadingKeys!,
-            action.payload?.tableHeadings!
+            action.payload!.customHeadingKeys!,
+            action.payload!.tableHeadings!
           );
         }
         case "ORDER": {

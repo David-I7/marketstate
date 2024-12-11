@@ -26,4 +26,6 @@ const Sparkline = React.memo(
   }
 );
 
+Sparkline.displayName = "Sparkline";
+
 export default Sparkline;

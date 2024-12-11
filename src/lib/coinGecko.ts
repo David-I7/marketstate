@@ -1,14 +1,10 @@
-// IMPORTANT, HANDLE 429 RESPONSE. TELL USER TO WAIT OR RATE LIMIT THE USER YOURSELF
-
-import API_ENDPOINTS, { CACHE_KEYS } from "@/data/api";
+import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_REVALIDATION } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import redisClient from "@/services/redisClient";
 import getOrSetCache, {
   DEFAULT_CACHE_EXPIRATION,
 } from "@/services/redisDataAccess";
-import { wait } from "@/utils/devUtlis";
-import errorBuilder from "@/utils/errorBuilder";
-import { validateCoinsRequest } from "@/utils/validation";
+import errorFactory from "@/utils/errorFactory";
 import { getGolbalMetadata } from "./coinMarketCap";
 
 export type RelevantCoinListDataType = {
@@ -62,11 +58,12 @@ export const getCoinList = async (
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -77,17 +74,18 @@ export const getCoinList = async (
   if (!data) return { data, error };
 
   if (category === "") {
-    if (!(await redisClient.keys(CACHE_KEYS.coinIds)).length) {
-      const { err } = await setCoinIDs(data);
-      if (err) {
-        return { data: undefined, error: err };
-      }
+    const { err } = await setCoinIDs(data);
+    if (err) {
+      return { data: undefined, error: err };
     }
   }
 
-  const filteredData = data.filter((coin) => coin.current_price != null);
+  if (category !== "") {
+    const filteredData = data.filter((coin) => coin.current_price != null);
+    return { data: filteredData, error: undefined };
+  }
 
-  return { data: filteredData, error: undefined };
+  return { data: data, error: undefined };
 };
 
 export type CoinIds = { [index: string]: string };
@@ -117,7 +115,7 @@ export const getCoinsListFacade = async (
   const coinList = allCoins.data!;
 
   if (coinIdsPromise) {
-    let res = await coinIdsPromise;
+    const res = await coinIdsPromise;
     if (res.error) throw res.error;
     coinIds = res.data!;
   }
@@ -126,44 +124,17 @@ export const getCoinsListFacade = async (
 };
 
 async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
-  const PAGE = "1";
-  const PER_PAGE = "250";
-  let coinList: RelevantCoinListDataType[] | undefined;
-  let error: Error | undefined;
-  let data: CoinIds | undefined;
+  const { data: coinList, error } = await getOrSetCache(
+    `${CACHE_KEYS.coinList}category=`,
+    () => getCoinList("")
+  );
 
-  const queryString = new URLSearchParams({
-    vs_currency: "usd",
-    per_page: PER_PAGE,
-    page: PAGE,
-    sparkline: "true",
-    precision: "full",
-    price_change_percentage: "1h,7d",
-  }).toString();
+  if (!coinList) return { data: undefined, error };
 
-  await fetch(`${API_ENDPOINTS.coinList}?${queryString}`, {
-    headers: {
-      x_cg_demo_api_key: process.env.CG_API_KEY!,
-    },
-  })
-    .then((res) => {
-      if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
-      else {
-        return res.json();
-      }
-    })
-    .then((res) => (coinList = res as RelevantCoinListDataType[]))
-    .catch((err) => (error = err as Error));
+  const { err } = await setCoinList(coinList);
 
-  if (!coinList) return { data, error };
-
-  if (!(await redisClient.KEYS(`${CACHE_KEYS.coinList}category=`)).length) {
-    const { err } = await setCoinList(coinList);
-
-    if (err) {
-      return { data: undefined, error: err };
-    }
+  if (err) {
+    return { data: undefined, error: err };
   }
 
   const coinIds: CoinIds = {};
@@ -368,11 +339,12 @@ export async function getCoinData(
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -448,10 +420,11 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
     headers: {
       x_cg_demo_api_key: process.env.CG_API_KEY!,
     },
+    next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
       if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
+        throw errorFactory.createFetchError(res.status, res.statusText);
       else {
         return res.json();
       }
@@ -460,142 +433,6 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
     .catch((err) => (error = err as Error));
 
   return { data, error };
-}
-
-type RelevantNftIds = {
-  id: string;
-}[];
-
-export const getNFTIDs = async (): Promise<NetworkReqReturnType<string[]>> => {
-  const PAGE = "1";
-  const PER_PAGE = "7";
-  let NFTIds: RelevantNftIds | undefined;
-  let error;
-
-  const queryParams = new URLSearchParams({
-    page: PAGE,
-    per_page: PER_PAGE,
-    order: "market_cap_usd_desc",
-  }).toString();
-
-  await fetch(`${API_ENDPOINTS.nftIds}?${queryParams}`, {
-    headers: {
-      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
-    },
-  })
-    .then((res) => {
-      if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
-      else {
-        return res.json();
-      }
-    })
-    .then((res) => (NFTIds = res))
-    .catch((err) => (error = err as Error));
-
-  if (!NFTIds) return { data: undefined, error };
-
-  const idList: string[] = [];
-
-  NFTIds.map((nft) => idList.push(nft.id));
-
-  return { data: idList, error };
-};
-
-export type RelevantNFTData = {
-  id: string;
-  asset_platform_id: string;
-  name: string;
-  symbol: string;
-  image: {
-    small: string;
-  };
-  banner_image: string;
-  native_currency_symbol: string;
-  floor_price_in_usd_24h_percentage_change: number;
-  floor_price: {
-    native_currency: number;
-  };
-  market_cap: {
-    usd: number;
-  };
-  market_cap_24h_percentage_change: {
-    usd: number;
-  };
-  one_day_sales: number;
-  total_supply: number;
-  one_day_sales_24h_percentage_change: number;
-  number_of_unique_addresses: number;
-  links: {
-    homepage: string;
-  };
-};
-
-export const getNFTData = async (
-  nftIds: string[]
-): Promise<NetworkReqReturnType<RelevantNFTData[]>> => {
-  let nftData: RelevantNFTData[] | undefined;
-  let error;
-
-  let nftPromises: Promise<RelevantNFTData>[] = [];
-
-  nftIds.map(async (id) => {
-    nftPromises.push(getNFT(id));
-    // need to wait or else will get a 429 response (Probably prevents against DDOS)
-    await wait(100);
-  });
-
-  //these are ordered already by market_cap_desc
-  try {
-    nftData = await Promise.all(nftPromises);
-  } catch (err) {
-    error = err as Error;
-  }
-
-  return { data: nftData, error };
-};
-export const getNFT = async (nftId: string): Promise<RelevantNFTData> => {
-  let nftData!: RelevantNFTData;
-  let error;
-
-  await fetch(`${API_ENDPOINTS.nftData}/${nftId}`, {
-    headers: {
-      "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
-    },
-  })
-    .then((res) => {
-      if (res.status >= 400)
-        throw errorBuilder.createFetchError(res.status, res.statusText);
-      else {
-        return res.json();
-      }
-    })
-    .then((res) => (nftData = res))
-    .catch((err) => (error = err as Error));
-
-  if (!nftData) throw error; // rejects the promise
-
-  return nftData;
-};
-
-export async function getNFTDataFacade(): Promise<
-  NetworkReqReturnType<RelevantNFTData[]>
-> {
-  const { data: nftIds, error: nftIdError } = await getOrSetCache(
-    CACHE_KEYS.nftIds,
-    getNFTIDs
-  );
-
-  if (nftIdError) return { data: undefined, error: nftIdError };
-
-  const { data: nftData, error: nftDataError } = await getOrSetCache(
-    CACHE_KEYS.nftData,
-    () => getNFTData(nftIds!)
-  );
-
-  if (nftDataError) return { data: undefined, error: nftDataError };
-
-  return { data: nftData, error: undefined };
 }
 
 export type RelevantHeatmapData = {
@@ -619,14 +456,18 @@ export async function getHeatmapData(): Promise<
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata
   );
-  const coinListPromise = getOrSetCache(CACHE_KEYS.coinList, getCoinList);
+  const coinListPromise = getOrSetCache(
+    `${CACHE_KEYS.coinList}category=`,
+    getCoinList
+  );
 
   const { data: globalMetadata, error: globalMetadataError } =
     await globalMetadataPromise;
   if (globalMetadataError)
     return { data: undefined, error: globalMetadataError };
   const { data: coinList, error: coinListError } = await coinListPromise;
-  if (globalMetadataError) return { data: undefined, error: coinListError };
+  if (coinListError || !coinList)
+    return { data: undefined, error: coinListError };
 
   const heatMapData: RelevantHeatmapData[] = [];
   const totalMarketCap = globalMetadata!.data.quote.USD.total_market_cap;

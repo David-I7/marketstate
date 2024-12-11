@@ -1,10 +1,12 @@
+import Link from "next/link";
+
 export default function NotFound() {
   return (
     <div className="min-h-screen grid place-content-center">
       <h1 className="mb-4">Page Not Found</h1>
-      <a className="text-primary font-medium text-center" href="/">
+      <Link className="text-primary font-medium text-center" href="/">
         Return Home
-      </a>
+      </Link>
     </div>
   );
 }

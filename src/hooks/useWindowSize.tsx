@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const useWindowSize = (
   endSizeNINCL: number,
@@ -26,7 +26,7 @@ const useWindowSize = (
     }
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     handleSizeChange();
 
     window.addEventListener("resize", handleSizeChange);
@@ -60,7 +60,7 @@ export function useWindowSizeSsrFalse(
     }
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.addEventListener("resize", handleSizeChange);
 
     return () => window.removeEventListener("resize", handleSizeChange);

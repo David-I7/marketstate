@@ -25,7 +25,7 @@ const Dialog = ({
             <>
               <div
                 onClick={(e) => {
-                  e.target === e.currentTarget ? toggleDialog() : "";
+                  if (e.target === e.currentTarget) toggleDialog();
                 }}
                 style={style}
                 id={id}
@@ -43,7 +43,7 @@ const Dialog = ({
         <>
           <div
             onClick={(e) => {
-              e.target === e.currentTarget ? toggleDialog() : "";
+              if (e.target === e.currentTarget) toggleDialog();
             }}
             style={style}
             id={id}

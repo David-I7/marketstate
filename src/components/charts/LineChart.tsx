@@ -10,7 +10,11 @@ import {
   getSparklineData,
   marketCapGradient,
 } from "@/utils/chart";
-import { formatCompactNumber, formatCurrencyPlain } from "@/utils/numbers";
+import {
+  formatCompactNumber,
+  formatCurrencyPlain,
+  toLocaleString,
+} from "@/utils/numbers";
 import {
   Chart as ChartJS,
   LineController,
@@ -294,8 +298,10 @@ export default function LineChart({
               align: "center",
               callback: function (value, index, values) {
                 // Custom formatting function for y-axis labels
-                if ((value as number) >= 1)
+                if ((value as number) >= 100)
                   return `$${formatCompactNumber(value as number)}`;
+                else if ((value as number) >= 1)
+                  return `$${toLocaleString(value as number)}`;
                 else return `$${formatCurrencyPlain(value as number)}`;
               },
             },
@@ -305,7 +311,7 @@ export default function LineChart({
     });
 
     return () => chart.destroy();
-  }, [inRangeSmall, timeframe, dataType]);
+  }, [inRangeSmall, timeframe, dataType, coin]);
 
   return (
     <div className="min-w-72 aspect-[16/12] w-full [@media(min-width:504px)]:aspect-video">

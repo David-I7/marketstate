@@ -95,4 +95,6 @@ const CryptoTableRow = React.memo(
   }
 );
 
+CryptoTableRow.displayName = "CryptoTableRow";
+
 export default CryptoTableRow;

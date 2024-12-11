@@ -8,15 +8,17 @@ import React from "react";
 const CoinIdentifier = ({ coin }: { coin: RelevantCoinData }) => {
   return (
     <section className="flex flex-col gap-2 mb-8 lg:mb-0">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center gap-2">
         <div className="grid grid-cols-[36px_auto_auto_auto] place-items-center">
           <img
             src={coin.image.small}
             alt={`${coin.name} logo`}
-            className="rounded-full object-cover"
+            className="rounded-full object-cover max-h-[36px] max-w-[36px]"
           />
-          <div className="font-medium font-body-l pl-2 pr-1">{coin.name}</div>
-          <div className="text-on-surface-body-varient-lowest font-body-s pl-1 pr-2">
+          <div className="font-medium font-body-l pl-2 pr-1 w-full break-all line-clamp-2  text-ellipsis ">
+            {coin.name}
+          </div>
+          <div className="text-on-surface-body-varient-lowest  font-body-s pl-1 pr-2">
             {coin.symbol.toUpperCase()}
           </div>
 

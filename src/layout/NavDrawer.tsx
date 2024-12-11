@@ -9,8 +9,6 @@ import {
 import OutlineHome from "@/components/icons/OutlineHome";
 import Heatmap from "@/components/icons/Heatmap";
 import HeatmapOutlined from "@/components/icons/HeatmapOutlined";
-import Nfts from "@/components/icons/Nfts";
-import NFTsOutlined from "@/components/icons/NFTsOutlined";
 import FullLogo from "@/components/logo/FullLogo";
 import Link from "next/link";
 import { MdMenu } from "react-icons/md";
@@ -79,31 +77,18 @@ const NavDrawer = () => {
               Exchanges{" "}
             </Link>
           </li>
+
           <li>
             <Link
               onClick={toggleVisibility}
-              href={"/nfts"}
+              href={"/heatmap"}
               className={`${
                 selectedIndex === 2
                   ? "bg-secondary text-on-secondary font-medium"
                   : "bg-surface"
               } hover:brightness-85 rounded-full h-14 w-full px-3 flex items-center gap-2`}
             >
-              {selectedIndex === 2 ? <Nfts /> : <NFTsOutlined />}
-              NFTs
-            </Link>
-          </li>
-          <li>
-            <Link
-              onClick={toggleVisibility}
-              href={"/heatmap"}
-              className={`${
-                selectedIndex === 3
-                  ? "bg-secondary text-on-secondary font-medium"
-                  : "bg-surface"
-              } hover:brightness-85 rounded-full h-14 w-full px-3 flex items-center gap-2`}
-            >
-              {selectedIndex === 3 ? <Heatmap /> : <HeatmapOutlined />}
+              {selectedIndex === 2 ? <Heatmap /> : <HeatmapOutlined />}
               Heatmap
             </Link>
           </li>
@@ -112,12 +97,12 @@ const NavDrawer = () => {
               onClick={toggleVisibility}
               href={"/watchlist"}
               className={`${
-                selectedIndex === 4
+                selectedIndex === 3
                   ? "bg-secondary text-on-secondary font-medium"
                   : "bg-surface"
               } hover:brightness-85 rounded-full h-14 w-full px-3 flex items-center gap-2`}
             >
-              {selectedIndex === 4 ? (
+              {selectedIndex === 3 ? (
                 <MdStar size={24} />
               ) : (
                 <MdStarOutline size={24} />

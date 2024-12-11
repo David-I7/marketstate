@@ -101,7 +101,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
   const [snackBar, setSnackBar] = useState({ visible: false, message: "" });
   const onClose = useCallback(
     () => setSnackBar({ visible: false, message: "" }),
-    [snackBar]
+    []
   );
 
   const handleFavoritesChange = <T,>(

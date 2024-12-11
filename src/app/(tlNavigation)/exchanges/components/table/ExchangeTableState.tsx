@@ -78,7 +78,7 @@ function getPaginatedExchangeData(
   paginatedExchangeData: PaginatedExchangeData[];
   totalResults: number;
 } {
-  let paginatedExchangeData: PaginatedExchangeData[] = [];
+  const paginatedExchangeData: PaginatedExchangeData[] = [];
   const totalResults = Object.keys(exchangeData.data).length;
   const start = page * perPage - perPage;
   const end = page * perPage < totalResults ? page * perPage : totalResults;

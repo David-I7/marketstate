@@ -23,7 +23,7 @@ const GlobalMetadata = async () => {
           <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
             Coins:
           </span>
-          {formatCompactNumber(data.total_cryptocurrencies)}
+          {formatCompactNumber(data.active_cryptocurrencies)}
         </div>
         <div>
           <span className="text-on-surface-body-varient-lowest pr-1 text-nowrap">
