@@ -74,17 +74,18 @@ export const getCoinList = async (
   if (!data) return { data, error };
 
   if (category === "") {
-    if (!(await redisClient.keys(CACHE_KEYS.coinIds)).length) {
-      const { err } = await setCoinIDs(data);
-      if (err) {
-        return { data: undefined, error: err };
-      }
+    const { err } = await setCoinIDs(data);
+    if (err) {
+      return { data: undefined, error: err };
     }
   }
 
-  const filteredData = data.filter((coin) => coin.current_price != null);
+  if (category !== "") {
+    const filteredData = data.filter((coin) => coin.current_price != null);
+    return { data: filteredData, error: undefined };
+  }
 
-  return { data: filteredData, error: undefined };
+  return { data: data, error: undefined };
 };
 
 export type CoinIds = { [index: string]: string };
@@ -123,46 +124,18 @@ export const getCoinsListFacade = async (
 };
 
 async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
-  const PAGE = "1";
-  const PER_PAGE = "250";
-  let coinList: RelevantCoinListDataType[] | undefined;
-  let error: Error | undefined;
-  let data: CoinIds | undefined;
-
   console.log("running function getcoinIDS");
-  const queryString = new URLSearchParams({
-    vs_currency: "usd",
-    per_page: PER_PAGE,
-    page: PAGE,
-    sparkline: "true",
-    precision: "full",
-    price_change_percentage: "1h,7d",
-  }).toString();
+  const { data: coinList, error } = await getOrSetCache(
+    `${CACHE_KEYS.coinList}category=`,
+    () => getCoinList("")
+  );
 
-  await fetch(`${API_ENDPOINTS.coinList}?${queryString}`, {
-    headers: {
-      x_cg_demo_api_key: process.env.CG_API_KEY!,
-    },
-    next: { revalidate: DEFAULT_REVALIDATION },
-  })
-    .then((res) => {
-      if (res.status >= 400)
-        throw errorFactory.createFetchError(res.status, res.statusText);
-      else {
-        return res.json();
-      }
-    })
-    .then((res) => (coinList = res as RelevantCoinListDataType[]))
-    .catch((err) => (error = err as Error));
+  if (!coinList) return { data: undefined, error };
 
-  if (!coinList) return { data, error };
+  const { err } = await setCoinList(coinList);
 
-  if (!(await redisClient.KEYS(`${CACHE_KEYS.coinList}category=`)).length) {
-    const { err } = await setCoinList(coinList);
-
-    if (err) {
-      return { data: undefined, error: err };
-    }
+  if (err) {
+    return { data: undefined, error: err };
   }
 
   const coinIds: CoinIds = {};
@@ -354,7 +327,6 @@ export async function getCoinData(
 ): Promise<NetworkReqReturnType<RelevantCoinData>> {
   let error;
 
-  console.log("running function getcoinData");
   const queryString = new URLSearchParams({
     localization: "false",
     community_data: "false",
@@ -372,6 +344,7 @@ export async function getCoinData(
     }
   )
     .then((res) => {
+      console.log("running function getcoinData for", coinId);
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -445,7 +418,6 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
   let data;
   let error;
 
-  console.log("running function getTrendingNFT&COINS");
   await fetch(API_ENDPOINTS.trending, {
     headers: {
       x_cg_demo_api_key: process.env.CG_API_KEY!,
@@ -453,6 +425,7 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
+      console.log("running function getTrendingNFT&COINS");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -482,7 +455,6 @@ export async function getHeatmapData(): Promise<
 > {
   const TOTAL_COINS_IN_HEATMAP = 10;
 
-  console.log("running function getHEATMAPDATA");
   const globalMetadataPromise = getOrSetCache(
     CACHE_KEYS.globalMetadata,
     getGolbalMetadata

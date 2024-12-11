@@ -43,7 +43,7 @@ export const getGolbalMetadata = async (): Promise<
 > => {
   let data;
   let error;
-  console.log("running function getGlobalMetadata");
+
   await fetch(API_ENDPOINTS.globalMetadata, {
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
@@ -51,6 +51,7 @@ export const getGolbalMetadata = async (): Promise<
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
+      console.log("running function getGlobalMetadata");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -80,7 +81,6 @@ export const getExchangeIDs = async (): Promise<
   let exchangeIds: RelevantExhangeIds | undefined;
   let error;
 
-  console.log("running function getExchangeIds");
   const queryParams = new URLSearchParams({
     start: "1",
     limit: `${DEFAULT_TOTAL_RESULTS}`,
@@ -95,6 +95,7 @@ export const getExchangeIDs = async (): Promise<
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
+      console.log("running function getExchangeIds");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
@@ -146,7 +147,6 @@ export const getExchangeData = async (
   let exchangeData: RelevantExhangeData | undefined;
   let error;
 
-  console.log("running function getExchangeData");
   const queryParams = new URLSearchParams({
     id: exchangeIds.join(),
     aux: "urls,logo",
@@ -159,6 +159,7 @@ export const getExchangeData = async (
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
+      console.log("running function getExchangeData");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {

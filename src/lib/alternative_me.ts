@@ -18,11 +18,11 @@ const getFearAndGreed = async (): Promise<
   let data: FearAndGreedData | undefined;
   let error: Error | undefined;
 
-  console.log("running function getFearAndGreed");
   await fetch(API_ENDPOINTS.fearAndGreed, {
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
+      console.log("running function getFearAndGreed");
       if (res.status >= 400)
         throw errorFactory.createFetchError(res.status, res.statusText);
       else {
