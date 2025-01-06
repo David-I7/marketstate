@@ -15,7 +15,7 @@ export default function Error({
   );
   const buttonRef = useRef<HTMLButtonElement>(null);
   let errorHeading: string = "Unexpected error has occurred";
-  let errorSubHead: string = "Try again or try navigatinh home";
+  let errorSubHead: string = "Try again or try navigating home";
   if (isTimedOut) {
     errorHeading = "Too many requests are being sent";
     errorSubHead = "Try again in 1 minute";

@@ -58,7 +58,6 @@ const CryptoTableState = () => {
       )}
 
       <TablePaginationClient
-        deviceTypeWidth={deviceTypeWidth}
         totalResults={totalResults}
         PAGE={pageInfo.page}
         PER_PAGE={pageInfo.perPage}

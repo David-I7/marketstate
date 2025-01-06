@@ -17,6 +17,10 @@ const CirculatingSupplyTooltip = ({
 
   useEffect(() => {
     const tooltipRefCurrent = tooltipRef.current!;
+    if (!tooltipRefCurrent) {
+      return;
+    }
+
     const tooltipParent = tooltipRefCurrent.parentElement!;
     const tableRefParent = document.querySelector(".crypto-table")
       ?.parentElement as HTMLDivElement;

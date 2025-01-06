@@ -38,7 +38,7 @@ const CryptoTable = memo(({ data, initialMetrics }: CryptoTableProps) => {
     order: "asc",
   }); //default order
   const inRangeLarge = useWindowSizeSsrFalse(Number.POSITIVE_INFINITY, 1024);
-  console.log("running in the client only?", window.innerWidth);
+
   const [FAVORITES, setFAVORITES] = useLocalStorage(
     "favorites",
     {} as Favorites

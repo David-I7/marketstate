@@ -28,7 +28,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
     return coinList.filter((coin) => {
       if (
         coin.name.toUpperCase().includes(deferredSearchInput.toUpperCase()) ||
-        coin.symbol.toUpperCase().includes(deferredSearchInput.toLowerCase())
+        coin.symbol.toUpperCase().includes(deferredSearchInput.toUpperCase())
       )
         return true;
       return false;

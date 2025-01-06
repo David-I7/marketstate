@@ -13,8 +13,6 @@ const DynamicHomeSegment = async ({
   deviceType,
   category,
 }: DynamicHomeSegmentProps) => {
-  console.log(deviceType, category);
-
   const { coinIds, coinList } = await getCoinsListFacade(category, true);
 
   return (

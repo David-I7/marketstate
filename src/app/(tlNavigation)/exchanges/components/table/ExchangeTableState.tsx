@@ -56,7 +56,6 @@ const ExchangeTableState = ({
       <ExchangesFilterChipBar />
       <ExchangeTableMemoWrapper data={paginatedExchangeData} />
       <TablePaginationClient
-        deviceTypeWidth={size}
         totalResults={totalResults}
         PAGE={pageInfo.page}
         PER_PAGE={pageInfo.perPage}
