@@ -26,16 +26,12 @@ import {
 } from "@/utils/events";
 
 import { useRouter } from "next/navigation";
-import { lazy } from "react";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import FullScreenDialog from "@/components/FullScreenDialog";
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import Dialog from "@/components/Dialog";
 import IconTarget from "@/components/IconTarget";
-
-const CustomizeTableFullScreenDialog = lazy(
-  () => import("@/components/customizeTable/CustomizeTableFullScreenDialog")
-);
+import CustomizeTableFullScreenDialog from "@/components/customizeTable/CustomizeTableFullScreenDialog";
 
 const FilterChipBar = ({
   startTransition,

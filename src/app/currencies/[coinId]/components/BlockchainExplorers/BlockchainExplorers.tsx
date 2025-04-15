@@ -6,10 +6,8 @@ import FilterChipLink from "../FilterChipLink";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import MediumSizeWrapper from "@/components/MediumSizeWrapper";
 import ScrimFallback from "@/app/components/highlights/ScrimFallback";
-import { lazy } from "react";
-
-const BlockchainExplorersMenu = lazy(() => import("./BlockchainExplorersMenu"));
-const BlockchainExplorersBS = lazy(() => import("./BlockchainExplorersBS"));
+import BlockchainExplorersBS from "./BlockchainExplorersBS";
+import BlockchainExplorersMenu from "./BlockchainExplorersMenu";
 
 const BlockchainExplorers = ({
   explorerNames,

@@ -1,9 +1,5 @@
-import API_ENDPOINTS, { CACHE_KEYS, DEFAULT_REVALIDATION } from "@/data/api";
+import API_ENDPOINTS, { DEFAULT_REVALIDATION } from "@/data/api";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
-import redisClient from "@/services/redisClient";
-import getOrSetCache, {
-  DEFAULT_CACHE_EXPIRATION,
-} from "@/services/redisDataAccess";
 import errorFactory from "@/utils/errorFactory";
 import { getGolbalMetadata } from "./coinMarketCap";
 
@@ -58,6 +54,7 @@ export const getCoinList = async (
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      cache: "force-cache",
       next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
@@ -72,13 +69,6 @@ export const getCoinList = async (
     .catch((err) => (error = err as Error));
 
   if (!data) return { data, error };
-
-  if (category === "") {
-    const { err } = await setCoinIDs(data);
-    if (err) {
-      return { data: undefined, error: err };
-    }
-  }
 
   if (category !== "") {
     const filteredData = data.filter((coin) => coin.current_price != null);
@@ -97,85 +87,28 @@ export const getCoinsListFacade = async (
   coinList: RelevantCoinListDataType[];
   coinIds: CoinIds | undefined;
 }> => {
-  const allCoinsPomise = getOrSetCache(
-    `${CACHE_KEYS.coinList}category=${category}`,
-    () => getCoinList(category)
-  );
-
-  let coinIds: CoinIds | undefined;
-  let coinIdsPromise: Promise<NetworkReqReturnType<CoinIds>> | undefined;
-  if (includeCoinIds) {
-    coinIdsPromise = getOrSetCache(CACHE_KEYS.coinIds, () => getCoinIds());
-  }
+  const allCoinsPomise = getCoinList(category);
 
   const allCoins = await allCoinsPomise;
-
   if (allCoins.error) throw allCoins.error;
 
   const coinList = allCoins.data!;
 
-  if (coinIdsPromise) {
-    const res = await coinIdsPromise;
-    if (res.error) throw res.error;
-    coinIds = res.data!;
+  let coinIds: CoinIds | undefined;
+  if (includeCoinIds) {
+    coinIds = getCoinIds(allCoins.data!);
   }
 
   return { coinIds, coinList };
 };
 
-async function getCoinIds(): Promise<NetworkReqReturnType<CoinIds>> {
-  const { data: coinList, error } = await getOrSetCache(
-    `${CACHE_KEYS.coinList}category=`,
-    () => getCoinList("")
-  );
-
-  if (!coinList) return { data: undefined, error };
-
-  const { err } = await setCoinList(coinList);
-
-  if (err) {
-    return { data: undefined, error: err };
-  }
-
+function getCoinIds(coinList: RelevantCoinListDataType[]): CoinIds {
   const coinIds: CoinIds = {};
   coinList.map((coin) => {
     coinIds[coin.id] = coin.id;
   });
 
-  return { data: coinIds, error };
-}
-
-async function setCoinIDs(top250List: RelevantCoinListDataType[]) {
-  const coinIds: CoinIds = {};
-  let err: Error | undefined;
-  top250List.map((coin) => {
-    coinIds[coin.id] = coin.id;
-  });
-  try {
-    await redisClient.setEx(
-      CACHE_KEYS.coinIds,
-      DEFAULT_CACHE_EXPIRATION,
-      JSON.stringify(coinIds)
-    );
-  } catch (error) {
-    err = error as Error;
-  }
-
-  return { coinIds, err };
-}
-
-async function setCoinList(top250List: RelevantCoinListDataType[]) {
-  let err: Error | undefined;
-  try {
-    await redisClient.setEx(
-      `${CACHE_KEYS.coinList}category=`,
-      DEFAULT_CACHE_EXPIRATION,
-      JSON.stringify(top250List)
-    );
-  } catch (error) {
-    err = error as Error;
-  }
-  return { top250List, err };
+  return coinIds;
 }
 
 export type RelevantCoinData = {
@@ -339,6 +272,7 @@ export async function getCoinData(
       headers: {
         x_cg_demo_api_key: process.env.CG_API_KEY!,
       },
+      cache: "force-cache",
       next: { revalidate: DEFAULT_REVALIDATION },
     }
   )
@@ -357,20 +291,12 @@ export async function getCoinData(
 export async function getCoinDataFacade(
   coinId: string
 ): Promise<NetworkReqReturnType<RelevantCoinData>> {
-  const { data: coinIds, error: coinIdsError } = await getOrSetCache(
-    CACHE_KEYS.coinIds,
-    getCoinIds
-  );
-
-  if (coinIdsError) return { data: undefined, error: coinIdsError };
+  const { coinIds } = await getCoinsListFacade("", true);
 
   if (!coinIds![coinId])
     return { data: undefined, error: new Error("Not Found") };
 
-  const { data: coinData, error: coinDataError } = await getOrSetCache(
-    coinId,
-    () => getCoinData(coinId)
-  );
+  const { data: coinData, error: coinDataError } = await getCoinData(coinId);
 
   return { data: coinData, error: coinDataError };
 }
@@ -420,6 +346,7 @@ export async function getTrendingData(): Promise<NetworkReqTrendingData> {
     headers: {
       x_cg_demo_api_key: process.env.CG_API_KEY!,
     },
+    cache: "force-cache",
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
@@ -452,14 +379,8 @@ export async function getHeatmapData(): Promise<
 > {
   const TOTAL_COINS_IN_HEATMAP = 10;
 
-  const globalMetadataPromise = getOrSetCache(
-    CACHE_KEYS.globalMetadata,
-    getGolbalMetadata
-  );
-  const coinListPromise = getOrSetCache(
-    `${CACHE_KEYS.coinList}category=`,
-    getCoinList
-  );
+  const globalMetadataPromise = getGolbalMetadata();
+  const coinListPromise = getCoinList();
 
   const { data: globalMetadata, error: globalMetadataError } =
     await globalMetadataPromise;

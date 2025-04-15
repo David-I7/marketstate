@@ -1,13 +1,11 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useState } from "react";
 import MediumSizeWrapper from "../MediumSizeWrapper";
 import DropDown from "../buttons/DropDown";
 import SmallSizeWrapper from "../SmallSizeWrapper";
-import { lazy } from "react";
-
-const PerPageList = lazy(() => import("./PerPageList"));
-const PerPageBottomSheet = lazy(() => import("./PerPageBottomSheet"));
+import PerPageList from "./PerPageList";
+import PerPageBottomSheet from "./PerPageBottomSheet";
 
 type DynamicDropDownProps = {
   perPage: number;

@@ -5,10 +5,9 @@ import { RelevantHeatmapData } from "@/lib/coinGecko";
 import { formatCurrency, formatPercentage } from "@/utils/numbers";
 import { onMouseMoveHeatmap } from "@/utils/tooltip";
 import Link from "next/link";
-import React, { lazy, Suspense, useState } from "react";
+import React, { Suspense, useState } from "react";
 import { getCellColor } from "./Heatmap";
-
-const HeatmapTooltip = lazy(() => import("./HeatmapTooltip"));
+import HeatmapTooltip from "./HeatmapTooltip";
 
 const NonHeatmapItem = ({ data }: { data: RelevantHeatmapData }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);

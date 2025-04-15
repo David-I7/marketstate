@@ -290,7 +290,6 @@ export const handleDragOver = <T extends HTMLElement>(e: DragEvent<T>) => {
 
 export const handleTouchMove = <T extends HTMLElement>(e: TouchEvent<T>) => {
   e.preventDefault(); //prevents scrolling and click events and page refreshes
-  console.log("touching inside");
   const container = e.currentTarget!;
   const draggedElement = container.querySelector(
     ".draggable.dragging"

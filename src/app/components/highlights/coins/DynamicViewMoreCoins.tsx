@@ -4,10 +4,8 @@ import ViewMoreDialogCoins from "./ViewMoreCoinsDialog";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import ViewMore from "@/components/buttons/ViewMore";
-import { lazy } from "react";
 import ScrimFallback from "../ScrimFallback";
-
-const ViewMoreCoins = lazy(() => import("../bottomSheets/ViewMoreCoinsBS"));
+import ViewMoreCoins from "../bottomSheets/ViewMoreCoinsBS";
 
 type DynamicViewMoreCoinsProps = {
   data: RelevantTrendingData;

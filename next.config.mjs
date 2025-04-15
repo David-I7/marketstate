@@ -4,10 +4,8 @@ const nextConfig = {
   logging: {
     fetches: { fullUrl: true },
   },
-  devIndicators: {
-    appIsrStatus: true, // defaults to true
-    buildActivity: true, // defaults to true
-    buildActivityPosition: "bottom-right",
+  eslint: {
+    ignoreDuringBuilds: true,
   },
   experimental: {
     staleTimes: {

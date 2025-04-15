@@ -2,19 +2,14 @@ import { getGolbalMetadata, type GlobalMetadata } from "@/lib/coinMarketCap";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
 import { formatCompactNumber, formatPercentage } from "@/utils/numbers";
 import Percentage from "@/components/Percentage";
-import getOrSetCache from "@/services/redisDataAccess";
-import { CACHE_KEYS } from "@/data/api";
 
 const GlobalMetadata = async () => {
-  const globalMetadata = getOrSetCache(
-    CACHE_KEYS.globalMetadata,
-    getGolbalMetadata
-  );
-  const awaitedRes = await globalMetadata;
-  if (awaitedRes.error) throw awaitedRes.error;
+  const globalMetadata = await getGolbalMetadata();
+
+  if (globalMetadata.error) throw globalMetadata.error;
   const {
     data: { data },
-  } = awaitedRes as Required<NetworkReqReturnType<GlobalMetadata>>;
+  } = globalMetadata as Required<NetworkReqReturnType<GlobalMetadata>>;
 
   return (
     <section className="overflow-y-auto flex items-center h-12 md:ml-20 [@media_(min-width:980px)]:border-b [@media_(min-width:980px)]:justify-center [@media_(min-width:980px)]:h-10  border-outline-varient absolute top-14 left-0 right-0">
