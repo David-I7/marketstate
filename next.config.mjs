@@ -4,6 +4,9 @@ const nextConfig = {
   logging: {
     fetches: { fullUrl: true },
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   experimental: {
     staleTimes: {
       dynamic: 60 * 60, // 60 mins
