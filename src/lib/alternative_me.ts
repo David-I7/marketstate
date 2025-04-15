@@ -19,6 +19,7 @@ const getFearAndGreed = async (): Promise<
   let error: Error | undefined;
 
   await fetch(API_ENDPOINTS.fearAndGreed, {
+    cache: "force-cache",
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {

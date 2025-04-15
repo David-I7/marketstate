@@ -3,12 +3,8 @@ import React, { Suspense } from "react";
 import { MdChevronRight } from "react-icons/md";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import Dialog from "@/components/Dialog";
-import { lazy } from "react";
 import ScrimFallback from "../ScrimFallback";
-
-const ViewMoreDialogNFTsContent = lazy(
-  () => import("./ViewMoreDialogNFTsContent")
-);
+import ViewMoreDialogNFTsContent from "./ViewMoreDialogNFTsContent";
 
 const ViewMoreDialogNFTs = ({
   data,

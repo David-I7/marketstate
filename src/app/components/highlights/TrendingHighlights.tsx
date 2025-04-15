@@ -3,18 +3,13 @@ import HighlightsContainer from "./HighlightsContainer";
 import FearAndGreed from "./fng/FearAndGreed";
 import { Suspense } from "react";
 import getFearAndGreed from "@/lib/alternative_me";
-import getOrSetCache from "@/services/redisDataAccess";
-import { CACHE_KEYS } from "@/data/api";
 import DynamicHighlights from "./DynamicHighlights";
 import FearAndGreedSkeleton from "@/components/skeleton/FearAndGreedSkeleton";
 import TrendingHighlightsSkeleton from "@/components/skeleton/TrendingHighlightsSkeleton";
 
 const TrendingHighlights = async () => {
-  const fearAndGreedData = getOrSetCache(
-    CACHE_KEYS.fearAndGreed,
-    getFearAndGreed
-  );
-  const trendingData = getOrSetCache(CACHE_KEYS.trending, getTrendingData);
+  const fearAndGreedData = getFearAndGreed();
+  const trendingData = getTrendingData();
 
   return (
     <section className="main-max">

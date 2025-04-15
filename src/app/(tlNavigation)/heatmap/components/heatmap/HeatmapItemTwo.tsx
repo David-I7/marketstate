@@ -3,12 +3,11 @@ import Percentage from "@/components/Percentage";
 import { RelevantHeatmapData } from "@/lib/coinGecko";
 import { formatCurrency, formatPercentage } from "@/utils/numbers";
 import Link from "next/link";
-import React, { lazy, Suspense, useCallback, useState } from "react";
+import React, { Suspense, useCallback, useState } from "react";
 import { getCellColor } from "./Heatmap";
 import TooltipContainer from "@/components/TooltipContainer";
 import { onMouseMoveHeatmap } from "@/utils/tooltip";
-
-const HeatmapTooltip = lazy(() => import("./HeatmapTooltip"));
+import HeatmapTooltip from "./HeatmapTooltip";
 
 const HeatmapItemTwo = ({
   childOne,

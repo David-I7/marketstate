@@ -6,10 +6,8 @@ import ViewMoreDialogNFTs from "./ViewMoreNFTsDialog";
 import SmallSizeWrapper from "@/components/SmallSizeWrapper";
 import { RelevantTrendingData } from "@/lib/coinGecko";
 import ViewMore from "@/components/buttons/ViewMore";
-import { lazy } from "react";
 import ScrimFallback from "../ScrimFallback";
-
-const ViewMoreNfts = lazy(() => import("../bottomSheets/ViewMoreNfts"));
+import ViewMoreNfts from "../bottomSheets/ViewMoreNfts";
 
 type DynamicViewMoreNftsProps = {
   data: RelevantTrendingData;

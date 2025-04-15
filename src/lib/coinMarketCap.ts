@@ -1,11 +1,9 @@
 import API_ENDPOINTS, {
-  CACHE_KEYS,
   DEFAULT_REVALIDATION,
   DEFAULT_TOTAL_RESULTS,
 } from "@/data/api";
 import errorFactory from "@/utils/errorFactory";
 import { NetworkReqReturnType } from "@/interfaces/networkReq";
-import getOrSetCache from "@/services/redisDataAccess";
 
 type Status = {
   timestamp: Date;
@@ -48,6 +46,7 @@ export const getGolbalMetadata = async (): Promise<
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    cache: "force-cache",
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
@@ -91,6 +90,7 @@ export const getExchangeIDs = async (): Promise<
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    cache: "force-cache",
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
@@ -154,6 +154,7 @@ export const getExchangeData = async (
     headers: {
       "X-CMC_PRO_API_KEY": process.env.CMC_API_KEY!,
     },
+    cache: "force-cache",
     next: { revalidate: DEFAULT_REVALIDATION },
   })
     .then((res) => {
@@ -175,23 +176,15 @@ export async function getExchangeDataFacade(): Promise<{
   exchangeData: RelevantExhangeData;
   exchangeIds: number[];
 }> {
-  const exchangeIdsPromise = getOrSetCache(
-    CACHE_KEYS.exchangeIds,
-    getExchangeIDs
-  );
-  const awaitedExchangeIds = await exchangeIdsPromise;
-  if (awaitedExchangeIds.error) throw awaitedExchangeIds.error;
-  const exchangeIds = awaitedExchangeIds.data!;
+  const exchangeIdsReq = await getExchangeIDs();
 
-  const exchangeDataPromise = getOrSetCache(`${CACHE_KEYS.exchangeData}`, () =>
-    getExchangeData(exchangeIds)
-  );
+  if (exchangeIdsReq.error) throw exchangeIdsReq.error;
+  const exchangeIds = exchangeIdsReq.data!;
 
-  const awaitedExchangeData = await exchangeDataPromise;
-  if (awaitedExchangeData.error) throw awaitedExchangeData.error;
-  const exchangeData = awaitedExchangeData.data!;
+  const exchangeData = await getExchangeData(exchangeIds);
+  if (exchangeData.error) throw exchangeData.error;
 
-  return { exchangeData, exchangeIds };
+  return { exchangeData: exchangeData.data!, exchangeIds };
 }
 
 export type PaginatedExchangeData = RelevantExhangeData["data"][string] & {

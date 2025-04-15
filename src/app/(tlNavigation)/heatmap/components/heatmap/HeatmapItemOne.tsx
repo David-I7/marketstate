@@ -6,10 +6,8 @@ import React, { Suspense, useState } from "react";
 import { getCellColor } from "./Heatmap";
 import Link from "next/link";
 import TooltipContainer from "@/components/TooltipContainer";
-import { lazy } from "react";
 import { onMouseMoveHeatmap } from "@/utils/tooltip";
-
-const HeatmapTooltip = lazy(() => import("./HeatmapTooltip"));
+import HeatmapTooltip from "./HeatmapTooltip";
 
 const HeatmapItemOne = ({ data }: { data: RelevantHeatmapData }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
