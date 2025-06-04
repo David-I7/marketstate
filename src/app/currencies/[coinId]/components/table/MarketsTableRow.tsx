@@ -28,6 +28,7 @@ const MarketsTableRow = React.memo(
           </td>
           <td>
             <Link
+              prefetch={false}
               href={`${exchange.trade_url}`}
               target="_blank"
               className="font-medium text-primary flex items-center justify-center gap-1"
