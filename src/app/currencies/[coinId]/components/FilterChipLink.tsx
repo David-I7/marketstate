@@ -42,6 +42,7 @@ const FilterChipLink = ({
         </a>
       ) : (
         <Link
+          prefetch={false}
           style={style}
           href={link}
           className={`${padding} bg-surface-container-normal h-8 rounded-full font-body-s font-medium hover:brightness-85  flex items-center gap-2 text-nowrap`}

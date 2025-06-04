@@ -47,6 +47,7 @@ const NavDrawer = () => {
         <ul className="mt-4">
           <li>
             <Link
+              prefetch={false}
               onClick={toggleVisibility}
               href={"/"}
               className={`${
@@ -65,6 +66,7 @@ const NavDrawer = () => {
           </li>
           <li>
             <Link
+              prefetch={false}
               onClick={toggleVisibility}
               href={"/exchanges"}
               className={`${
@@ -80,6 +82,7 @@ const NavDrawer = () => {
 
           <li>
             <Link
+              prefetch={false}
               onClick={toggleVisibility}
               href={"/heatmap"}
               className={`${
@@ -94,6 +97,7 @@ const NavDrawer = () => {
           </li>
           <li>
             <Link
+              prefetch={false}
               onClick={toggleVisibility}
               href={"/watchlist"}
               className={`${

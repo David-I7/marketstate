@@ -21,6 +21,7 @@ const NavRail = () => {
       <ul>
         <li>
           <Link
+            prefetch={false}
             href={`/`}
             className={`${
               selectedIndex === 0

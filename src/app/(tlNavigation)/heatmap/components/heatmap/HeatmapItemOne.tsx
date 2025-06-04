@@ -31,6 +31,7 @@ const HeatmapItemOne = ({ data }: { data: RelevantHeatmapData }) => {
         style={{ width: "100%", height: "100%" }}
       >
         <Link
+          prefetch={false}
           style={{ pointerEvents: data.id ? "auto" : "none" }}
           href={`/currencies/${data.id}`}
           className={`${getCellColor(

@@ -59,6 +59,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                         className="font-body-s"
                       >
                         <Link
+                          prefetch={false}
                           onClick={handleNavigation}
                           href={`/currencies/${coin.item.id}`}
                           className="bg-surface-container-lowest hover:bg-hover-varient flex items-center justify-between gap-2 h-12 cursor-pointer"
@@ -120,6 +121,7 @@ const HomeSearchPopup = ({ trendingData, coinList }: HomeSearchPopupProps) => {
                         className="font-body-s"
                       >
                         <Link
+                          prefetch={false}
                           onClick={handleNavigation}
                           href={`/currencies/${coin.id}`}
                           className="bg-surface-container-lowest px-2 rounded hover:bg-hover-varient flex items-center justify-between gap-2 h-12 cursor-pointer"

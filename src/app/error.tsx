@@ -44,6 +44,7 @@ export default function Error({
           Try again
         </button>
         <Link
+          prefetch={false}
           href={"/"}
           className="font-body-s text-primary hover:brightness-85 transition-[brightness]"
         >
